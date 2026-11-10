@@ -27,16 +27,40 @@ The first style used to validate the engine is the Rolling Glide **recap** style
 3. Check the progress tracker in that plan.
 4. Do the **next uncompleted step only**. Do not jump ahead.
 
-## Active next step: Phase 2 — Core pipeline (recap MVP)
+## Active next step: Phase 5 — Jarvis wiring + Phase 4 Validation
 
-The minimum viable pipeline for the first Rolling Glide recap is:
+The minimum viable pipeline is complete. To use it:
 
-1. **Intake:** ✅ Done. Use `video_editor.ingest.build_clip_index(source_path)`.
-2. **Editor:** 🔄 In progress. Implement `video_editor.editor` to apply the Rolling Glide recap style template (shot priority, pacing, structure) and produce an edit decision list.
-3. **Sound designer:** pick music from the configured local library.
-4. **Finisher:** cut clips to music beats, add logo overlay, encode reference render, output EDL.
+```python
+from pathlib import Path
+from video_editor.ingest import build_clip_index
+from video_editor.style import parse_style_file
+from video_editor.music.selector import build_music_library, create_music_selection, select_track
+from video_editor.editor import apply_style
+from video_editor.edl.resolve import export_resolve_edl
+from video_editor.render.ffmpeg import assemble_edit
 
-See the detailed Phase 2 section in the plan for the full pipeline roles.
+source = Path("/path/to/event-folder")
+style_path = "/app-projects/roll-n-glide/video-styles/recap.md"
+music_library = "/Users/milton/Desktop/CreativeBridge/artlist-io"
+output_dir = Path("/path/to/output")
+
+index = build_clip_index(source)
+style = parse_style_file(style_path)
+library = build_music_library(music_library)
+track = select_track(library, style)
+music = create_music_selection(track, style) if track else None
+edl = apply_style(index, style, music=music)
+
+export_resolve_edl(edl, output_dir / "edit.edl")
+assemble_edit(edl, output_dir / "draft.mp4", music_path=music.absolute_path if music else None)
+```
+
+Next, expose this through the FastAPI service and add a Jarvis skill so you can say:
+
+> "Jarvis, make a Rolling Glide recap from `/path/to/event-folder`."
+
+Or run a first real render on Rolling Glide footage to validate the output and iterate the recap style.
 
 ## Important rules
 

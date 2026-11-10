@@ -16,6 +16,7 @@ dev = [
     "pytest-asyncio",
     "ruff",
     "mypy",
+    "types-PyYAML",
 ]
 
 [tool.uv]
@@ -24,12 +25,17 @@ package = true
 [tool.hatch.build.targets.wheel]
 packages = ["src/video_editor"]
 
+[project.scripts]
+video-editor = "video_editor.service.cli:main"
+
 [tool.mypy]
 python_version = "3.10"
 warn_return_any = true
 warn_unused_ignores = true
 warn_unused_configs = true
 exclude = ["\\.venv"]
+mypy_path = "src"
+explicit_package_bases = true
 
 [build-system]
 requires = ["hatchling"]

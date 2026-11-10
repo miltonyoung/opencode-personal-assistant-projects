@@ -120,7 +120,18 @@ def extract_metadata(video_path: Path | str) -> dict[str, Any]:
 
     format_info = probe_data.get("format", {})
     duration_raw = video_stream.get("duration") or format_info.get("duration")
-    duration = float(duration_raw) if duration_raw is not None else 0.0
+    if duration_raw is None:
+        # Audio-only streams often lack a duration field but have a sample count.
+        sample_rate_raw = video_stream.get("sample_rate") or format_info.get(
+            "sample_rate"
+        )
+        samples_raw = video_stream.get("samples") or format_info.get("samples")
+        if sample_rate_raw and samples_raw:
+            duration = float(samples_raw) / float(sample_rate_raw)
+        else:
+            duration = 0.0
+    else:
+        duration = float(duration_raw)
 
     width = int(video_stream.get("width", 0))
     height = int(video_stream.get("height", 0))

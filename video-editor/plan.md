@@ -31,7 +31,10 @@
 | ----- | ------ | ----- |
 | 0. Style discovery | ✅ Done | Rolling Glide recap style captured as the first test style. |
 | 1. Architecture | ✅ Done | MacBook specs captured; FFmpeg, HyperFrames, Python/uv, Resolve confirmed; service skeleton created. |
-| 2. Core pipeline | 🔄 In progress | Intake module implemented with clip index, ffprobe probing, and tests. Next: editor module. |
+| 2. Core pipeline | ✅ Done | Ingest, editor, music, render, and EDL modules implemented with tests. |
+| 3. Style engine | ✅ Done | Generic `StyleTemplate` model + parser with built-in Rolling Glide recap and YAML support. |
+| 4. Validation | ⏳ Not started | Run a real render on Rolling Glide footage; compare to manual recap. |
+| 5. Jarvis wiring | 🔄 In progress | FastAPI service stub exists; needs natural-language commands and tool integration. |
 | 3. Style engine | ⏳ Not started | Generic parser maps any style template + footage + music to an EDL and reference render. |
 | 4. Validation | ⏳ Not started | Test on Rolling Glide recap footage; compare with Milton's manual edits. |
 | 5. Jarvis wiring | ⏳ Not started | Expose service to Jarvis via skill or tool call; add natural-language commands. |
@@ -107,9 +110,10 @@ Then install missing tools:
 For the recap MVP we can initially skip the animator, researcher, and transcriber if there is no speech to caption. The minimum viable pipeline is:
 
 1. **Intake:** ✅ Implemented. `video_editor.ingest` scans a source footage folder, classifies log/graded clips, probes metadata via ffprobe, and persists a `ClipIndex`.
-2. **Editor:** apply a brand style template (shot priority, pacing, structure).
-3. **Sound designer:** pick music from a configured local library.
-4. **Finisher:** cut clips to music beats, add logo overlay, encode reference render, output EDL.
+2. **Editor:** ✅ Implemented. `video_editor.editor.apply_style` applies a `StyleTemplate` to a `ClipIndex` and produces an `EditDecisionList` with social-joy/technical-connection ratio, chronological sequencing, beat-aligned cuts, and final-shot slow motion.
+3. **Sound designer:** ✅ Implemented. `video_editor.music` builds a `MusicLibrary`, selects a matching track by genre and duration, and returns a `MusicSelection`.
+4. **Finisher:** ✅ Implemented. `video_editor.render.ffmpeg.assemble_edit` builds an FFmpeg filter graph for trimming, scaling, center-cropping, concatenating, and encoding a reference MP4 with optional logo overlay and VideoToolbox acceleration.
+5. **EDL export:** ✅ Implemented. `video_editor.edl.resolve.export_resolve_edl` writes a CMX3600-style EDL with source file paths and timecodes.
 
 ## Phase 3 — Style engine
 
