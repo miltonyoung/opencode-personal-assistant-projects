@@ -31,12 +31,10 @@ The first style used to validate the engine is the Rolling Glide **recap** style
 
 The minimum viable pipeline for the first Rolling Glide recap is:
 
-1. **Intake:** read a source footage folder and build a clip index.
-2. **Editor:** apply the Rolling Glide recap style template (shot priority, pacing, structure).
+1. **Intake:** ✅ Done. Use `video_editor.ingest.build_clip_index(source_path)`.
+2. **Editor:** 🔄 In progress. Implement `video_editor.editor` to apply the Rolling Glide recap style template (shot priority, pacing, structure) and produce an edit decision list.
 3. **Sound designer:** pick music from the configured local library.
 4. **Finisher:** cut clips to music beats, add logo overlay, encode reference render, output EDL.
-
-Start by implementing `src/ingest/` and `src/editor/` with unit tests, then wire the sound designer and finisher.
 
 See the detailed Phase 2 section in the plan for the full pipeline roles.
 

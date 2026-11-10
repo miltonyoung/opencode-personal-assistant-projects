@@ -31,7 +31,7 @@
 | ----- | ------ | ----- |
 | 0. Style discovery | ✅ Done | Rolling Glide recap style captured as the first test style. |
 | 1. Architecture | ✅ Done | MacBook specs captured; FFmpeg, HyperFrames, Python/uv, Resolve confirmed; service skeleton created. |
-| 2. Core pipeline | 🔄 In progress | Build editor → transcriber → animator → researcher → screen editor → sound designer → finisher. |
+| 2. Core pipeline | 🔄 In progress | Intake module implemented with clip index, ffprobe probing, and tests. Next: editor module. |
 | 3. Style engine | ⏳ Not started | Generic parser maps any style template + footage + music to an EDL and reference render. |
 | 4. Validation | ⏳ Not started | Test on Rolling Glide recap footage; compare with Milton's manual edits. |
 | 5. Jarvis wiring | ⏳ Not started | Expose service to Jarvis via skill or tool call; add natural-language commands. |
@@ -106,7 +106,7 @@ Then install missing tools:
 
 For the recap MVP we can initially skip the animator, researcher, and transcriber if there is no speech to caption. The minimum viable pipeline is:
 
-1. **Intake:** read a source footage folder.
+1. **Intake:** ✅ Implemented. `video_editor.ingest` scans a source footage folder, classifies log/graded clips, probes metadata via ffprobe, and persists a `ClipIndex`.
 2. **Editor:** apply a brand style template (shot priority, pacing, structure).
 3. **Sound designer:** pick music from a configured local library.
 4. **Finisher:** cut clips to music beats, add logo overlay, encode reference render, output EDL.

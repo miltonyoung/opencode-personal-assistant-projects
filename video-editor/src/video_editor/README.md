@@ -1,4 +1,4 @@
-# video-editor service skeleton
+# video_editor service skeleton
 
 This is the generic AI-assisted video editing engine.
 
