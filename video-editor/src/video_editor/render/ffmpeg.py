@@ -36,28 +36,30 @@ def _segment_filter_args(cut, idx: int) -> tuple[str, str]:
     segment = cut.segment
     start = segment.source_start_seconds
     end = segment.source_end_seconds
-    _ = end - start  # reserved for future clip-length validation
     speed = cut.speed
 
     input_label = f"[{idx}:v]"
     audio_label = f"[{idx}:a]"
 
     # Video trim + scale to vertical 9:16 centered crop.
+    # When rotation is present, FFmpeg's transpose filter will be applied
+    # upstream by the caller; here we work with already-upright dimensions.
     if speed != 1.0:
-        # Slow motion: trim source segment, then setpts to stretch time.
         v_chain = (
             f"{input_label}trim=start={start}:end={end},setpts=PTS/{speed},"
-            + "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920:(iw-ow)/2:(ih-oh)/2[v{idx}]"
+            "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920:(iw-ow)/2:(ih-oh)/2[v{idx}]"
         )
     else:
         v_chain = (
             f"{input_label}trim=start={start}:end={end},setpts=PTS-STARTPTS,"
-            + "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920:(iw-ow)/2:(ih-oh)/2[v{idx}]"
+            "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920:(iw-ow)/2:(ih-oh)/2[v{idx}]"
         )
 
     # Audio trim + optional atempo for slow motion.
     if speed != 1.0:
-        a_chain = f"{audio_label}atrim=start={start}:end={end},asetpts=PTS-STARTPTS,atempo={speed}[a{idx}]"
+        a_chain = (
+            f"{audio_label}atrim=start={start}:end={end},asetpts=PTS-STARTPTS,atempo={speed}[a{idx}]"
+        )
     else:
         a_chain = (
             f"{audio_label}atrim=start={start}:end={end},asetpts=PTS-STARTPTS[a{idx}]"
@@ -67,6 +69,23 @@ def _segment_filter_args(cut, idx: int) -> tuple[str, str]:
     a_chain = a_chain.format(idx=idx)
 
     return v_chain, a_chain
+
+
+def _rotation_filter(segment, idx: int) -> str | None:
+    """Return a transpose filter chain for clips with rotation metadata.
+
+    Returns None if no rotation correction is needed.
+    """
+    rotation = segment.clip.rotation % 360
+    if rotation == 90:
+        transpose = "transpose=1"
+    elif rotation == 270 or rotation == -90:
+        transpose = "transpose=2"
+    elif rotation == 180:
+        transpose = "transpose=2,transpose=2"
+    else:
+        return None
+    return f"[{idx}:v]{transpose}[rot{idx}]"
 
 
 def assemble_edit(
@@ -103,16 +122,50 @@ def assemble_edit(
     video_chains: list[str] = []
     audio_chains: list[str] = []
     concat_labels: list[str] = []
+    pre_filter_labels: list[str] = []
 
     for idx, cut in enumerate(edl.cuts):
         inputs.extend(["-i", cut.segment.clip.absolute_path])
-        v_chain, a_chain = _segment_filter_args(cut, idx)
-        video_chains.append(v_chain)
+
+        # Apply rotation correction before trimming if needed.
+        rotation_filter = _rotation_filter(cut.segment, idx)
+        if rotation_filter:
+            video_input_label = f"[rot{idx}]"
+            pre_filter_labels.append(rotation_filter)
+        else:
+            video_input_label = f"[{idx}:v]"
+
+        segment = cut.segment
+        start = segment.source_start_seconds
+        end = segment.source_end_seconds
+        speed = cut.speed
+
+        if speed != 1.0:
+            v_chain = (
+                f"{video_input_label}trim=start={start}:end={end},setpts=PTS/{speed},"
+                "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920:(iw-ow)/2:(ih-oh)/2[v{idx}]"
+            )
+        else:
+            v_chain = (
+                f"{video_input_label}trim=start={start}:end={end},setpts=PTS-STARTPTS,"
+                "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920:(iw-ow)/2:(ih-oh)/2[v{idx}]"
+            )
+
+        if speed != 1.0:
+            a_chain = (
+                f"[{idx}:a]atrim=start={start}:end={end},asetpts=PTS-STARTPTS,atempo={speed}[a{idx}]"
+            )
+        else:
+            a_chain = (
+                f"[{idx}:a]atrim=start={start}:end={end},asetpts=PTS-STARTPTS[a{idx}]"
+            )
+
+        video_chains.append(v_chain.format(idx=idx))
         audio_chains.append(a_chain)
         concat_labels.append(f"[v{idx}][a{idx}]")
 
     # Build filter graph.
-    filter_parts = video_chains + audio_chains
+    filter_parts = pre_filter_labels + video_chains + audio_chains
     concat_str = "".join(concat_labels)
     filter_parts.append(
         f"{concat_str}concat=n={len(edl.cuts)}:v=1:a=1[assembled_v][assembled_a]"
@@ -139,60 +192,48 @@ def assemble_edit(
 
     filter_complex = ";".join(filter_parts)
 
+    # Add optional music input before filter_complex so all inputs are declared first.
+    if music_path:
+        inputs.extend(["-i", str(music_path)])
+
     cmd = [
         ffmpeg,
         "-y",
         *inputs,
         "-filter_complex",
         filter_complex,
-        "-map",
-        "[vout]",
-        "-map",
-        "[assembled_a]",
+        "-map", "[vout]",
+        "-map", "[assembled_a]",
     ]
-
-    # Music mixing.
-    if music_path:
-        cmd.extend(["-i", str(music_path)])
-        # Future: mix background music with assembled audio.
 
     # Encoding options.
     if use_videotoolbox:
-        cmd.extend(
-            [
-                "-c:v",
-                "h264_videotoolbox",
-                "-b:v",
-                "12M",
-                "-pix_fmt",
-                "yuv420p",
-            ]
-        )
+        cmd.extend([
+            "-c:v", "h264_videotoolbox",
+            "-b:v", "12M",
+            "-pix_fmt", "yuv420p",
+        ])
     else:
-        cmd.extend(
-            [
-                "-c:v",
-                "libx264",
-                "-crf",
-                "23",
-                "-pix_fmt",
-                "yuv420p",
-            ]
+        cmd.extend([
+            "-c:v", "libx264",
+            "-crf", "23",
+            "-pix_fmt", "yuv420p",
+        ])
+
+    cmd.extend([
+        "-c:a", "aac",
+        "-b:a", "192k",
+        "-movflags", "+faststart",
+        str(output_path),
+    ])
+
+    result = subprocess.run(cmd, check=False, capture_output=True, text=True)
+    if result.returncode != 0:
+        raise RuntimeError(
+            f"FFmpeg render failed with exit code {result.returncode}.\n"
+            f"stderr:\n{result.stderr}\n"
+            f"filter_complex:\n{filter_complex}"
         )
-
-    cmd.extend(
-        [
-            "-c:a",
-            "aac",
-            "-b:a",
-            "192k",
-            "-movflags",
-            "+faststart",
-            str(output_path),
-        ]
-    )
-
-    subprocess.run(cmd, check=True, capture_output=True, text=True)
 
     return {
         "command": cmd,

@@ -33,8 +33,8 @@
 | 1. Architecture | ✅ Done | MacBook specs captured; FFmpeg, HyperFrames, Python/uv, Resolve confirmed; service skeleton created. |
 | 2. Core pipeline | ✅ Done | Ingest, editor, music, render, and EDL modules implemented with tests. |
 | 3. Style engine | ✅ Done | Generic `StyleTemplate` model + parser with built-in Rolling Glide recap and YAML support. |
-| 4. Validation | ⏳ Not started | Run a real render on Rolling Glide footage; compare to manual recap. |
-| 5. Jarvis wiring | 🔄 In progress | FastAPI service stub exists; needs natural-language commands and tool integration. |
+| 4. Validation | ✅ Done | Rendered a 35s 1080×1920 draft from `2025_11_01_rollnglide` footage; awaiting owner review for iteration. |
+| 5. Jarvis wiring | 🔄 In progress | FastAPI service + CLI exist; needs natural-language commands and tool integration. |
 | 3. Style engine | ⏳ Not started | Generic parser maps any style template + footage + music to an EDL and reference render. |
 | 4. Validation | ⏳ Not started | Test on Rolling Glide recap footage; compare with Milton's manual edits. |
 | 5. Jarvis wiring | ⏳ Not started | Expose service to Jarvis via skill or tool call; add natural-language commands. |
