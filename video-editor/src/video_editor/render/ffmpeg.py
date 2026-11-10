@@ -74,21 +74,21 @@ def _segment_filter_args(cut, idx: int) -> tuple[str, str]:
 def _rotation_filter(segment, idx: int) -> str | None:
     """Return a transpose filter chain for clips with rotation metadata.
 
-    FFmpeg's displaymatrix rotation indicates how much the player should rotate
-    the frame to display it correctly. We apply the inverse so the rendered
-    frame is upright in a vertical 9:16 canvas.
+    FFmpeg's displaymatrix rotation tells the player how much to rotate the
+    frame to display it upright. We apply the same rotation to the encoded
+    pixels so the rendered output is already upright.
 
-      - rotation=90  -> rotate 90° counter-clockwise (transpose=2)
-      - rotation=270/-90 -> rotate 90° clockwise (transpose=1)
-      - rotation=180 -> rotate 180°
+      - rotation=90  -> 90° clockwise (transpose=1)
+      - rotation=270/-90 -> 90° counter-clockwise (transpose=2)
+      - rotation=180 -> 180°
 
     Returns None if no rotation correction is needed.
     """
     rotation = segment.clip.rotation % 360
     if rotation == 90:
-        transpose = "transpose=2"
-    elif rotation == 270 or rotation == -90:
         transpose = "transpose=1"
+    elif rotation == 270 or rotation == -90:
+        transpose = "transpose=2"
     elif rotation == 180:
         transpose = "transpose=2,transpose=2"
     else:
