@@ -47,6 +47,9 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help="Override edit structure (chronological, peak_first, energy_montage)",
     )
+    parser.add_argument(
+        "--fps", type=int, default=30, help="Output frame rate (default 30)"
+    )
     args = parser.parse_args(argv)
 
     source = Path(args.source).resolve()
@@ -84,6 +87,7 @@ def main(argv: list[str] | None = None) -> int:
         render_path,
         music_path=music.absolute_path if music else None,
         logo_path=args.logo,
+        target_fps=args.fps,
     )
     print(f"[render] done {render_path}")
 

@@ -53,7 +53,12 @@ music = create_music_selection(track, style) if track else None
 edl = apply_style(index, style, music=music)
 
 export_resolve_edl(edl, output_dir / "edit.edl")
-assemble_edit(edl, output_dir / "draft.mp4", music_path=music.absolute_path if music else None)
+assemble_edit(
+    edl,
+    output_dir / "draft.mp4",
+    music_path=music.absolute_path if music else None,
+    target_fps=style.output_specs.fps,
+)
 ```
 
 Next, expose this through the FastAPI service and add a Jarvis skill so you can say:

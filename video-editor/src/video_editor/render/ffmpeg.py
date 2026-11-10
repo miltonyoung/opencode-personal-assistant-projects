@@ -96,6 +96,7 @@ def assemble_edit(
     logo_path: str | None = None,
     apply_default_lut: bool = True,
     use_videotoolbox: bool = True,
+    target_fps: int = 30,
 ) -> dict[str, Any]:
     """Render an EditDecisionList to *output_path* using FFmpeg.
 
@@ -107,6 +108,7 @@ def assemble_edit(
         logo_path: Optional logo image/animation for persistent overlay.
         apply_default_lut: If True, apply a default Rec.709 LUT to log clips.
         use_videotoolbox: If True, use Apple Silicon VideoToolbox encoding.
+        target_fps: Output frame rate (default 30).
 
     Returns:
         A dict with the command used and the resulting output path.
@@ -206,12 +208,14 @@ def assemble_edit(
         "-map", "[assembled_a]",
     ]
 
-    # Encoding options.
+    # Encoding options: 1080 vertical, target fps.
+    cmd.extend(["-r", str(target_fps)])
     if use_videotoolbox:
         cmd.extend([
             "-c:v", "h264_videotoolbox",
             "-b:v", "12M",
             "-pix_fmt", "yuv420p",
+            "-allow_sw", "1",
         ])
     else:
         cmd.extend([

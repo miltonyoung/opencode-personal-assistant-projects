@@ -93,6 +93,7 @@ class OutputSpecs(BaseModel):
 
     format: str = "vertical_9_16"
     min_resolution: tuple[int, int] = (1080, 1920)
+    fps: int = 30
     platforms: list[str] = Field(default_factory=lambda: ["Instagram Reel", "TikTok"])
     fallback_format: str | None = "Story"
 
