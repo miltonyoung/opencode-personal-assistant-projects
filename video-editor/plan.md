@@ -10,11 +10,12 @@
 
 ## Current warning
 
-> ⚠️ **This plan is not implemented yet.** No video ingestion, transcoding, or rendering pipeline exists. Jarvis cannot analyze, preview, or edit video files until the build phases below are executed. Phase 0 is done for the first test style (Rolling Glide recap); Phase 1 architecture is locked.
+> ⚠️ **This plan is not implemented yet.** No video ingestion, transcoding, or rendering pipeline exists. Jarvis cannot analyze, preview, or edit video files until the build phases below are executed. Phase 0 and Phase 1 are done; Phase 2 (core pipeline) is the active next step.
 
 ## Done criteria
 
 - [x] Phase 0: Style capture approach locked and first test style written.
+- [x] Phase 1: Architecture locked; MacBook provisioned; empty service skeleton created.
 - [ ] Generic engine ingests source footage from at least one intake path (local watched folder; Tella optional later).
 - [ ] Architecture implemented: standalone service on MacBook, callable by Jarvis.
 - [ ] MacBook environment provisioned: FFmpeg, HyperFrames CLI, and any needed acceleration.
@@ -29,8 +30,8 @@
 | Phase | Status | Notes |
 | ----- | ------ | ----- |
 | 0. Style discovery | ✅ Done | Rolling Glide recap style captured as the first test style. |
-| 1. Architecture | 🔄 In progress | Standalone service + MacBook primary host approved. Next: auto-discover MacBook specs and provision tools. |
-| 2. Core pipeline | ⏳ Not started | Build editor → transcriber → animator → researcher → screen editor → sound designer → finisher. |
+| 1. Architecture | ✅ Done | MacBook specs captured; FFmpeg, HyperFrames, Python/uv, Resolve confirmed; service skeleton created. |
+| 2. Core pipeline | 🔄 In progress | Build editor → transcriber → animator → researcher → screen editor → sound designer → finisher. |
 | 3. Style engine | ⏳ Not started | Generic parser maps any style template + footage + music to an EDL and reference render. |
 | 4. Validation | ⏳ Not started | Test on Rolling Glide recap footage; compare with Milton's manual edits. |
 | 5. Jarvis wiring | ⏳ Not started | Expose service to Jarvis via skill or tool call; add natural-language commands. |

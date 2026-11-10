@@ -12,7 +12,8 @@ The first style used to validate the engine is the Rolling Glide **recap** style
 - ✅ First test style written: Rolling Glide recap (`/app-projects/roll-n-glide/video-styles/recap.md`).
 - ✅ Architecture locked: standalone service on Milton's MacBook, called by Jarvis.
 - ✅ Repos pushed to GitHub. Pull before working.
-- ⏳ **Next active step:** discover and provision the MacBook.
+- ✅ Phase 1 done: MacBook provisioned; HyperFrames installed; service skeleton created.
+- 🔄 **Next active step:** build the Phase 2 core pipeline (intake → editor → sound designer → finisher for the recap MVP).
 
 ## If you are resuming this project
 
@@ -26,33 +27,18 @@ The first style used to validate the engine is the Rolling Glide **recap** style
 3. Check the progress tracker in that plan.
 4. Do the **next uncompleted step only**. Do not jump ahead.
 
-## Active next step: MacBook discovery and provisioning
+## Active next step: Phase 2 — Core pipeline (recap MVP)
 
-Run these commands on Milton's MacBook and save results:
+The minimum viable pipeline for the first Rolling Glide recap is:
 
-```bash
-system_profiler SPHardwareDataType | head -20
-sw_vers
-which ffmpeg && ffmpeg -version | head -1
-which ffprobe && ffprobe -version | head -1
-which hyperframes && hyperframes --version 2>/dev/null || echo "HyperFrames CLI not found"
-ls -d /Applications/DaVinci\ Resolve/DaVinci\ Resolve.app 2>/dev/null || echo "Resolve not in /Applications"
-which brew && brew --version
-which npm && npm --version
-which node && node --version
-which uv && uv --version
-which python3 && python3 --version
-ls -d ~/Music/Artlist 2>/dev/null || echo "No ~/Music/Artlist"
-ls -d ~/Downloads/Artlist 2>/dev/null || echo "No ~/Downloads/Artlist"
-```
+1. **Intake:** read a source footage folder and build a clip index.
+2. **Editor:** apply the Rolling Glide recap style template (shot priority, pacing, structure).
+3. **Sound designer:** pick music from the configured local library.
+4. **Finisher:** cut clips to music beats, add logo overlay, encode reference render, output EDL.
 
-Then:
+Start by implementing `src/ingest/` and `src/editor/` with unit tests, then wire the sound designer and finisher.
 
-1. Save the output to `/app-projects/video-editor/.context/macbook-context.md`.
-2. Ask Milton to confirm the path to his local Artlist music library if it wasn't auto-detected.
-3. Install anything missing (`brew install ffmpeg`, install HyperFrames CLI, ensure `uv` is available).
-4. Create the empty service skeleton under `/app-projects/video-editor/src/`.
-5. Update the plan's progress tracker and commit.
+See the detailed Phase 2 section in the plan for the full pipeline roles.
 
 ## Important rules
 
