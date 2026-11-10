@@ -74,26 +74,15 @@ def _segment_filter_args(cut, idx: int) -> tuple[str, str]:
 def _rotation_filter(segment, idx: int) -> str | None:
     """Return a transpose filter chain for clips with rotation metadata.
 
-    FFmpeg's displaymatrix rotation tells the player how much to rotate the
-    frame to display it upright. We apply the same rotation to the encoded
-    pixels so the rendered output is already upright.
+    Real-world Rolling Glide footage encodes vertical 9:16 content inside a
+    landscape container (e.g. 3840x2160) and marks rotation=90, but the encoded
+    pixels are already upright for vertical viewing. For this project we treat
+    the encoded pixels as authoritative and ignore rotation metadata when it
+    would rotate an already-upright frame.
 
-      - rotation=90  -> 90° clockwise (transpose=1)
-      - rotation=270/-90 -> 90° counter-clockwise (transpose=2)
-      - rotation=180 -> 180°
-
-    Returns None if no rotation correction is needed.
+    Returns None so the clip is scaled/cropped without transposition.
     """
-    rotation = segment.clip.rotation % 360
-    if rotation == 90:
-        transpose = "transpose=1"
-    elif rotation == 270 or rotation == -90:
-        transpose = "transpose=2"
-    elif rotation == 180:
-        transpose = "transpose=2,transpose=2"
-    else:
-        return None
-    return f"[{idx}:v]{transpose}[rot{idx}]"
+    return None
 
 
 def assemble_edit(
