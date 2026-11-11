@@ -60,6 +60,46 @@ def _extract_genre_from_path(relative_path: str) -> str | None:
     return None
 
 
+def _build_track(file_path: Path, root: Path | None = None, is_sfx: bool = False) -> Track | None:
+    """Create a Track from a single audio file."""
+    suffix = file_path.suffix.lower()
+    if suffix not in {".wav", ".mp3", ".m4a", ".flac", ".aac", ".ogg"}:
+        return None
+
+    relative = file_path.relative_to(root) if root else file_path.name
+    artist, title = _parse_artist_title(file_path.name)
+    try:
+        meta = extract_metadata(file_path)
+    except RuntimeError:
+        return None
+
+    return Track(
+        absolute_path=str(file_path),
+        relative_path=str(relative),
+        filename=file_path.name,
+        title=title,
+        artist=artist,
+        duration_seconds=_extract_audio_duration(meta["probe_metadata"]),
+        genre_hint=_extract_genre_from_path(str(relative)),
+        is_sfx=is_sfx,
+        probe_metadata=meta["probe_metadata"],
+    )
+
+
+def build_track_from_file(path: Path | str) -> Track:
+    """Build a Track from a single music file on disk."""
+    file_path = Path(path).resolve()
+    if not file_path.exists():
+        raise FileNotFoundError(f"Music track not found: {file_path}")
+    if not file_path.is_file():
+        raise ValueError(f"Not a file: {file_path}")
+
+    track = _build_track(file_path)
+    if track is None:
+        raise ValueError(f"Unsupported audio file: {file_path}")
+    return track
+
+
 def build_music_library(library_path: Path | str) -> MusicLibrary:
     """Scan the configured local music library and return a MusicLibrary."""
     root = Path(library_path).resolve()
@@ -74,33 +114,9 @@ def build_music_library(library_path: Path | str) -> MusicLibrary:
         if not subdir.exists():
             continue
         for file_path in sorted(subdir.rglob("*")):
-            if not file_path.is_file():
-                continue
-            suffix = file_path.suffix.lower()
-            if suffix not in {".wav", ".mp3", ".m4a", ".flac", ".aac", ".ogg"}:
-                continue
-
-            relative = file_path.relative_to(root)
-            artist, title = _parse_artist_title(file_path.name)
-            try:
-                meta = extract_metadata(file_path)
-            except RuntimeError:
-                # If ffprobe cannot read the audio file, skip it.
-                continue
-
-            tracks.append(
-                Track(
-                    absolute_path=str(file_path),
-                    relative_path=str(relative),
-                    filename=file_path.name,
-                    title=title,
-                    artist=artist,
-                    duration_seconds=_extract_audio_duration(meta["probe_metadata"]),
-                    genre_hint=_extract_genre_from_path(str(relative)),
-                    is_sfx=is_sfx,
-                    probe_metadata=meta["probe_metadata"],
-                )
-            )
+            track = _build_track(file_path, root=root, is_sfx=is_sfx)
+            if track is not None:
+                tracks.append(track)
 
     return MusicLibrary(root_path=str(root), tracks=tracks)
 
