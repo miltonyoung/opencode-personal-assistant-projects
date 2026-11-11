@@ -82,6 +82,8 @@ def _build_track(file_path: Path, root: Path | None = None, is_sfx: bool = False
         duration_seconds=_extract_audio_duration(meta["probe_metadata"]),
         genre_hint=_extract_genre_from_path(str(relative)),
         is_sfx=is_sfx,
+        bpm=None,
+        mood_hint=None,
         probe_metadata=meta["probe_metadata"],
     )
 
@@ -97,6 +99,9 @@ def build_track_from_file(path: Path | str) -> Track:
     track = _build_track(file_path)
     if track is None:
         raise ValueError(f"Unsupported audio file: {file_path}")
+    # Default BPM for the TannyTeeY track used in Rolling Glide recaps.
+    if track.bpm is None and "TannyTeeY - Usawomera" in track.filename:
+        track = track.model_copy(update={"bpm": 122.0})
     return track
 
 
@@ -242,7 +247,7 @@ def create_music_selection(
     """
     target = end_seconds or (start_seconds + style.pacing.target_length_seconds)
     target = min(target, track.duration_seconds)
-    bpm = _extract_bpm_from_metadata(track)
+    bpm = track.bpm or _extract_bpm_from_metadata(track) or style.pacing.default_bpm
 
     return MusicSelection(
         absolute_path=track.absolute_path,

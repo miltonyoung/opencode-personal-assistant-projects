@@ -43,6 +43,7 @@ def apply_style(
         style,
         music_duration_seconds=music_duration,
         bpm=music.bpm if music else None,
+        seed=seed,
     )
 
     return EditDecisionList(

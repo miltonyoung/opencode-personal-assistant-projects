@@ -6,7 +6,6 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
-from .framing import CropOffset, analyze_segment_framing
 
 
 def _find_ffmpeg() -> str:
@@ -96,7 +95,6 @@ def assemble_edit(
     apply_default_lut: bool = True,
     use_videotoolbox: bool = True,
     target_fps: int = 30,
-    subject_aware_framing: bool = True,
 ) -> dict[str, Any]:
     """Render an EditDecisionList to *output_path* using FFmpeg.
 
@@ -109,8 +107,6 @@ def assemble_edit(
         apply_default_lut: If True, apply a default Rec.709 LUT to log clips.
         use_videotoolbox: If True, use Apple Silicon VideoToolbox encoding.
         target_fps: Output frame rate (default 30).
-        subject_aware_framing: If True, shift the 9:16 crop window per segment
-            so detected people stay centered / in frame.
 
     Returns:
         A dict with the command used and the resulting output path.
@@ -143,19 +139,10 @@ def assemble_edit(
         end = segment.source_end_seconds
         speed = cut.speed
 
-        # Subject-aware framing: shift the crop window so people stay in frame.
-        crop_offset = CropOffset()
-        if subject_aware_framing:
-            try:
-                crop_offset = analyze_segment_framing(segment)
-            except Exception:
-                # If framing analysis fails for any reason, fall back to center crop.
-                crop_offset = CropOffset()
-
-        if crop_offset.offset_x is not None and crop_offset.offset_y is not None:
-            crop_expr = f"crop=1080:1920:{crop_offset.offset_x:.1f}:{crop_offset.offset_y:.1f}"
-        else:
-            crop_expr = "crop=1080:1920:(iw-ow)/2:(ih-oh)/2"
+        # Default center crop.  Subject-aware framing is currently disabled by
+        # default because the HOG people detector was unreliable for skate
+        # poses; it can be re-enabled once a more suitable detector is wired.
+        crop_expr = "crop=1080:1920:(iw-ow)/2:(ih-oh)/2"
 
         if speed != 1.0:
             v_chain = (

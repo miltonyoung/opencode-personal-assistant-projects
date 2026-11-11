@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import random
+
 from video_editor.style.models import StyleTemplate
 
 from .models import CutDecision, Segment
@@ -26,6 +28,32 @@ def _snap_to_grid(value: float, grid: float) -> float:
     return round(value / grid) * grid
 
 
+def _vary_clip_duration(
+    base_duration: float,
+    min_duration: float,
+    max_duration: float,
+    beat_interval: float,
+    seed: int | None = None,
+) -> float:
+    """Return a varied clip duration that still lands on the beat grid.
+
+    Picks a multiple of the beat interval (1x, 2x, or 4x the beat) so cuts
+    stay rhythmically aligned but feel less repetitive.
+    """
+    rng = random.Random(seed)
+    # Candidate lengths in beat units that stay within bounds.
+    candidates = []
+    for beats in (1, 2, 4):
+        candidate = beat_interval * beats
+        if candidate >= min_duration and candidate <= max_duration:
+            candidates.append(candidate)
+    if not candidates:
+        return base_duration
+    # Slight preference for shorter cuts to keep energy up.
+    weights = [4, 2, 1][: len(candidates)]
+    return rng.choices(candidates, weights=weights, k=1)[0]
+
+
 def _select_transition(
     segment: Segment,
     style: StyleTemplate,
@@ -46,12 +74,12 @@ def build_cut_decisions(
     *,
     music_duration_seconds: float | None = None,
     bpm: float | None = None,
+    seed: int | None = None,
 ) -> list[CutDecision]:
     """Convert ordered segments into CutDecisions aligned to the timeline.
 
     The function:
-      - Cuts each segment to the style's target clip length.
-      - Snaps cut points to a beat grid if the style requests it.
+      - Varies clip durations while snapping cut points to a beat grid.
       - Flags the final segment as a slow-motion peak shot when enabled.
       - Stops adding cuts once the target edit duration is reached.
     """
@@ -65,18 +93,36 @@ def build_cut_decisions(
         if cursor >= target_duration:
             break
 
+        remaining = target_duration - cursor
         desired_duration = min(
             segment.duration_seconds,
-            pacing.default_clip_length_seconds,
-            target_duration - cursor,
+            pacing.max_clip_length_seconds,
+            remaining,
         )
 
         if beat_interval > 0.0:
-            desired_duration = max(
-                pacing.min_clip_length_seconds,
-                _snap_to_grid(desired_duration, beat_interval),
+            desired_duration = _vary_clip_duration(
+                base_duration=desired_duration,
+                min_duration=pacing.min_clip_length_seconds,
+                max_duration=min(pacing.max_clip_length_seconds, segment.duration_seconds, remaining),
+                beat_interval=beat_interval,
+                seed=seed,
             )
-            desired_duration = min(desired_duration, segment.duration_seconds)
+        else:
+            # Without a beat grid, still vary the length modestly.
+            rng = random.Random(seed)
+            candidates = [
+                d
+                for d in (
+                    pacing.min_clip_length_seconds,
+                    pacing.default_clip_length_seconds,
+                    pacing.max_clip_length_seconds,
+                )
+                if d <= min(segment.duration_seconds, remaining)
+            ]
+            desired_duration = rng.choice(candidates) if candidates else desired_duration
+
+        desired_duration = min(desired_duration, segment.duration_seconds)
 
         if desired_duration < pacing.min_clip_length_seconds:
             continue

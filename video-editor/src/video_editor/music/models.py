@@ -21,6 +21,7 @@ class Track(BaseModel):
     mood_hint: str | None = None
     is_vocal: bool | None = None
     is_instrumental: bool | None = None
+    bpm: float | None = None
     is_sfx: bool = False
     probe_metadata: dict[str, Any] = Field(default_factory=dict)
 
