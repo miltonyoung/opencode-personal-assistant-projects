@@ -23,6 +23,15 @@ config.json
 # Node
 node_modules/
 
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+
 # Nested independent project repositories
 annie-30-birthday-trip-site/
 
