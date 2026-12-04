@@ -371,9 +371,11 @@ If the link doesn't work even on Tailnet:
 
 ## 9. Diagnostic scripts
 
+Operator-facing steps live in `docs/operator-quick-reference.md`. The sections below are the internal reference the support agent translates from — do not paste them at an operator.
+
 ### 9.1 `booth/scripts/diagnose.sh`
 
-Run this on the booth Mac to check local health.
+Run this on the booth Mac to check local health. The first and last thing it prints is a plain-language verdict with one next action (`--verdict-only` prints just that).
 
 Checks:
 - Network connectivity to Tailscale hosts

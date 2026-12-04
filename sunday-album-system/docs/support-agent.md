@@ -1,21 +1,30 @@
-# Sunday Album Support Agent
+# Sunday Album Agents
 
-The **Sunday Album Support Agent** — an OpenCode agent designed to run on the booth Mac and help operators troubleshoot, set up, and operate the Sunday Album photo booth system.
+This repo contains two OpenCode agents for the Sunday Album photo booth system:
 
-## What it is
+- **`sunday-album-support`** — the default, operator-facing agent for operational recovery.
+- **`sunday-album-maintainer`** — admin-only; can edit files when properly unlocked.
 
-- An OpenCode agent definition: `.opencode/agents/sunday-album-support.md`
-- An operations skill: `.opencode/skills/sunday-album-ops/SKILL.md`
-- A knowledge base: `docs/operations-manual.md` and `docs/setup-guide.md`
+Both agents are designed to run on the booth Mac, using a local Ollama model (`qwen2.5`) with `kimi-k2.7-code:cloud` as a fallback.
+
+## Sunday Album Support Agent
+
+The **Sunday Album Support Agent** helps operators troubleshoot, set up, and operate the photo booth system.
+
+### What it is
+
+- Agent definition: `.opencode/agents/sunday-album-support.md`
+- Operations skill: `.opencode/skills/sunday-album-ops/SKILL.md`
+- Knowledge base: `docs/operations-manual.md` and `docs/setup-guide.md`
 - Diagnostic scripts: `booth/scripts/`
 
-## How to use it
+### How to use it
 
-### Option A: OpenChamber app on the booth Mac (recommended for events)
+#### Option A: OpenChamber app on the booth Mac (recommended for events)
 
-1. Install [OpenChamber](https://opencode.ai) on the booth Mac.
+1. Install [OpenChamber](https://openchamber.dev) on the booth Mac.
 2. Open OpenChamber and create/load a project pointing at this repo.
-3. Configure the agent to use `sunday-album-support`.
+3. Confirm the project uses `sunday-album-support` as the default agent.
 4. Connect to a local Ollama model, or use `kimi-k2.7-code:cloud` as fallback.
 5. The operator can now ask questions like:
    - "Why aren't my photos showing up?"
@@ -23,11 +32,51 @@ The **Sunday Album Support Agent** — an OpenCode agent designed to run on the 
    - "Diagnose Sunday Album"
    - "The QR code isn't loading"
 
-### Option B: OpenCode CLI / desktop app
+#### Option B: OpenCode CLI / desktop app
 
 1. Open OpenCode pointing at this repo.
 2. Select the `sunday-album-support` agent.
 3. Start a chat.
+
+### Permissions
+
+`sunday-album-support` is the `default_agent`. It is designed for operational recovery, not strict read-only use:
+
+- **Ask before any edit, shell command, or external directory access.**
+- **Subagents are denied.**
+- **Event photos under `sunday_album/parties` are hard-denied** — the agent can never modify them, even by accident or with approval.
+- **`.env` files are hard-denied** — secrets are never read, written, or echoed.
+- **Destructive shell commands are hard-denied:** `rm`, `mv`, `sudo`, `pkill`, `kill`, `launchctl`, `docker`, `psql`, `git push`, `chmod`, `chown`.
+- It can read files across the booth Mac for diagnostics.
+- Pre-allowed diagnostic commands include `ls`, `cat`, `tail`, `mount`, `pgrep`, `which`, `ps`, `diagnose.sh`, and `mount-smb-share.sh`.
+
+In short: the support agent can inspect anything and apply small, safe fixes to restore Sunday Album workflow, but it must confirm mutations and cannot touch guest photos or secrets.
+
+## Sunday Album Maintainer Agent
+
+There is a second agent in this repo, `sunday-album-maintainer`, defined in `.opencode/agents/sunday-album-maintainer.md`. It is for the owner or on-call technician only, and it can edit files.
+
+**Operators should always use `sunday-album-support`.** The maintainer agent is never the default and is locked behind two requirements:
+
+1. The session must be started from the **Sunday Album Admin launcher**, which sets the environment variable `SUNDAY_ALBUM_MAINTAINER=1`.
+2. The **first user message** in the conversation must be exactly:
+
+   ```
+   sunday album admin unlock
+   ```
+
+The maintainer agent verifies the environment variable with a read-only shell command before it does anything else. If either check fails, it replies with a lockout message and does nothing else.
+
+Even when unlocked, the maintainer agent:
+
+- Asks before every edit, shell command, or external directory access.
+- Cannot edit event photos under `sunday_album/parties`.
+- Cannot edit `.env` files or handle secrets.
+- Cannot use subagents.
+- Cannot run destructive shell commands such as `rm`, `mv`, `sudo`, `pkill`, `kill`, `launchctl`, `docker`, `psql`, `git push`, `chmod`, or `chown`.
+- Must still confirm each change plan and wait for an explicit "yes" before editing.
+
+For full setup details, see [`docs/maintainer-agent-setup.md`](maintainer-agent-setup.md).
 
 ## Local model recommendation
 
@@ -51,11 +100,13 @@ If the local model is too slow or inaccurate for complex troubleshooting, fall b
 kimi-k2.7-code:cloud
 ```
 
-## Agent behavior
+## Support agent behavior
 
-- **Read-only by default.** It can inspect files, run diagnostics, and explain procedures.
+- **Operator-first.** It answers as if the reader runs a photo booth, not as if they wrote the software. No jargon, no file paths, no architecture unless asked. Technical depth is offered in one closing line, never volunteered.
+- **One action at a time.** One next step per reply, not a menu of options.
+- **Inspect freely, confirm mutations.** It can inspect files, run diagnostics, explain procedures, and apply safe fixes after approval.
 - **Always confirms before changing anything.** It will ask the operator before editing configs, restarting apps, remounting shares, etc.
-- **Expert in Sunday Album.** It knows every component, configuration file, and common failure mode.
+- **Expert in Sunday Album.** It knows every component, configuration file, and common failure mode — and chooses how much of that to say.
 
 ## Diagnostic scripts
 
@@ -74,6 +125,7 @@ JSON output for programmatic use:
 ```
 
 Checks include:
+
 - Tailscale status
 - Network reachability
 - SMB mount status and writability
@@ -87,11 +139,12 @@ Checks include:
 
 | File | Purpose |
 |---|---|
+| `docs/operator-quick-reference.md` | Plain-language steps for the five common problems — what the agent answers from |
 | `docs/operations-manual.md` | Complete system reference, troubleshooting, recovery procedures |
 | `docs/setup-guide.md` | Step-by-step setup for new booth Macs |
 | `checkpoint-2026-12-04.md` | Current system state and open decisions |
 
-## Keeping the agent up to date
+## Keeping the agents up to date
 
 Whenever the system changes:
 
@@ -100,4 +153,4 @@ Whenever the system changes:
 3. Update diagnostic scripts if new checks are needed.
 4. Commit and push the changes.
 
-The agent's knowledge comes from these files, so keeping them accurate is essential.
+The agents' knowledge comes from these files, so keeping them accurate is essential.

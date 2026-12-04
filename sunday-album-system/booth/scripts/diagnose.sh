@@ -8,13 +8,18 @@
 # Usage:
 #   ./booth/scripts/diagnose.sh
 #   ./booth/scripts/diagnose.sh --json
+#   ./booth/scripts/diagnose.sh --verdict-only
 
 set -euo pipefail
 
 JSON_OUTPUT=false
-if [ "${1:-}" = "--json" ]; then
-  JSON_OUTPUT=true
-fi
+VERDICT_ONLY=false
+for arg in "$@"; do
+  case "$arg" in
+    --json) JSON_OUTPUT=true ;;
+    --verdict-only) VERDICT_ONLY=true ;;
+  esac
+done
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 CONFIG_DIR="${HOME}/.sunday_album"
@@ -65,6 +70,71 @@ collect() {
     RESULTS+=("{\"status\":\"$status\",\"description\":\"$description\",\"detail\":\"$detail\"}")
   fi
 }
+
+# --- Operator verdict -------------------------------------------------------
+# A quick, read-only pre-pass so the first thing on screen is what to do next,
+# not a wall of checks. Ordered by what actually breaks an event.
+VERDICT_PROBLEM=""
+VERDICT_ACTION=""
+
+compute_verdict() {
+  if ! mount | grep -q "$MOUNT_POINT"; then
+    VERDICT_PROBLEM="The Mac has lost its connection to the photo drive."
+    VERDICT_ACTION="Reconnect the drive, then run this check again."
+    return
+  fi
+
+  if ! pgrep -f "Sunday Album Photo Watcher" >/dev/null 2>&1; then
+    VERDICT_PROBLEM="The photo watcher is closed, so new photos are not being filed."
+    VERDICT_ACTION="Open Sunday Album Photo Watcher and click Start Watcher."
+    return
+  fi
+
+  local staging=""
+  if [ -f "$WATCHER_CONFIG" ] && command -v jq >/dev/null 2>&1; then
+    staging=$(jq -r '.staging // empty' "$WATCHER_CONFIG" 2>/dev/null || true)
+  fi
+  if [ -n "$staging" ] && [ ! -d "$staging" ]; then
+    VERDICT_PROBLEM="Capture One is saving photos to a folder the watcher cannot see."
+    VERDICT_ACTION="In the watcher window, point it at the folder Capture One exports to."
+    return
+  fi
+
+  if ! curl -s --max-time 5 "http://sunday-album-app.tail006229.ts.net/health?booth_id=booth-1" >/dev/null 2>&1; then
+    VERDICT_PROBLEM="The iPad app server is offline, so sessions and QR codes will not work."
+    VERDICT_ACTION="Ask the on-call tech to restart the app server."
+    return
+  fi
+
+  if [ ! -f "$SCRIPT_DIR/Auto-Tag Party.scpt" ]; then
+    VERDICT_PROBLEM="Capture One's auto-label step is missing, so photos will not get a party label."
+    VERDICT_ACTION="Ask the on-call tech to reinstall the Capture One scripts."
+    return
+  fi
+
+  VERDICT_PROBLEM="Nothing obvious is wrong."
+  VERDICT_ACTION="If photos are still missing, check that a session is started on the iPad."
+}
+
+print_verdict() {
+  echo "=============================================="
+  echo "WHAT TO DO NEXT"
+  echo "  Problem: $VERDICT_PROBLEM"
+  echo "  Action:  $VERDICT_ACTION"
+  echo "=============================================="
+}
+
+compute_verdict
+
+if [ "$VERDICT_ONLY" = true ]; then
+  print_verdict
+  exit 0
+fi
+
+if [ "$JSON_OUTPUT" = false ]; then
+  print_verdict
+  echo ""
+fi
 
 section "System"
 info "User: $(whoami)"
@@ -263,6 +333,8 @@ if [ "$JSON_OUTPUT" = false ]; then
   else
     echo "Status: NEEDS ATTENTION"
   fi
+  echo ""
+  print_verdict
 else
   # Output JSON
   echo "{"
@@ -270,6 +342,10 @@ else
   echo "  \"hostname\": \"$(hostname)\","
   echo "  \"errors\": $ERRORS,"
   echo "  \"warnings\": $WARNINGS,"
+  echo "  \"verdict\": {"
+  echo "    \"problem\": \"$VERDICT_PROBLEM\","
+  echo "    \"action\": \"$VERDICT_ACTION\""
+  echo "  },"
   echo "  \"checks\": ["
   for i in "${!RESULTS[@]}"; do
     if [ "$i" -lt "$((${#RESULTS[@]} - 1))" ]; then

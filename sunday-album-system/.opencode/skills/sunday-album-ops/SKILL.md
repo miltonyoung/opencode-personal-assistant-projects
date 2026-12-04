@@ -1,3 +1,8 @@
+---
+name: Sunday Album Operations
+description: Diagnostic workflow, setup procedures, and day-of-event operations for the Sunday Album photo booth system.
+---
+
 # Sunday Album Operations Skill
 
 ## When to load
@@ -8,6 +13,29 @@ Load this skill whenever the Sunday Album Support agent needs to:
 - Run diagnostic scripts
 - Explain day-of-event operations
 - Verify component health
+
+## Answer style — read this before replying
+
+The reader is an operator, not an engineer. Everything in this skill is **internal reference**: for you to reason with, not to paste at the user.
+
+- Lead with the one action that fixes or checks the problem.
+- Give at most five steps, and name only things the operator can see on screen.
+- The commands in *Diagnostic commands reference* are for you to run (they are read-only) or to translate into clicks. Never hand an operator a command list as their to-do.
+- Offer technical depth in a single closing line: "Want the technical detail?"
+
+### Saying it in operator language
+
+| Internal | Say instead |
+|---|---|
+| IPTC keyword `party-<id>` | the photo's party label |
+| `CO_CaptureDone` action | the auto-label step in Capture One |
+| `watcher-state.json` | the watcher's memory of what it already copied |
+| SMB mount `~/sunday_album` | the Mac's connection to the photo drive |
+| FastAPI / CT 106 | the iPad's app server |
+| PostgreSQL / CT 105 | where the party list is stored |
+| Tailnet / Tailscale | the private network that links the booth gear |
+| `-43 Invalid process output folder` | Capture One can't save to that folder |
+| PID / `pgrep` | whether the watcher is open |
 
 ## Diagnostic workflow
 
@@ -51,6 +79,8 @@ For every issue, work through this ordered checklist:
    - Are photos visible in the shared folder?
 
 ## Common failure signatures and fixes
+
+Each signature below is written for you, not for the operator. Translate before replying, and lead with the fix rather than the diagnosis.
 
 ### Symptom: Capture One hotkey fails with `-43` Invalid process output folder
 **Cause:** Export recipe output folder is on the SMB mount. Capture One's AppleScript `process` command cannot write to SMB-mounted folders.
@@ -117,6 +147,8 @@ Before any of these actions, get explicit user approval:
 - Changing the API env file
 
 ## Diagnostic commands reference
+
+For you to run. Do not paste these at an operator.
 
 ```bash
 # Check SMB mount

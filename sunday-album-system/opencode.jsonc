@@ -1,44 +1,74 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  // OpenCode configuration for the Sunday Album system repository.
-  // This config enables the sunday-album-support agent and its ops skill.
-  //
-  // Default local model: ollama/qwen2.5
-  // Cloud fallback:      ollama/kimi-k2.7-code:cloud
-  //                      (select it in the OpenChamber model picker when the
-  //                      local Ollama model is unavailable or not enough.)
-  //
-  // When Sunday Album becomes its own repo, this file travels with it.
 
   "model": "ollama/qwen2.5",
   "default_agent": "sunday-album-support",
 
+  "instructions": [
+    ".opencode/skills/sunday-album-ops/SKILL.md"
+  ],
+
+  "permissions": [
+    { "action": "edit", "resource": "*", "effect": "ask" },
+    { "action": "shell", "resource": "*", "effect": "ask" },
+    { "action": "external_directory", "resource": "*", "effect": "ask" },
+
+    { "action": "subagent", "resource": "*", "effect": "deny" },
+    { "action": "edit", "resource": "**/sunday_album/parties/**", "effect": "deny" },
+    { "action": "edit", "resource": "**/.env*", "effect": "deny" },
+
+    { "action": "read", "resource": "*", "effect": "allow" },
+    { "action": "external_directory", "resource": "~/.sunday_album/*", "effect": "allow" },
+    { "action": "external_directory", "resource": "~/sunday_album/*", "effect": "allow" },
+
+    { "action": "shell", "resource": "ls *", "effect": "allow" },
+    { "action": "shell", "resource": "cat *", "effect": "allow" },
+    { "action": "shell", "resource": "tail *", "effect": "allow" },
+    { "action": "shell", "resource": "mount *", "effect": "allow" },
+    { "action": "shell", "resource": "pgrep *", "effect": "allow" },
+    { "action": "shell", "resource": "which *", "effect": "allow" },
+    { "action": "shell", "resource": "ps *", "effect": "allow" },
+
+    { "action": "shell", "resource": "./booth/scripts/diagnose.sh*", "effect": "allow" },
+    { "action": "shell", "resource": "bash booth/scripts/diagnose.sh*", "effect": "allow" },
+    { "action": "shell", "resource": "./booth/scripts/mount-smb-share.sh*", "effect": "allow" },
+    { "action": "shell", "resource": "bash booth/scripts/mount-smb-share.sh*", "effect": "allow" }
+  ],
+
   "agents": {
-    // Default agent for general work in this repo
-    "default": "sunday-album-support"
-  },
+    "sunday-album-maintainer": {
+      "description": "Owner or on-call technician only. Can change Sunday Album files when unlocked. Never the default agent.",
+      "mode": "primary",
+      "permissions": [
+        { "action": "edit", "resource": "*", "effect": "ask" },
+        { "action": "shell", "resource": "*", "effect": "ask" },
+        { "action": "external_directory", "resource": "*", "effect": "ask" },
 
-  "skills": {
-    // Auto-load the Sunday Album operations skill when the support agent runs
-    "sunday-album-ops": {
-      "path": ".opencode/skills/sunday-album-ops",
-      "autoLoad": true
+        { "action": "shell", "resource": "[ -n \"$SUNDAY_ALBUM_MAINTAINER\" ] && echo \"ENV_OK\" || echo \"ENV_MISSING\"", "effect": "allow" },
+        { "action": "edit", "resource": "**/sunday_album/parties/**", "effect": "deny" },
+        { "action": "edit", "resource": "**/.env*", "effect": "deny" },
+        { "action": "subagent", "resource": "*", "effect": "deny" },
+        { "action": "shell", "resource": "rm *", "effect": "deny" },
+        { "action": "shell", "resource": "mv *", "effect": "deny" },
+        { "action": "shell", "resource": "sudo *", "effect": "deny" },
+        { "action": "shell", "resource": "pkill *", "effect": "deny" },
+        { "action": "shell", "resource": "kill *", "effect": "deny" },
+        { "action": "shell", "resource": "launchctl *", "effect": "deny" },
+        { "action": "shell", "resource": "docker *", "effect": "deny" },
+        { "action": "shell", "resource": "psql *", "effect": "deny" },
+        { "action": "shell", "resource": "git push *", "effect": "deny" },
+        { "action": "shell", "resource": "chmod *", "effect": "deny" },
+        { "action": "shell", "resource": "chown *", "effect": "deny" }
+      ]
     }
-  },
-
-  "permissions": {
-    // The support agent is read-only by default. Explicit approval is required
-    // for any state-changing action.
-    "read": true,
-    "write": false,
-    "execute": false,
-    "shell": false
   },
 
   "notes": [
     "The sunday-album-support agent is the subject-matter expert for Sunday Album operations and troubleshooting.",
-    "Always approve changes before the agent edits configs, restarts services, remounts shares, or modifies Capture One settings.",
-    "Keep docs/operations-manual.md and docs/setup-guide.md up to date as the system evolves.",
-    "Fallback model when local Ollama/qwen2.5 is unavailable: ollama/kimi-k2.7-code:cloud"
+    "Answers are operator-first: plain language, one next action, and technical depth only when asked. See docs/operator-quick-reference.md.",
+    "The support agent can inspect anything and make safe workflow fixes after confirming, but cannot edit event photos or .env files and cannot use subagents or destructive commands.",
+    "The maintainer agent is never the default, asks before every edit, and cannot touch event photos, .env files, or destructive shell commands.",
+    "The maintainer agent only unlocks when launched with SUNDAY_ALBUM_MAINTAINER=1 and the first message is 'sunday album admin unlock'.",
+    "Keep docs/operations-manual.md and docs/setup-guide.md up to date as the system evolves."
   ]
 }

@@ -141,9 +141,10 @@ open -a OpenChamber /Users/sundayalbum/sunday-album-system/
 ### 2.3 Verify the agent loaded
 
 In OpenChamber, check that:
+- The active workspace is `sunday-album-system`
 - The active agent is `sunday-album-support`
-- The skill `sunday-album-ops` is loaded
-- The model is set to `ollama/qwen2.5` (or whichever local model you pulled)
+- The model selector is set to `ollama/qwen2.5` (or whichever local model you pulled)
+- A second admin agent, `sunday-album-maintainer`, is available but never selected by default
 
 ---
 
@@ -151,29 +152,33 @@ In OpenChamber, check that:
 
 ### 3.1 Using the local model
 
-The `opencode.jsonc` in the Sunday Album repo already defaults to the local model (`ollama/qwen2.5`). In OpenChamber, open the model selector in a new chat and choose `ollama/qwen2.5`.
+The `opencode.jsonc` in the Sunday Album repo defaults to the local model:
 
-### 3.2 Cloud fallback model
+```jsonc
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "ollama/qwen2.5",
+  "default_agent": "sunday-album-support"
+}
+```
 
-If the local model is not responding or you need a stronger model, use the cloud fallback:
+In OpenChamber, start a new chat and select `ollama/qwen2.5` from the model selector.
+
+### 3.2 Fallback to cloud model
+
+If the local model is too slow or inaccurate during an event, switch to the cloud fallback in the model selector:
 
 ```text
 ollama/kimi-k2.7-code:cloud
 ```
 
-To make it available, pull it once through Ollama:
-
-```bash
-ollama pull kimi-k2.7-code:cloud
-```
-
-This only downloads a tiny manifest (the actual inference happens in the cloud). **Running it requires signing in to Ollama** with an account that has Cloud model access:
+This requires a one-time Ollama sign-in on the booth Mac:
 
 ```bash
 ollama login
 ```
 
-If you do not want to sign in to Ollama, the built-in free model shown in OpenChamber (e.g., `Big Pickle`) is also a valid fallback for basic questions.
+Then approve the connection in the browser link it prints. If you do not want to sign in, the built-in free model shown in OpenChamber (e.g., `Big Pickle`) is also a valid fallback for basic questions.
 
 ---
 
