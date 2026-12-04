@@ -344,7 +344,7 @@ Process/Export Recipe must be set to include keywords:
    - Add to Login Items if it should start automatically when the booth Mac boots
 9. Test the file watcher end-to-end: export a photo and verify it lands in
    `/Users/sundayalbum/sunday_album/parties/<party_id>/<filename>`.
-10. Apply database migration `migrate-005-album-url.sql` on CT 105.
+10. Apply database migration `db/migrations/005_album_url.sql` on CT 105.
 11. Configure Cloudflare Tunnel for `download.sundayalbum.co` pointing to the
     Synology and add DSM credentials to `sunday-album-app.env`.
 12. Redeploy the API to CT 106.

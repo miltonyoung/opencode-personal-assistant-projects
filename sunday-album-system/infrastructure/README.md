@@ -9,12 +9,13 @@ Provisioning scripts and reference files for the Sunday Album technical stack.
 | `provision-sundayalbum-db.sh` | Proxmox CT provisioning script for `sundayalbum-db` (CT 105) |
 | `provision-sunday-album-app.sh` | Proxmox CT provisioning script for `sunday-album-app` (CT 106) |
 | `deploy-sunday-album-app.sh` | Deploy the FastAPI app to CT 106 |
-| `init-db.sql` | Initial PostgreSQL schema (run once; future changes via Alembic) |
+| `init-db.sql` | Initial PostgreSQL schema (run once) |
 | `provision.env` | Generated database password for CT 105. **Not committed.** |
 | `sunday-album-app.env` | API environment variables for CT 106. **Not committed.** |
-| `migrate-002-auto-party-id.sql` | Migration: auto-generate party IDs and enforce email NOT NULL |
-| `migrate-003-walkup-flag.sql` | Migration: add is_walkup flag to party table |
-| `migrate-004-booth-table.sql` | Migration: add explicit booth table and foreign keys |
+| `db/migrations/002_auto_party_id.sql` | Migration: auto-generate party IDs and enforce email NOT NULL |
+| `db/migrations/003_walkup_flag.sql` | Migration: add is_walkup flag to party table |
+| `db/migrations/004_booth_table.sql` | Migration: add explicit booth table and foreign keys |
+| `db/migrations/005_album_url.sql` | Migration: add album_url and album_expires_at to party |
 
 ## Provisioning `sundayalbum-db` (CT 105)
 
@@ -39,19 +40,15 @@ Provisioning scripts and reference files for the Sunday Album technical stack.
    ```bash
    pct exec 105 -- sudo -u postgres psql sunday_album -f /tmp/sundayalbum-db-infra/init-db.sql
    ```
-6. (If re-provisioning an existing CT) Apply any pending migration files:
+6. (If re-provisioning an existing CT) Apply any pending migration files from `db/migrations/`:
    ```bash
-   pct exec 105 -- sudo -u postgres psql sunday_album -f /tmp/sundayalbum-db-infra/migrate-002-auto-party-id.sql
+   pct exec 105 -- sudo -u postgres psql sunday_album -f /tmp/sundayalbum-db-infra/migrations/002_auto_party_id.sql
    ```
 7. Verify the Tailscale MagicDNS hostname resolves:
    ```bash
-   pct exec 105 -- sudo -u postgres psql sunday_album -f /tmp/sundayalbum-db-infra/migrate-002-auto-party-id.sql
-   ```
-8. Verify the Tailscale MagicDNS hostname resolves:
-   ```bash
    ping sundayalbum-db.tail006229.ts.net
    ```
-9. Delete the temporary folder:
+8. Delete the temporary folder:
    ```bash
    rm -rf /tmp/sundayalbum-db-infra
    ```
@@ -61,7 +58,7 @@ Provisioning scripts and reference files for the Sunday Album technical stack.
 If the schema changes after initial provisioning, copy the migration file to the Proxmox host and run it against CT 105:
 
 ```bash
-pct exec 105 -- sudo -u postgres psql sunday_album -f /path/to/migrate-NNN-description.sql
+pct exec 105 -- sudo -u postgres psql sunday_album -f /path/to/sunday-album-system/db/migrations/NNN_description.sql
 ```
 
 ## Provisioning `sunday-album-app` (CT 106)
