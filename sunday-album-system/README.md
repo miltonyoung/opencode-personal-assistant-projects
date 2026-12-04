@@ -10,6 +10,7 @@ A tethered photo booth system that routes Capture One photos to party-specific a
 | Step-by-step setup | [`docs/setup-guide.md`](docs/setup-guide.md) |
 | Current state / checkpoint | [`vault/projects/sunday-album-system/checkpoint-2026-12-04.md`](vault/projects/sunday-album-system/checkpoint-2026-12-04.md) |
 | On-site support agent | [`support/README.md`](support/README.md) |
+| Ollama + OpenChamber setup | [`docs/ollama-openchamber-setup.md`](docs/ollama-openchamber-setup.md) |
 | API documentation | [`api/README.md`](api/README.md) |
 | Database setup | [`db/README.md`](db/README.md) |
 | Infrastructure / deployment | [`infrastructure/README.md`](infrastructure/README.md) |
