@@ -10,8 +10,9 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-EXAMPLE="${SCRIPT_DIR}/sunday-album-app.env.example"
-ENV_FILE="${SCRIPT_DIR}/sunday-album-app.env"
+ENV_DIR="${SCRIPT_DIR}/../env"
+EXAMPLE="${ENV_DIR}/sunday-album-app.env.example"
+ENV_FILE="${ENV_DIR}/sunday-album-app.env"
 
 if [ ! -f "${EXAMPLE}" ]; then
     echo "ERROR: ${EXAMPLE} not found."

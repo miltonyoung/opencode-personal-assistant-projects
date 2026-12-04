@@ -6,8 +6,8 @@
 # This script is read-only: it does not change any configuration or state.
 #
 # Usage:
-#   ./diagnose-booth-mac.sh
-#   ./diagnose-booth-mac.sh --json
+#   ./diagnose.sh
+#   ./diagnose.sh --json
 
 set -euo pipefail
 

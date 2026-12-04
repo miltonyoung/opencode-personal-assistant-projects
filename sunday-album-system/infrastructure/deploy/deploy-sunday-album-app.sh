@@ -18,15 +18,17 @@ APP_DIR="/opt/sunday-album-api"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 HOST_SRC_DIR="/home/automation/sunday-album-api"
 
-if [ ! -f "${SCRIPT_DIR}/sunday-album-app.env" ]; then
-  echo "ERROR: ${SCRIPT_DIR}/sunday-album-app.env not found."
+ENV_DIR="${SCRIPT_DIR}/../env"
+
+if [ ! -f "${ENV_DIR}/sunday-album-app.env" ]; then
+  echo "ERROR: ${ENV_DIR}/sunday-album-app.env not found."
   echo "Create it with the API environment variables."
   exit 1
 fi
 
 set -a
-# shellcheck source=sunday-album-app.env
-source "${SCRIPT_DIR}/sunday-album-app.env"
+# shellcheck source=../env/sunday-album-app.env
+source "${ENV_DIR}/sunday-album-app.env"
 set +a
 
 if [ -z "${DATABASE_URL:-}" ]; then

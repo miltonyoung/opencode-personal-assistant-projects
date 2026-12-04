@@ -31,7 +31,7 @@ When the user reports a problem, follow this diagnostic flow:
 
 1. **Clarify the symptom.** Ask: what is happening vs. what should happen? What changed?
 2. **Identify the component.** Is it the iPad, API, database, NAS, booth Mac, Capture One, watcher, or network?
-3. **Run the right diagnostic.** Use the scripts in `support/scripts/` or ask the user to run them and paste output.
+3. **Run the right diagnostic.** Use the scripts in `booth/scripts/` or ask the user to run them and paste output.
 4. **Interpret results.** Compare what you see to the expected state documented in the operations manual.
 5. **Recommend a fix.** Give clear, numbered steps. Get approval before executing any change.
 6. **Verify the fix.** After a change, check that the symptom is resolved.
@@ -47,8 +47,8 @@ When the user reports a problem, follow this diagnostic flow:
 
 - `docs/operations-manual.md` — complete system reference
 - `docs/setup-guide.md` — step-by-step setup for new booth Macs and events
-- `support/scripts/diagnose-booth-mac.sh` — primary booth Mac diagnostic script
-- `support/README.md` — how to use this support agent
+- `booth/scripts/diagnose.sh` — primary booth Mac diagnostic script
+- `docs/support-agent.md` — how to use this support agent
 
 ## Trigger phrases
 

@@ -1,4 +1,4 @@
-:# Sunday Album Operations Skill
+# Sunday Album Operations Skill
 
 ## When to load
 
@@ -90,7 +90,7 @@ For every issue, work through this ordered checklist:
 2. Install Capture One 16.5.11.15
 3. Install Python packages for watcher: `watchdog`, `iptcinfo3`, `wxPython`, `py2app`
 4. Create `~/.sunday_album/config.json` from `config.example.json`
-5. Run `macos-mount-sunday-album.sh` to store SMB credentials and mount `~/sunday_album`
+5. Run `booth/scripts/mount-smb-share.sh` to store SMB credentials and mount `~/sunday_album`
 6. Copy AppleScripts to `~/Library/Scripts/Capture One Scripts/`
 7. Configure Capture One:
    - Add Auto-Tag script to Capture Done action

@@ -158,7 +158,7 @@ Ask the agent:
 It should run or guide you to run:
 
 ```bash
-/Users/sundayalbum/sunday-album-system/support/scripts/diagnose-booth-mac.sh
+/Users/sundayalbum/sunday-album-system/booth/scripts/diagnose.sh
 ```
 
 ### 4.3 Troubleshooting test

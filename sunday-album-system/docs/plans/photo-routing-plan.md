@@ -166,10 +166,10 @@ For Option 1 this step is manual. A future upgrade can call the DSM API to gener
 
 ```
 opencode-personal-assistant-projects/sunday-album-system/
-├── photo-routing-plan.md               # this plan
+├── docs/plans/photo-routing-plan.md               # this plan
 ├── auto-tag-party.applescript          # background keyword script source
-├── export-unexported.applescript       # manual export script source
-├── capture-one-auto-export-plan.md     # original research notes
+├── booth/capture-one/export-unexported.applescript       # manual export script source
+├── docs/plans/capture-one-auto-export-plan.md     # original research notes
 ├── db/                                 # database docs and schema
 ├── api/                                # FastAPI check-in service
 └── watcher/                            # file watcher / router (future)
@@ -393,7 +393,7 @@ if __name__ == "__main__":
    ```
 3. Compile and install scripts:
    - `auto-tag-party.applescript` → `Background Scripts/Auto Tag Party.scpt`
-   - `export-unexported.applescript` → `Capture One Scripts/Export Unexported.scpt`
+   - `booth/capture-one/export-unexported.applescript` → `Capture One Scripts/Export Unexported.scpt`
 4. Restart Capture One so background scripts load.
 5. Bind hotkey:
    - System Settings → Keyboard → Keyboard Shortcuts → App Shortcuts.

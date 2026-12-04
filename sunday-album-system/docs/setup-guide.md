@@ -1,4 +1,4 @@
-:# Sunday Album Setup Guide
+# Sunday Album Setup Guide
 
 Step-by-step guide to setting up a new booth Mac from scratch and preparing for an event.
 
@@ -88,7 +88,7 @@ Run the mount setup script from the repo:
 
 ```bash
 cd /path/to/repo
-./macos-mount-sunday-album.sh
+./booth/scripts/mount-smb-share.sh
 ```
 
 You will be prompted for:
@@ -125,8 +125,8 @@ mkdir -p ~/Library/Scripts/Capture\ One\ Scripts
 From the repo:
 
 ```bash
-osacompile -o "~/Library/Scripts/Capture One Scripts/Auto-Tag Party.scpt" sundayalbum-auto-tag-party.applescript
-osacompile -o "~/Library/Scripts/Capture One Scripts/Export Unexported.scpt" export-unexported.applescript
+osacompile -o "~/Library/Scripts/Capture One Scripts/Auto-Tag Party.scpt" booth/capture-one/auto-tag-party.applescript
+osacompile -o "~/Library/Scripts/Capture One Scripts/Export Unexported.scpt" booth/capture-one/export-unexported.applescript
 ```
 
 ### 3.3 Bind Auto-Tag script to Capture Done
@@ -194,7 +194,7 @@ From the repo:
 
 ```bash
 cd /path/to/repo
-python3 setup.py py2app
+python3 booth/watcher/setup.py py2app
 ```
 
 This creates `dist/Sunday Album Photo Watcher.app`.

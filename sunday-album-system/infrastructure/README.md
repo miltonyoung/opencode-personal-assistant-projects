@@ -6,16 +6,18 @@ Provisioning scripts and reference files for the Sunday Album technical stack.
 
 | File | Purpose |
 |---|---|
-| `provision-sundayalbum-db.sh` | Proxmox CT provisioning script for `sundayalbum-db` (CT 105) |
-| `provision-sunday-album-app.sh` | Proxmox CT provisioning script for `sunday-album-app` (CT 106) |
-| `deploy-sunday-album-app.sh` | Deploy the FastAPI app to CT 106 |
+| `proxmox/provision-sundayalbum-db.sh` | Proxmox CT provisioning script for `sundayalbum-db` (CT 105) |
+| `proxmox/provision-sunday-album-app.sh` | Proxmox CT provisioning script for `sunday-album-app` (CT 106) |
+| `deploy/deploy-sunday-album-app.sh` | Deploy the FastAPI app to CT 106 |
+| `deploy/deploy-sunday-album-app-env-example.sh` | Helper to generate `env/sunday-album-app.env` from the example template |
 | `init-db.sql` | Initial PostgreSQL schema (run once) |
-| `provision.env` | Generated database password for CT 105. **Not committed.** |
-| `sunday-album-app.env` | API environment variables for CT 106. **Not committed.** |
-| `db/migrations/002_auto_party_id.sql` | Migration: auto-generate party IDs and enforce email NOT NULL |
-| `db/migrations/003_walkup_flag.sql` | Migration: add is_walkup flag to party table |
-| `db/migrations/004_booth_table.sql` | Migration: add explicit booth table and foreign keys |
-| `db/migrations/005_album_url.sql` | Migration: add album_url and album_expires_at to party |
+| `env/provision.env` | Generated database password for CT 105. **Not committed.** |
+| `env/sunday-album-app.env` | API environment variables for CT 106. **Not committed.** |
+| `env/sunday-album-app.env.example` | Example template for the API env file |
+| `../db/migrations/002_auto_party_id.sql` | Migration: auto-generate party IDs and enforce email NOT NULL |
+| `../db/migrations/003_walkup_flag.sql` | Migration: add is_walkup flag to party table |
+| `../db/migrations/004_booth_table.sql` | Migration: add explicit booth table and foreign keys |
+| `../db/migrations/005_album_url.sql` | Migration: add album_url and album_expires_at to party |
 
 ## Provisioning `sundayalbum-db` (CT 105)
 
@@ -29,8 +31,8 @@ Provisioning scripts and reference files for the Sunday Album technical stack.
 3. Run as root:
    ```bash
    cd /tmp/sundayalbum-db-infra
-   chmod +x provision-sundayalbum-db.sh
-   ./provision-sundayalbum-db.sh
+   chmod +x proxmox/provision-sundayalbum-db.sh
+   ./proxmox/provision-sundayalbum-db.sh
    ```
 4. Authenticate Tailscale when the script prints the auth URL:
    ```bash
@@ -89,8 +91,8 @@ pct exec 105 -- sudo -u postgres psql sunday_album -f /path/to/sunday-album-syst
 5. Run as root:
    ```bash
    cd /tmp/sundayalbum-app-infra
-   chmod +x provision-sunday-album-app.sh
-   ./provision-sunday-album-app.sh
+   chmod +x proxmox/provision-sunday-album-app.sh
+   ./proxmox/provision-sunday-album-app.sh
    ```
 6. Authenticate Tailscale on CT 106:
    ```bash
@@ -102,8 +104,8 @@ pct exec 105 -- sudo -u postgres psql sunday_album -f /path/to/sunday-album-syst
    ```
 8. Deploy the API:
    ```bash
-   chmod +x deploy-sunday-album-app.sh
-   ./deploy-sunday-album-app.sh
+   chmod +x deploy/deploy-sunday-album-app.sh
+   ./deploy/deploy-sunday-album-app.sh
    ```
 9. Verify the API:
    ```bash
@@ -119,7 +121,7 @@ pct exec 105 -- sudo -u postgres psql sunday_album -f /path/to/sunday-album-syst
 After the server infrastructure is provisioned, each booth Mac must mount the
 Sunday Album SMB share so Capture One can read `active_party.txt`.
 
-See `../macos-mount-sunday-album.sh` and `../capture-one-auto-export-plan.md` for
+See `../booth/scripts/mount-smb-share.sh` and `../docs/plans/capture-one-auto-export-plan.md` for
 the booth-side setup steps.
 
 ## Guest album access

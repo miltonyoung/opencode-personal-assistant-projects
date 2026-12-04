@@ -127,5 +127,5 @@ pct exec "${CTID}" -- mkdir -p "${CT_MOUNT}/booth"
 
 echo ""
 echo "=== CT ${CTID} provisioning complete ==="
-echo "Next: deploy the API with the deploy-sunday-album-app.sh script."
+echo "Next: deploy the API with the deploy/deploy-sunday-album-app.sh script."
 pct status "${CTID}"

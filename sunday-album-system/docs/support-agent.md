@@ -1,13 +1,13 @@
-:# Sunday Album Support Agent
+# Sunday Album Support Agent
 
-This directory contains the **Sunday Album Support Agent** — an OpenCode agent designed to run on the booth Mac and help operators troubleshoot, set up, and operate the Sunday Album photo booth system.
+The **Sunday Album Support Agent** — an OpenCode agent designed to run on the booth Mac and help operators troubleshoot, set up, and operate the Sunday Album photo booth system.
 
 ## What it is
 
 - An OpenCode agent definition: `.opencode/agents/sunday-album-support.md`
 - An operations skill: `.opencode/skills/sunday-album-ops/SKILL.md`
 - A knowledge base: `docs/operations-manual.md` and `docs/setup-guide.md`
-- Diagnostic scripts: `support/scripts/`
+- Diagnostic scripts: `booth/scripts/`
 
 ## How to use it
 
@@ -59,18 +59,18 @@ kimi-k2.7-code:cloud
 
 ## Diagnostic scripts
 
-### `support/scripts/diagnose-booth-mac.sh`
+### `booth/scripts/diagnose.sh`
 
 Run this on the booth Mac for a quick health check.
 
 ```bash
-./support/scripts/diagnose-booth-mac.sh
+./booth/scripts/diagnose.sh
 ```
 
 JSON output for programmatic use:
 
 ```bash
-./support/scripts/diagnose-booth-mac.sh --json
+./booth/scripts/diagnose.sh --json
 ```
 
 Checks include:

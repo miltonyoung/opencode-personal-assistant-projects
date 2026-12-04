@@ -49,10 +49,10 @@ so the AppleScript can read `active_party.txt`.
 
 ### Automated setup
 
-Run `macos-mount-sunday-album.sh` on the booth Mac:
+Run `booth/scripts/mount-smb-share.sh` on the booth Mac:
 
 ```bash
-./macos-mount-sunday-album.sh
+./booth/scripts/mount-smb-share.sh
 ```
 
 It will:
@@ -134,19 +134,19 @@ Source files tracked in this repo:
 
 ```
 sunday-album-system/
-├── sundayalbum-auto-tag-party.applescript
-├── export-unexported.applescript
-├── sundayalbum-watcher.py               # file watcher/router for booth Mac
-├── setup.py                             # py2app build script for the watcher
+├── booth/capture-one/auto-tag-party.applescript
+├── booth/capture-one/export-unexported.applescript
+├── booth/watcher/sundayalbum-watcher.py               # file watcher/router for booth Mac
+├── booth/watcher/setup.py                             # py2app build script for the watcher
 ├── config.example.json
-└── macos-mount-sunday-album.sh
+└── booth/scripts/mount-smb-share.sh
 ```
 
 The watcher is built into a native macOS `.app` bundle (`Sunday Album Photo
 Watcher.app`) using `py2app`. Install the `.app` in `/Applications` on each
 booth Mac.
 
-## Draft script — Auto Tag Party (`sundayalbum-auto-tag-party.applescript`)
+## Draft script — Auto Tag Party (`booth/capture-one/auto-tag-party.applescript`)
 
 ```applescript
 (*
@@ -218,7 +218,7 @@ on readActiveParty(partyFile)
 end readActiveParty
 ```
 
-## Draft script — Export Unexported (`export-unexported.applescript`)
+## Draft script — Export Unexported (`booth/capture-one/export-unexported.applescript`)
 
 ```applescript
 (*
@@ -268,7 +268,7 @@ end tell
 
 ## Installation steps
 
-1. Run `macos-mount-sunday-album.sh` to mount the Sunday Album SMB share on the
+1. Run `booth/scripts/mount-smb-share.sh` to mount the Sunday Album SMB share on the
    booth Mac so the AppleScript can read `active_party.txt`. The share will appear
    at `/Users/sundayalbum/sunday_album`.
 2. Create the booth config file:
@@ -335,7 +335,7 @@ Process/Export Recipe must be set to include keywords:
 7. Test manual export hotkey and verify `exported` keyword + output.
 8. Build and install the file watcher app:
    - Install dependencies: `pip3 install --user watchdog iptcinfo3 Pillow wxPython py2app`
-   - Build: `python3 setup.py py2app`
+   - Build: `python3 booth/watcher/setup.py py2app`
    - Move `dist/Sunday Album Photo Watcher.app` to `/Applications`
    - Launch from Launchpad or `/Applications`
    - Select the **staging folder** where Capture One exports JPEGs

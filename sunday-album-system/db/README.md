@@ -86,7 +86,7 @@ export DATABASE_URL="postgresql://sunday_album_app:<password>@sundayalbum-db.tai
 
 ## Provisioning plan
 
-1. Run `sunday-album-system/infrastructure/provision-sundayalbum-db.sh` as root on the Proxmox host.
+1. Run `sunday-album-system/infrastructure/proxmox/provision-sundayalbum-db.sh` as root on the Proxmox host.
 2. Authenticate Tailscale on CT 105 when prompted.
 3. Verify `sundayalbum-db.tail006229.ts.net` resolves and PostgreSQL accepts connections.
 4. Run initial Alembic migration from `sunday-album-system/api/`.

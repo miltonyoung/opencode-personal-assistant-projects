@@ -1,4 +1,4 @@
-:# Sunday Album Operations Manual
+# Sunday Album Operations Manual
 
 This manual is the authoritative reference for the Sunday Album photo booth system. It is intended for the Sunday Album Support agent and on-site operators.
 
@@ -120,7 +120,7 @@ iPad (Tailnet) talks to FastAPI app
 
 ### 3.6 Watcher app
 
-- Built from `sundayalbum-watcher.py` using `setup.py` + py2app
+- Built from `booth/watcher/sundayalbum-watcher.py` using `booth/watcher/setup.py` + py2app
 - Watches a local staging folder for new JPEGs
 - Reads IPTC keyword `party-<id>`
 - Copies files (not moves) to `~/sunday_album/parties/<party_id>/`
@@ -128,10 +128,10 @@ iPad (Tailnet) talks to FastAPI app
 
 ### 3.7 Capture One scripts
 
-- `Auto-Tag Party.scpt` (from `sundayalbum-auto-tag-party.applescript`)
+- `Auto-Tag Party.scpt` (from `booth/capture-one/auto-tag-party.applescript`)
   - Hooked to `CO_CaptureDone`
   - Tags latest variant with `party-<id>`
-- `Export Unexported.scpt` (from `export-unexported.applescript`)
+- `Export Unexported.scpt` (from `booth/capture-one/export-unexported.applescript`)
   - Bound to hotkey `⌘⇧E`
   - Exports variants that don't have `exported` keyword
   - Adds `exported` keyword after export
@@ -338,7 +338,7 @@ SHARE_LINK_EXPIRE_DAYS=30
 
 **Fixes:**
 - Connect iPad to Tailscale.
-- If CT 106 is down, redeploy using `deploy-sunday-album-app.sh`.
+- If CT 106 is down, redeploy using `infrastructure/deploy/deploy-sunday-album-app.sh`.
 
 ### 8.5 Share link doesn't work for guests
 
@@ -371,7 +371,7 @@ If the link doesn't work even on Tailnet:
 
 ## 9. Diagnostic scripts
 
-### 9.1 `support/scripts/diagnose-booth-mac.sh`
+### 9.1 `booth/scripts/diagnose.sh`
 
 Run this on the booth Mac to check local health.
 
@@ -391,7 +391,7 @@ From the support session, you can also run:
 
 ```bash
 # Booth Mac SMB and watcher
-ssh sundayalbum@192.168.0.221 bash /path/to/diagnose-booth-mac.sh
+ssh sundayalbum@192.168.0.221 bash /path/to/diagnose.sh
 
 # API health via Proxmox
 ssh root@192.168.0.244 pct exec 106 -- curl -s http://localhost/health
@@ -413,7 +413,7 @@ ssh root@192.168.0.244 pct exec 105 -- pg_isready
 If that fails because the password is not in Keychain, re-run the setup:
 
 ```bash
-/path/to/repo/macos-mount-sunday-album.sh
+/path/to/repo/booth/scripts/mount-smb-share.sh
 ```
 
 ### 10.2 Restart watcher app
@@ -434,7 +434,7 @@ Or redeploy fully:
 
 ```bash
 cd /tmp/sundayalbum-app-infra
-./deploy-sunday-album-app.sh
+./infrastructure/deploy/deploy-sunday-album-app.sh
 ```
 
 ### 10.4 Reset active party manually

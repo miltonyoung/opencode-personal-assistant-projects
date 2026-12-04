@@ -3,7 +3,7 @@
 # Run once to store credentials and add the mount helper as a Login Item.
 #
 # Usage:
-#   ./macos-mount-sunday-album.sh
+#   ./booth/scripts/mount-smb-share.sh
 #
 # This script:
 #   1. Stores SMB credentials in the macOS Keychain.
