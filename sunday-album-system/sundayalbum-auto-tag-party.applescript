@@ -17,21 +17,16 @@ on CO_CaptureDone(rawFilePath)
 	
 	tell application "Capture One"
 		tell front document
-			-- Capture One fires CO_CaptureDone immediately; the new variant is usually
-			-- the last one in the collection or the current selection. Try selection first,
-			-- then fall back to the last variant.
-			set targetVariants to {}
-			try
-				set targetVariants to selected variants
-			end try
-			
-			if (count of targetVariants) is 0 then
-				set allVariants to variants
-				set variantCount to count of allVariants
-				if variantCount > 0 then
-					set targetVariants to {item variantCount of allVariants}
-				end if
+			-- Capture One fires CO_CaptureDone immediately after a tethered capture.
+			-- The new variant is the last one in the document's variants list, so tag
+			-- only that one and never the whole selection.
+			set allVariants to variants
+			set variantCount to count of allVariants
+			if variantCount is 0 then
+				display notification "No variants found to tag." with title "Sunday Album Party Tag"
+				return
 			end if
+			set targetVariants to {item variantCount of allVariants}
 			
 			if (count of targetVariants) is 0 then
 				display notification "Could not find a variant to tag for " & rawFilePath with title "Sunday Album Party Tag"

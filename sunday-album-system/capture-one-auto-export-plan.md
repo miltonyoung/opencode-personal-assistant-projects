@@ -160,21 +160,16 @@ on CO_CaptureDone(rawFilePath)
 	
 	tell application "Capture One"
 		tell front document
-			-- Capture One fires CO_CaptureDone immediately; the new variant is usually
-			-- the last one in the collection or the current selection. Try selection first,
-			-- then fall back to the last variant.
-			set targetVariants to {}
-			try
-				set targetVariants to selected variants
-			end try
-			
-			if (count of targetVariants) is 0 then
-				set allVariants to variants
-				set variantCount to count of allVariants
-				if variantCount > 0 then
-					set targetVariants to {item variantCount of allVariants}
-				end if
+			-- Capture One fires CO_CaptureDone immediately after a tethered capture.
+			-- The new variant is the last one in the document's variants list, so tag
+			-- only that one and never the whole selection.
+			set allVariants to variants
+			set variantCount to count of allVariants
+			if variantCount is 0 then
+				display notification "No variants found to tag." with title "Sunday Album Party Tag"
+				return
 			end if
+			set targetVariants to {item variantCount of allVariants}
 			
 			if (count of targetVariants) is 0 then
 				display notification "Could not find a variant to tag for " & rawFilePath with title "Sunday Album Party Tag"
@@ -217,7 +212,7 @@ on readActiveParty(partyFile)
 end readActiveParty
 ```
 
-## Draft script — Export Unexported
+## Draft script — Export Unexported (`export-unexported.applescript`)
 
 ```applescript
 (*
@@ -247,20 +242,20 @@ tell application "Capture One"
 		set exportCount to count of unexportedVariants
 		
 		if exportCount is 0 then
-			display notification "No unexported photos found." with title "Export Unexported"
+			display notification "No unexported photos found." with title "Sunday Album Export"
 			return
 		end if
 		
 		repeat with v in unexportedVariants
 			tell v to make keyword with properties {name:"exported"}
-			set rawPath to POSIX path of (image file of parent image of v as alias)
-			set batchID to process rawPath
+			-- Process the variant object directly instead of converting to a path.
+			set batchID to process v
 			if batchID starts with "ERROR" then
-				display notification batchID with title "Export Error"
+				display notification batchID with title "Sunday Album Export Error"
 			end if
 		end repeat
 		
-		display notification "Queued " & exportCount & " photo(s) for export." with title "Export Unexported"
+		display notification "Queued " & exportCount & " photo(s) for export." with title "Sunday Album Export"
 	end tell
 end tell
 ```
@@ -268,7 +263,8 @@ end tell
 ## Installation steps
 
 1. Run `macos-mount-sunday-album.sh` to mount the Sunday Album SMB share on the
-   booth Mac so `/Volumes/sunday_album` is available at login.
+   booth Mac so the AppleScript can read `active_party.txt`. The share will appear
+   at `/Users/sundayalbum/sunday_album`.
 2. Create the booth config file:
    ```bash
    mkdir -p ~/.sunday_album
@@ -284,12 +280,21 @@ end tell
 5. Copy `Sunday Album Auto Tag Party.scpt` into `Background Scripts/`.
 6. Copy `Export Unexported.scpt` into `Capture One Scripts/`.
 7. Restart Capture One so background scripts are loaded.
-8. For the export hotkey:
+8. Configure **Next Capture Adjustments** so new captures don't inherit old keywords:
+   - Open the **Capture** tool tab (left panel)
+   - Find **Next Capture Adjustments**
+   - Set it to **Copy specific from last...**
+   - Include everything **except** Keywords
+
+   If you skip this, every new tethered shot will copy all keywords from the
+   previous/selected variant, causing multiple `party-*` and `exported` tags to
+   appear on every photo.
+9. For the export hotkey:
    - **System Settings → Keyboard → Keyboard Shortcuts → App Shortcuts**
    - Add a shortcut for **Capture One** with menu title exactly `Export Unexported`.
    - If the shortcut does not appear in System Settings, add a dummy shortcut
-     first, quit Capture One and System Settings, run the script installer once,
-     then remove the dummy and add the real shortcut.
+     first, quit Capture One and System Settings, run the script once from the
+     Scripts menu, then remove the dummy and add the real shortcut.
 
 ## Recipe metadata requirement
 
@@ -317,11 +322,12 @@ Process/Export Recipe must be set to include keywords:
 
 1. Finalize answers to the open questions above.
 2. Set up SMB auto-mount on the booth Mac.
-3. Create `~/.sunday_album/config` on the booth Mac.
+3. Create `~/.sunday_album/config.json` on the booth Mac.
 4. Compile and install both `.scpt` files on the Mac.
-5. Test a tethered shot: verify `party-<id>` keyword is applied.
-6. Test manual export hotkey and verify `exported` keyword + output.
-7. Update this plan with any script fixes and commit the final scripts.
+5. Configure **Next Capture Adjustments** so new captures don't inherit old keywords.
+6. Test a tethered shot: verify only the latest variant gets exactly one `party-<id>` keyword.
+7. Test manual export hotkey and verify `exported` keyword + output.
+8. Update this plan with any script fixes and commit the final scripts.
 
 ## References
 

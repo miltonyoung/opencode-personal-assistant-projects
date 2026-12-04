@@ -1,7 +1,7 @@
 (*
   Sunday Album manual export hotkey.
   Export all unexported variants in the current collection.
-  Adds keyword "exported" and processes each using enabled recipes.
+  Adds keyword "exported" and processes each variant using enabled recipes.
 *)
 
 use AppleScript version "2.4"
@@ -32,8 +32,8 @@ tell application "Capture One"
 		
 		repeat with v in unexportedVariants
 			tell v to make keyword with properties {name:"exported"}
-			set rawPath to POSIX path of (image file of parent image of v as alias)
-			set batchID to process rawPath
+			-- Process the variant object directly instead of converting to a path.
+			set batchID to process v
 			if batchID starts with "ERROR" then
 				display notification batchID with title "Sunday Album Export Error"
 			end if
