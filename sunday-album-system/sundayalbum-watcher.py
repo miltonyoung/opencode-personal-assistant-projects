@@ -118,24 +118,27 @@ class WatcherFrame(wx.Frame):
         staging_hint.SetForegroundColour(wx.Colour(120, 120, 120))
         sizer.Add(staging_hint, flag=wx.LEFT | wx.RIGHT, border=16)
 
-        # Destination (read-only info)
-        dest_label = wx.StaticText(panel, label="Destination (fixed):")
-        sizer.Add(dest_label, flag=wx.LEFT | wx.RIGHT | wx.TOP, border=16)
+        # Destination (read-only info box)
+        dest_box = wx.StaticBox(panel, label="Destination (fixed)")
+        dest_box_sizer = wx.StaticBoxSizer(dest_box, wx.VERTICAL)
 
         dest_info = wx.TextCtrl(
-            panel,
+            dest_box,
             value=self.destination_path,
             style=wx.TE_READONLY | wx.TE_MULTILINE,
         )
-        dest_info.SetMinSize((-1, 48))
-        sizer.Add(dest_info, flag=wx.LEFT | wx.RIGHT | wx.TOP | wx.EXPAND, border=16)
+        dest_info.SetMinSize((-1, 44))
+        dest_info.SetBackgroundColour(wx.Colour(245, 245, 247))
+        dest_box_sizer.Add(dest_info, flag=wx.EXPAND | wx.ALL, border=10)
 
         dest_hint = wx.StaticText(
-            panel,
-            label=f"Photos will be copied to {self.destination_path}/<party_id>/<filename>",
+            dest_box,
+            label=f"Photos copied to {self.destination_path}/<party_id>/<filename>",
         )
         dest_hint.SetForegroundColour(wx.Colour(120, 120, 120))
-        sizer.Add(dest_hint, flag=wx.LEFT | wx.RIGHT, border=16)
+        dest_box_sizer.Add(dest_hint, flag=wx.LEFT | wx.RIGHT | wx.BOTTOM, border=10)
+
+        sizer.Add(dest_box_sizer, flag=wx.LEFT | wx.RIGHT | wx.TOP | wx.EXPAND, border=16)
 
         # Control buttons
         button_sizer = wx.BoxSizer(wx.HORIZONTAL)

@@ -281,6 +281,7 @@
               ? `<button class="btn btn-danger btn-sm end-party" data-id="${escapeHtml(p.id)}">End</button>`
               : `<button class="btn btn-primary btn-sm start-party" data-id="${escapeHtml(p.id)}">Start</button>`
             }
+            <button class="btn btn-secondary btn-sm qr-party" data-id="${escapeHtml(p.id)}">QR</button>
             <button class="btn btn-secondary btn-sm edit-party" data-id="${escapeHtml(p.id)}">Edit</button>
             <button class="btn btn-secondary btn-sm delete-party" data-id="${escapeHtml(p.id)}">Delete</button>
           </div>
@@ -294,6 +295,9 @@
     });
     partiesList.querySelectorAll('.end-party').forEach(btn => {
       btn.onclick = () => endSession(endSessionBtn);
+    });
+    partiesList.querySelectorAll('.qr-party').forEach(btn => {
+      btn.onclick = () => openPartyQr(btn.dataset.id);
     });
     partiesList.querySelectorAll('.edit-party').forEach(btn => {
       btn.onclick = () => openEditParty(btn.dataset.id);
@@ -501,6 +505,45 @@
         setLoading(submit, false);
       }
     };
+  }
+
+  async function openPartyQr(id) {
+    const p = findParty(id);
+    if (!p) return;
+
+    showModal('Party Album Link', `
+      <p>Generating link for <strong>${escapeHtml(p.party_name)}</strong>...</p>
+      <div id="qr-modal-loading" class="empty-state"><div class="spinner" style="border-color:rgba(0,0,0,0.2);border-top-color:var(--primary)"></div></div>
+      <div id="qr-modal-content" style="display:none;text-align:center">
+        <div class="qr-frame"><div id="qr-modal-code"></div></div>
+        <p id="qr-modal-url" style="word-break:break-all;color:var(--muted);"></p>
+      </div>
+    `);
+
+    try {
+      const result = await api('POST', `/album/${encodeURIComponent(id)}/link`);
+      const albumUrl = result?.album_url || getAlbumUrl(id);
+      p.album_url = albumUrl;
+
+      document.getElementById('qr-modal-loading').style.display = 'none';
+      const content = document.getElementById('qr-modal-content');
+      content.style.display = 'block';
+      document.getElementById('qr-modal-url').textContent = albumUrl;
+
+      const container = document.getElementById('qr-modal-code');
+      container.innerHTML = '';
+      new QRCode(container, {
+        text: albumUrl,
+        width: 280,
+        height: 280,
+        colorDark: '#000000',
+        colorLight: '#ffffff',
+        correctLevel: QRCode.CorrectLevel.M,
+      });
+    } catch (err) {
+      toast(err.message, 'error');
+      closeModal();
+    }
   }
 
   function openEditParty(id) {
