@@ -224,6 +224,10 @@ def create_album_link(
     if not party:
         raise HTTPException(status_code=404, detail="Party not found")
 
+    # Ensure the party's photo folder exists on the SMB share before asking DSM
+    # to create a public share link for it.
+    _party_dir(party_id).mkdir(parents=True, exist_ok=True)
+
     album_url, expires_at = dsm.create_party_album_link(party_id)
     party.album_url = album_url
     party.album_expires_at = expires_at

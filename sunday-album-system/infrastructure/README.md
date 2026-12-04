@@ -152,6 +152,11 @@ Set `PUBLIC_ALBUM_HOST=https://download.sundayalbum.co` in `sunday-album-app.env
 so the API rewrites the DSM share URL to use that public host. If it is omitted,
 the raw DSM share URL is returned.
 
+When using the Synology over Tailscale MagicDNS (e.g. `https://gringotts.tail006229.ts.net:5001`)
+the DSM certificate is self-signed, so set `DSM_VERIFY_SSL=false` in the env file.
+Once you move to a publicly trusted certificate on `download.sundayalbum.co`, you
+can set it back to `true`.
+
 ## Post-provisioning cleanup
 
 Delete the temporary folders from the Proxmox host after provisioning and deployment are complete. The canonical scripts remain in the projects repo.

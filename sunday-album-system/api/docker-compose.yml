@@ -22,7 +22,7 @@ services:
       BOOTH_ID: ${BOOTH_ID:-}
     volumes:
       - ${ACTIVE_PARTY_SHARE_ROOT}:${ACTIVE_PARTY_SHARE_ROOT}:rw
-      - ${ALBUM_PHOTO_ROOT}:${ALBUM_PHOTO_ROOT}:ro
+      - ${ALBUM_PHOTO_ROOT}:${ALBUM_PHOTO_ROOT}:rw
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]

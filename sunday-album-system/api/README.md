@@ -54,7 +54,7 @@ All endpoints below accept a `booth_id` query parameter or `X-Booth-ID` header. 
 | `DSM_BASE_URL` | yes* | URL to reach the Synology DSM API (e.g. `https://gringotts.tail006229.ts.net:5001`) |
 | `DSM_USER` | yes* | DSM username for creating share links |
 | `DSM_PASSWORD` | yes* | DSM password for that user |
-| `DSM_VERIFY_SSL` | no | Whether to verify DSM SSL certificate (default `true`) |
+| `DSM_VERIFY_SSL` | no | Whether to verify DSM SSL certificate. Set to `false` when using Tailscale MagicDNS with a self-signed DSM cert (default `false`). |
 | `DSM_ALBUM_ROOT` | no | File Station path to party folders (default `/sunday_album/parties`) |
 | `PUBLIC_ALBUM_HOST` | no | Public host to rewrite share links to (e.g. `https://download.sundayalbum.co`). If omitted, the raw DSM share URL is returned. |
 | `SHARE_LINK_EXPIRE_DAYS` | no | Expiration for DSM share links (default `30`) |
