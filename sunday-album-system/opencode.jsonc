@@ -1,4 +1,4 @@
-:{
+{
   // OpenCode configuration for the Sunday Album system repository.
   // This config enables the sunday-album-support agent and its ops skill.
   //
@@ -19,13 +19,14 @@
 
   "models": {
     // Preferred local model via Ollama on the booth Mac.
-    // Install with: ollama pull llama3.1
+    // Install with: ollama pull qwen2.5
     "local": {
       "provider": "ollama",
-      "model": "llama3.1"
+      "model": "qwen2.5"
     },
 
     // Fallback cloud model if local inference is unavailable or insufficient.
+    // Requires internet access and the appropriate provider setup.
     "cloud": {
       "provider": "ollama",
       "model": "kimi-k2.7-code:cloud"
