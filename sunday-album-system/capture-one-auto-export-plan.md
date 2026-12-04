@@ -136,9 +136,15 @@ Source files tracked in this repo:
 sunday-album-system/
 ├── sundayalbum-auto-tag-party.applescript
 ├── export-unexported.applescript
+├── sundayalbum-watcher.py               # file watcher/router for booth Mac
+├── setup.py                             # py2app build script for the watcher
 ├── config.example.json
 └── macos-mount-sunday-album.sh
 ```
+
+The watcher is built into a native macOS `.app` bundle (`Sunday Album Photo
+Watcher.app`) using `py2app`. Install the `.app` in `/Applications` on each
+booth Mac.
 
 ## Draft script — Auto Tag Party (`sundayalbum-auto-tag-party.applescript`)
 
@@ -327,7 +333,18 @@ Process/Export Recipe must be set to include keywords:
 5. Configure **Next Capture Adjustments** so new captures don't inherit old keywords.
 6. Test a tethered shot: verify only the latest variant gets exactly one `party-<id>` keyword.
 7. Test manual export hotkey and verify `exported` keyword + output.
-8. Update this plan with any script fixes and commit the final scripts.
+8. Build and install the file watcher app:
+   - Install dependencies: `pip3 install --user watchdog iptcinfo3 Pillow wxPython py2app`
+   - Build: `python3 setup.py py2app`
+   - Move `dist/Sunday Album Photo Watcher.app` to `/Applications`
+   - Launch from Launchpad or `/Applications`
+   - Select staging folder (Capture One export output) and destination base
+     folder (e.g. `/Users/sundayalbum/sunday_album/events`)
+   - Click **Start Watcher**
+   - Add to Login Items if it should start automatically when the booth Mac boots
+9. Test the file watcher end-to-end: export a photo and verify it lands in
+   `<destination>/<party_id>/<filename>`.
+10. Update this plan with any script fixes and commit the final scripts.
 
 ## References
 
