@@ -31,6 +31,40 @@ LOG_PATH = CONFIG_DIR / "watcher.log"
 PARTY_KEYWORD_RE = re.compile(r"^party-(.+)$")
 
 
+def _destination_key(destination_base: Path) -> str:
+    return str(destination_base.resolve())
+
+
+def load_state(destination_base: Path) -> dict:
+    CONFIG_DIR.mkdir(parents=True, exist_ok=True)
+    state_path = CONFIG_DIR / "watcher-state.json"
+    data = {"destinations": {}}
+    if state_path.exists():
+        try:
+            with open(state_path, "r", encoding="utf-8") as f:
+                data = json.load(f)
+        except Exception:
+            pass
+    dest_key = _destination_key(destination_base)
+    return data["destinations"].get(dest_key, {"copied": {}})
+
+
+def save_state(destination_base: Path, state: dict) -> None:
+    CONFIG_DIR.mkdir(parents=True, exist_ok=True)
+    state_path = CONFIG_DIR / "watcher-state.json"
+    data = {"destinations": {}}
+    if state_path.exists():
+        try:
+            with open(state_path, "r", encoding="utf-8") as f:
+                data = json.load(f)
+        except Exception:
+            pass
+    dest_key = _destination_key(destination_base)
+    data["destinations"][dest_key] = state
+    with open(state_path, "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=2)
+
+
 class WatcherFrame(wx.Frame):
     def __init__(self) -> None:
         super().__init__(
@@ -184,11 +218,16 @@ class WatcherFrame(wx.Frame):
             return
 
         self._save_config()
+        state = load_state(destination)
         self._log(f"Starting watcher: {staging} -> {destination}/<party_id>/")
 
-        threading.Thread(target=self._route_existing, args=(staging, destination), daemon=True).start()
+        threading.Thread(
+            target=self._route_existing,
+            args=(staging, destination, state),
+            daemon=True,
+        ).start()
 
-        self.handler = WatcherHandler(destination, self._log)
+        self.handler = WatcherHandler(destination, self._log, state)
         self.observer = Observer()
         self.observer.schedule(self.handler, str(staging), recursive=False)
         self.observer.start()
@@ -212,30 +251,39 @@ class WatcherFrame(wx.Frame):
         self.status_text.SetForegroundColour(wx.Colour(255, 59, 48))
         self._log("Watcher stopped")
 
-    def _route_existing(self, staging_path: Path, destination_base: Path) -> None:
+    def _route_existing(self, staging_path: Path, destination_base: Path, state: dict) -> None:
         for item in sorted(staging_path.iterdir()):
-            route_file(item, destination_base, self._log)
+            route_file(item, destination_base, self._log, state)
 
 
 class WatcherHandler(FileSystemEventHandler):
-    def __init__(self, destination_base: Path, log_func) -> None:
+    def __init__(self, destination_base: Path, log_func, state: dict) -> None:
         self.destination_base = destination_base
         self._log = log_func
+        self.state = state
 
     def on_created(self, event) -> None:
         if event.is_directory:
             return
         time.sleep(0.5)
-        route_file(Path(event.src_path), self.destination_base, self._log)
+        route_file(Path(event.src_path), self.destination_base, self._log, self.state)
 
     def on_moved(self, event) -> None:
         if event.is_directory:
             return
         time.sleep(0.5)
-        route_file(Path(event.dest_path), self.destination_base, self._log)
+        route_file(Path(event.dest_path), self.destination_base, self._log, self.state)
 
 
-def route_file(staging_path: Path, destination_base: Path, log_func) -> None:
+def _file_fingerprint(path: Path) -> dict:
+    stat = path.stat()
+    return {
+        "size": stat.st_size,
+        "mtime": stat.st_mtime,
+    }
+
+
+def route_file(staging_path: Path, destination_base: Path, log_func, state: dict) -> None:
     if not staging_path.is_file():
         return
 
@@ -247,6 +295,15 @@ def route_file(staging_path: Path, destination_base: Path, log_func) -> None:
     if not party_id:
         log_func(f"No party keyword in {staging_path.name}, skipping")
         return
+
+    source_key = str(staging_path.resolve())
+    fingerprint = _file_fingerprint(staging_path)
+    copied = state.get("copied", {})
+
+    if source_key in copied:
+        if copied[source_key].get("size") == fingerprint["size"] and copied[source_key].get("mtime") == fingerprint["mtime"]:
+            log_func(f"Already copied: {staging_path.name}")
+            return
 
     dest_dir = destination_base / party_id
     dest_dir.mkdir(parents=True, exist_ok=True)
@@ -261,6 +318,13 @@ def route_file(staging_path: Path, destination_base: Path, log_func) -> None:
 
     try:
         shutil.copy2(staging_path, dest_path)
+        copied[source_key] = {
+            "size": fingerprint["size"],
+            "mtime": fingerprint["mtime"],
+            "destination": str(dest_path.resolve()),
+            "copied_at": datetime.now().isoformat(),
+        }
+        save_state(destination_base, state)
         log_func(f"Copied {staging_path.name} -> {dest_path}")
     except Exception as e:
         log_func(f"Failed to copy {staging_path.name}: {e}")
