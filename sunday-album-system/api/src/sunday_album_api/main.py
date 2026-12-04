@@ -7,7 +7,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from .database import engine, Base
-from .routers import booths, health, parties, sessions
+from .routers import albums, booths, health, parties, sessions
 
 Base.metadata.create_all(bind=engine)
 
@@ -24,6 +24,7 @@ app.include_router(health.router, tags=["health"])
 app.include_router(booths.router, tags=["booths"])
 app.include_router(parties.router, tags=["parties"])
 app.include_router(sessions.router, tags=["sessions"])
+app.include_router(albums.router, tags=["albums"])
 
 
 @app.get("/")

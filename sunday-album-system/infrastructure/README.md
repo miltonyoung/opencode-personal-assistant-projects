@@ -76,7 +76,15 @@ pct exec 105 -- sudo -u postgres psql sunday_album -f /path/to/migrate-NNN-descr
    EOF
    chmod 600 /root/.smbcredentials-sunday-album
    ```
-3. Ensure `sunday-album-app.env` exists with the correct `DATABASE_URL`, `BOOTH_ID`, `EVENT_SLUG`, and `ACTIVE_PARTY_SHARE_ROOT`.
+3. Ensure `sunday-album-app.env` exists with the correct `DATABASE_URL`, `BOOTH_ID`, `EVENT_SLUG`, `ACTIVE_PARTY_SHARE_ROOT`, and `ALBUM_PHOTO_ROOT`.
+   Example:
+   ```
+   DATABASE_URL=postgresql+psycopg2://sunday_album_app:<password>@sundayalbum-db.tail006229.ts.net:5432/sunday_album
+   BOOTH_ID=booth-1
+   EVENT_SLUG=skateland-chandler
+   ACTIVE_PARTY_SHARE_ROOT=/Volumes/sunday_album/booth
+   ALBUM_PHOTO_ROOT=/Volumes/sunday_album/parties
+   ```
 4. Copy this folder to the Proxmox host:
    ```bash
    rsync -av /path/to/sunday-album-system/infrastructure/ root@proxmox:/tmp/sundayalbum-app-infra/
@@ -116,6 +124,30 @@ Sunday Album SMB share so Capture One can read `active_party.txt`.
 
 See `../macos-mount-sunday-album.sh` and `../capture-one-auto-export-plan.md` for
 the booth-side setup steps.
+
+## Guest album access
+
+Photos copied to `ALBUM_PHOTO_ROOT/<party_id>/` are served by the FastAPI app at:
+
+```
+http://sunday-album-app.tail006229.ts.net/album/<party_id>
+```
+
+The page lists full-resolution photos and lets guests download each one. There
+is no password; anyone with the link can access the album.
+
+### Public internet access
+
+By default the Tailscale hostname only resolves inside the tailnet. To make
+albums reachable from the public internet, enable Tailscale Funnel on CT 106:
+
+```bash
+pct exec 106 -- tailscale funnel --bg 80
+```
+
+This makes `https://sunday-album-app.tail006229.ts.net` available publicly and
+proxies traffic to the container on port 80. Guests can then open album links
+from any network.
 
 ## Post-provisioning cleanup
 

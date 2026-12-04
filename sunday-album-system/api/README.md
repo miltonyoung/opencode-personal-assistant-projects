@@ -1,6 +1,6 @@
 # Sunday Album Check-in API
 
-FastAPI service that runs in CT 106 (`sunday-album-app`) and is used from the booth iPad. It manages parties and sessions, stores data in the shared PostgreSQL database, and writes per-booth `active_party.txt` files to the Synology SMB share for Capture One on each booth Mac.
+FastAPI service that runs in CT 106 (`sunday-album-app`) and is used from the booth iPad. It manages parties and sessions, stores data in the shared PostgreSQL database, writes per-booth `active_party.txt` files to the Synology SMB share for Capture One on each booth Mac, and serves public photo albums for guests.
 
 ## Responsibilities
 
@@ -38,6 +38,9 @@ All endpoints below accept a `booth_id` query parameter or `X-Booth-ID` header. 
 | `POST` | `/sessions/start?party_id=...&booth_id=...` | Start a session for a party |
 | `POST` | `/sessions/{session_id}/end?booth_id=...` | End an active session; use `active` as session_id to end the currently active session |
 | `GET` | `/sessions/active?booth_id=...` | Get the currently active session |
+| `GET` | `/album/{party_id}` | Public photo album page for a party (no authentication) |
+| `GET` | `/album/{party_id}/raw/{filename}` | Serve a single photo (JPEG) |
+| `GET` | `/album/{party_id}/download/{filename}` | Download a single photo as an attachment |
 
 ## Environment variables
 
@@ -45,11 +48,11 @@ All endpoints below accept a `booth_id` query parameter or `X-Booth-ID` header. 
 |---|---|---|
 | `DATABASE_URL` | yes | PostgreSQL connection string (e.g. `postgresql://sunday_album_app:<password>@sundayalbum-db.tail006229.ts.net:5432/sunday_album`) |
 | `EVENT_SLUG` | yes | Current event folder name |
+| `ACTIVE_PARTY_SHARE_ROOT` | yes | Directory where per-booth `active_party.txt` files are written (e.g. `/Volumes/sunday_album/booth`) |
+| `ALBUM_PHOTO_ROOT` | yes | Directory where party photo folders are served from (e.g. `/Volumes/sunday_album/parties`) |
 
 ## Future features
 
 - Operator login / shift tracking
-- QR code generation for guests
-- Gallery link field on `party`
 - Email-sending integration
 - Multi-booth dashboard

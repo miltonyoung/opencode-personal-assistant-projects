@@ -47,8 +47,28 @@
       </div>
     </section>
 
+    <!-- Active session overlay: QR code + big end button -->
+    <section class="active-overlay hidden" id="active-overlay">
+      <div class="active-overlay-content">
+        <p class="active-overlay-label">Session is active</p>
+        <h2 class="active-overlay-party" id="overlay-party-name"></h2>
+        <p class="active-overlay-id" id="overlay-party-id"></p>
+        <div class="qr-frame">
+          <div id="qr-code"></div>
+        </div>
+        <p class="active-overlay-url" id="overlay-album-url"></p>
+
+        <button class="btn btn-danger btn-end-big" id="overlay-end-btn">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+          </svg>
+          End Session
+        </button>
+      </div>
+    </section>
+
     <!-- Main two-column layout -->
-    <div class="main-grid">
+    <div class="main-grid" id="main-grid">
       <!-- Party list -->
       <section class="card">
         <div class="section-header">
@@ -112,6 +132,7 @@
   <!-- Toasts -->
   <div class="toasts" id="toasts"></div>
 
+  <script src="/static/qrcode.min.js"></script>
   <script src="/static/app.js"></script>
   <script>
     document.getElementById('modal-close').onclick = () => {

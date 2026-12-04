@@ -6,7 +6,7 @@
 # Assumes:
 #   - CT 106 (sunday-album-app) exists and is running
 #   - /Volumes/sunday_album is bind-mounted inside CT 106
-#   - sunday-album-app.env exists next to this script with DATABASE_URL, BOOTH_ID, EVENT_SLUG, ACTIVE_PARTY_SHARE_ROOT
+#   - sunday-album-app.env exists next to this script with DATABASE_URL, BOOTH_ID, EVENT_SLUG, ACTIVE_PARTY_SHARE_ROOT, ALBUM_PHOTO_ROOT
 #   - The Sunday Album API source is at /home/automation/sunday-album-api on the Proxmox host
 #
 
@@ -57,6 +57,7 @@ DATABASE_URL=${DATABASE_URL}
 BOOTH_ID=${BOOTH_ID}
 EVENT_SLUG=${EVENT_SLUG}
 ACTIVE_PARTY_SHARE_ROOT=${ACTIVE_PARTY_SHARE_ROOT}
+ALBUM_PHOTO_ROOT=${ALBUM_PHOTO_ROOT}
 EOF
 chmod 600 "${ENV_TMP}"
 pct push "${CTID}" "${ENV_TMP}" "${APP_DIR}/.env"

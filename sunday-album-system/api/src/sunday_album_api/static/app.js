@@ -22,6 +22,12 @@
   const activeHint = document.getElementById('active-hint');
   const activeSessionCard = document.getElementById('active-session-card');
   const endSessionBtn = document.getElementById('end-session-btn');
+  const activeOverlay = document.getElementById('active-overlay');
+  const mainGrid = document.getElementById('main-grid');
+  const overlayPartyName = document.getElementById('overlay-party-name');
+  const overlayPartyId = document.getElementById('overlay-party-id');
+  const overlayAlbumUrl = document.getElementById('overlay-album-url');
+  const overlayEndBtn = document.getElementById('overlay-end-btn');
   const refreshBtn = document.getElementById('refresh-btn');
   const partySearch = document.getElementById('party-search');
   const boothSelect = document.getElementById('booth-select');
@@ -182,10 +188,30 @@
   }
 
   // Render
+  function getAlbumUrl(partyId) {
+    return `${window.location.origin}/album/${encodeURIComponent(partyId)}`;
+  }
+
+  function renderQrCode(url) {
+    const container = document.getElementById('qr-code');
+    if (!container || typeof QRCode === 'undefined') return;
+    container.innerHTML = '';
+    new QRCode(container, {
+      text: url,
+      width: 280,
+      height: 280,
+      colorDark: '#000000',
+      colorLight: '#ffffff',
+      correctLevel: QRCode.CorrectLevel.M,
+    });
+  }
+
   function renderActiveStatus() {
     if (activeSession) {
       const party = findParty(activeSession.party_id);
       const name = party ? party.party_name : activeSession.party_id;
+      const albumUrl = getAlbumUrl(activeSession.party_id);
+
       activeStatus.className = 'status-pill active';
       activeStatus.innerHTML = '<span class="dot" aria-hidden="true"></span> Session active';
       activePartyName.textContent = name;
@@ -193,6 +219,14 @@
       activeSessionCard.classList.add('session-active');
       endSessionBtn.style.display = 'inline-flex';
       endSessionBtn.onclick = () => endSession(endSessionBtn);
+
+      activeOverlay.classList.remove('hidden');
+      mainGrid.classList.add('hidden');
+      overlayPartyName.textContent = name;
+      overlayPartyId.textContent = activeSession.party_id;
+      overlayAlbumUrl.textContent = albumUrl;
+      overlayEndBtn.onclick = () => endSession(overlayEndBtn);
+      renderQrCode(albumUrl);
     } else {
       activeStatus.className = 'status-pill';
       activeStatus.innerHTML = '<span class="dot" aria-hidden="true"></span> No active session';
@@ -201,6 +235,9 @@
       activeSessionCard.classList.remove('session-active');
       endSessionBtn.style.display = 'none';
       endSessionBtn.onclick = null;
+
+      activeOverlay.classList.add('hidden');
+      mainGrid.classList.remove('hidden');
     }
   }
 
