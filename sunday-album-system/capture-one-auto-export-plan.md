@@ -160,23 +160,31 @@ on CO_CaptureDone(rawFilePath)
 	
 	tell application "Capture One"
 		tell front document
+			-- Capture One fires CO_CaptureDone immediately; the new variant is usually
+			-- the last one in the collection or the current selection. Try selection first,
+			-- then fall back to the last variant.
 			set targetVariants to {}
-			repeat with v in variants
-				try
-					if POSIX path of (image file of parent image of v as alias) is rawFilePath then
-						set end of targetVariants to v
-					end if
-				end try
-			end repeat
+			try
+				set targetVariants to selected variants
+			end try
 			
 			if (count of targetVariants) is 0 then
-				display notification "Could not find variant for " & rawFilePath with title "Sunday Album Party Tag"
+				set allVariants to variants
+				set variantCount to count of allVariants
+				if variantCount > 0 then
+					set targetVariants to {item variantCount of allVariants}
+				end if
+			end if
+			
+			if (count of targetVariants) is 0 then
+				display notification "Could not find a variant to tag for " & rawFilePath with title "Sunday Album Party Tag"
 				return
 			end if
 			
 			repeat with v in targetVariants
 				tell v to make keyword with properties {name:"party-" & partyID}
 			end repeat
+			display notification "Tagged " & (count of targetVariants) & " variant(s) with party-" & partyID with title "Sunday Album Party Tag"
 		end tell
 	end tell
 end CO_CaptureDone
