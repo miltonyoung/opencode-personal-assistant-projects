@@ -27,7 +27,7 @@ Provisioning scripts and reference files for the Sunday Album technical stack.
    ```bash
    rsync -av /path/to/sunday-album-system/infrastructure/ root@proxmox:/tmp/sundayalbum-db-infra/
    ```
-2. Ensure `provision.env` exists with `DB_PASSWORD=<secret>`.
+2. Ensure `env/provision.env` exists with `DB_PASSWORD=<secret>`.
 3. Run as root:
    ```bash
    cd /tmp/sundayalbum-db-infra
@@ -75,7 +75,7 @@ pct exec 105 -- sudo -u postgres psql sunday_album -f /path/to/sunday-album-syst
    EOF
    chmod 600 /root/.smbcredentials-sunday-album
    ```
-3. Ensure `sunday-album-app.env` exists with the correct `DATABASE_URL`, `BOOTH_ID`, `EVENT_SLUG`, `ACTIVE_PARTY_SHARE_ROOT`, and `ALBUM_PHOTO_ROOT`.
+3. Ensure `env/sunday-album-app.env` exists with the correct `DATABASE_URL`, `BOOTH_ID`, `EVENT_SLUG`, `ACTIVE_PARTY_SHARE_ROOT`, and `ALBUM_PHOTO_ROOT`.
    Example:
    ```
    DATABASE_URL=postgresql+psycopg2://sunday_album_app:<password>@sundayalbum-db.tail006229.ts.net:5432/sunday_album
@@ -147,7 +147,7 @@ reachable from the public internet, expose the Synology using one of:
 - **Synology DDNS + QuickConnect**, or
 - **Port forwarding + Let's Encrypt** on the router.
 
-Set `PUBLIC_ALBUM_HOST=https://download.sundayalbum.co` in `sunday-album-app.env`
+Set `PUBLIC_ALBUM_HOST=https://download.sundayalbum.co` in `env/sunday-album-app.env`
 so the API rewrites the DSM share URL to use that public host. If it is omitted,
 the raw DSM share URL is returned.
 
@@ -162,7 +162,7 @@ Delete the temporary folders from the Proxmox host after provisioning and deploy
 
 ## Secrets
 
-- `provision.env`, `sunday-album-app.env`, and `../db/.env` contain database credentials.
+- `env/provision.env`, `env/sunday-album-app.env`, and `../db/.env` contain database credentials.
 - All are listed in `.gitignore` and should never be committed.
 - Save passwords in your password manager for redundancy.
 - If the database password is lost, reset it on CT 105 with:

@@ -346,7 +346,7 @@ Process/Export Recipe must be set to include keywords:
    `/Users/sundayalbum/sunday_album/parties/<party_id>/<filename>`.
 10. Apply database migration `db/migrations/005_album_url.sql` on CT 105.
 11. Configure Cloudflare Tunnel for `download.sundayalbum.co` pointing to the
-    Synology and add DSM credentials to `sunday-album-app.env`.
+    Synology and add DSM credentials to `infrastructure/env/sunday-album-app.env`.
 12. Redeploy the API to CT 106.
 13. Test `POST /album/<party_id>/link` and verify the QR code on the iPad.
 14. Update this plan with any script fixes and commit the final scripts.

@@ -36,15 +36,16 @@ CT_MOUNT="/Volumes/sunday_album"
 
 # Load app env for deployment
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-if [ -f "${SCRIPT_DIR}/sunday-album-app.env" ]; then
+ENV_DIR="${SCRIPT_DIR}/../env"
+if [ -f "${ENV_DIR}/sunday-album-app.env" ]; then
   set -a
-  # shellcheck source=sunday-album-app.env
-  source "${SCRIPT_DIR}/sunday-album-app.env"
+  # shellcheck source=../env/sunday-album-app.env
+  source "${ENV_DIR}/sunday-album-app.env"
   set +a
 fi
 
 if [ -z "${DATABASE_URL:-}" ]; then
-  echo "ERROR: DATABASE_URL is not set. Create ${SCRIPT_DIR}/sunday-album-app.env or export it."
+  echo "ERROR: DATABASE_URL is not set. Create ${ENV_DIR}/sunday-album-app.env or export it."
   exit 1
 fi
 

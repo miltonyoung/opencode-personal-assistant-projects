@@ -25,15 +25,16 @@ DNS="192.168.0.1"
 
 # Load password from provisioning env file
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-if [ -f "${SCRIPT_DIR}/provision.env" ]; then
+ENV_DIR="${SCRIPT_DIR}/../env"
+if [ -f "${ENV_DIR}/provision.env" ]; then
   set -a
-  # shellcheck source=provision.env
-  source "${SCRIPT_DIR}/provision.env"
+  # shellcheck source=../env/provision.env
+  source "${ENV_DIR}/provision.env"
   set +a
 fi
 
 if [ -z "${DB_PASSWORD:-}" ]; then
-  echo "ERROR: DB_PASSWORD is not set. Create provision.env or export DB_PASSWORD."
+  echo "ERROR: DB_PASSWORD is not set. Create infrastructure/env/provision.env or export DB_PASSWORD."
   exit 1
 fi
 

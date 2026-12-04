@@ -1,4 +1,4 @@
-:#!/usr/bin/env bash
+#!/usr/bin/env bash
 #
 # Sunday Album Booth Mac Diagnostic Script
 #
@@ -6,8 +6,8 @@
 # This script is read-only: it does not change any configuration or state.
 #
 # Usage:
-#   ./diagnose.sh
-#   ./diagnose.sh --json
+#   ./booth/scripts/diagnose.sh
+#   ./booth/scripts/diagnose.sh --json
 
 set -euo pipefail
 

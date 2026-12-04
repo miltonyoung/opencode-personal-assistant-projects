@@ -1,15 +1,23 @@
 """
-booth/watcher/setup.py for building Sunday Album Photo Watcher.app on macOS.
+setup.py for building Sunday Album Photo Watcher.app on macOS.
 
-Usage:
+Usage (from repo root):
     python3 booth/watcher/setup.py py2app
+
+Or from this directory:
+    cd booth/watcher
+    python3 setup.py py2app
 
 Prerequisites:
     pip3 install --user watchdog iptcinfo3 Pillow wxPython py2app
 """
+import os
 from setuptools import setup
 
-APP = ["booth/watcher/sundayalbum-watcher.py"]
+# Make the app path relative to this setup.py so it works regardless of CWD.
+HERE = os.path.dirname(os.path.abspath(__file__))
+APP = [os.path.join(HERE, "sundayalbum-watcher.py")]
+
 DATA_FILES = []
 OPTIONS = {
     "argv_emulation": False,

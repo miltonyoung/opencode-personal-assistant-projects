@@ -1,6 +1,6 @@
 -- Sunday Album initial schema
 -- Run once after provisioning sundayalbum-db.
--- Future migrations are managed by Alembic in ../api/alembic/.
+-- Future migrations live in ../db/migrations/ and should be applied in order.
 
 CREATE EXTENSION IF NOT EXISTS "pgcrypto";
 
