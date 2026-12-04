@@ -127,27 +127,30 @@ the booth-side setup steps.
 
 ## Guest album access
 
-Photos copied to `ALBUM_PHOTO_ROOT/<party_id>/` are served by the FastAPI app at:
+Photos copied to `ALBUM_PHOTO_ROOT/<party_id>/` are routed to the Synology NAS.
+The FastAPI app can create a public DSM File Station share link for each party
+folder:
 
-```
-http://sunday-album-app.tail006229.ts.net/album/<party_id>
+```bash
+curl -X POST "http://sunday-album-app.tail006229.ts.net/album/<party_id>/link?booth_id=booth-1"
 ```
 
-The page lists full-resolution photos and lets guests download each one. There
-is no password; anyone with the link can access the album.
+The returned URL points to the Synology and lets guests download full-resolution
+files directly from the NAS. No password is required on the share link.
 
 ### Public internet access
 
-By default the Tailscale hostname only resolves inside the tailnet. To make
-albums reachable from the public internet, enable Tailscale Funnel on CT 106:
+By default the FastAPI app only resolves inside the tailnet. To make share links
+reachable from the public internet, expose the Synology using one of:
 
-```bash
-pct exec 106 -- tailscale funnel --bg 80
-```
+- **Cloudflare Tunnel** pointing `download.sundayalbum.co` to the Synology on
+  port 443/5001. This avoids opening router ports and gives automatic HTTPS.
+- **Synology DDNS + QuickConnect**, or
+- **Port forwarding + Let's Encrypt** on the router.
 
-This makes `https://sunday-album-app.tail006229.ts.net` available publicly and
-proxies traffic to the container on port 80. Guests can then open album links
-from any network.
+Set `PUBLIC_ALBUM_HOST=https://download.sundayalbum.co` in `sunday-album-app.env`
+so the API rewrites the DSM share URL to use that public host. If it is omitted,
+the raw DSM share URL is returned.
 
 ## Post-provisioning cleanup
 

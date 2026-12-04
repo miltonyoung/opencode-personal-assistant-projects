@@ -7,6 +7,7 @@
 #   - CT 106 (sunday-album-app) exists and is running
 #   - /Volumes/sunday_album is bind-mounted inside CT 106
 #   - sunday-album-app.env exists next to this script with DATABASE_URL, BOOTH_ID, EVENT_SLUG, ACTIVE_PARTY_SHARE_ROOT, ALBUM_PHOTO_ROOT
+#     and optionally DSM_BASE_URL, DSM_USER, DSM_PASSWORD, DSM_VERIFY_SSL, DSM_ALBUM_ROOT, PUBLIC_ALBUM_HOST, SHARE_LINK_EXPIRE_DAYS
 #   - The Sunday Album API source is at /home/automation/sunday-album-api on the Proxmox host
 #
 
@@ -58,6 +59,13 @@ BOOTH_ID=${BOOTH_ID}
 EVENT_SLUG=${EVENT_SLUG}
 ACTIVE_PARTY_SHARE_ROOT=${ACTIVE_PARTY_SHARE_ROOT}
 ALBUM_PHOTO_ROOT=${ALBUM_PHOTO_ROOT}
+DSM_BASE_URL=${DSM_BASE_URL:-}
+DSM_USER=${DSM_USER:-}
+DSM_PASSWORD=${DSM_PASSWORD:-}
+DSM_VERIFY_SSL=${DSM_VERIFY_SSL:-true}
+DSM_ALBUM_ROOT=${DSM_ALBUM_ROOT:-/sunday_album/parties}
+PUBLIC_ALBUM_HOST=${PUBLIC_ALBUM_HOST:-}
+SHARE_LINK_EXPIRE_DAYS=${SHARE_LINK_EXPIRE_DAYS:-30}
 EOF
 chmod 600 "${ENV_TMP}"
 pct push "${CTID}" "${ENV_TMP}" "${APP_DIR}/.env"

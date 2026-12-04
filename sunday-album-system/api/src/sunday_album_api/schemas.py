@@ -53,7 +53,15 @@ class PartyRead(BaseModel):
     contact_phone: str | None
     is_walkup: bool
     booth_id: str
+    album_url: str | None
+    album_expires_at: datetime | None
     created_at: datetime
+
+
+class AlbumLinkRead(BaseModel):
+    party_id: str
+    album_url: str
+    expires_at: datetime | None
 
 
 class SessionRead(BaseModel):

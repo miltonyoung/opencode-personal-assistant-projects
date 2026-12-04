@@ -3,8 +3,15 @@
 import os
 from pathlib import Path
 
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import FileResponse, HTMLResponse
+from sqlalchemy.orm import Session
+
+from ..database import get_db
+from ..dependencies import get_booth_id
+from ..models import Party
+from ..schemas import AlbumLinkRead
+from ..services import dsm
 
 router = APIRouter()
 
@@ -197,3 +204,33 @@ def album_download(party_id: str, filename: str) -> FileResponse:
         filename=filename,
         content_disposition_type="attachment",
     )
+
+
+@router.post("/album/{party_id}/link", response_model=AlbumLinkRead)
+def create_album_link(
+    party_id: str,
+    booth_id: str = Depends(get_booth_id),
+    db: Session = Depends(get_db),
+) -> dict:
+    """Create a public DSM File Station share link for a party's photo folder.
+
+    The returned URL is meant to be shared with guests. Files are served
+    directly from the Synology NAS.
+    """
+    party = db.query(Party).filter(
+        Party.id == party_id,
+        Party.booth_id == booth_id,
+    ).first()
+    if not party:
+        raise HTTPException(status_code=404, detail="Party not found")
+
+    album_url, expires_at = dsm.create_party_album_link(party_id)
+    party.album_url = album_url
+    party.album_expires_at = expires_at
+    db.commit()
+
+    return {
+        "party_id": party_id,
+        "album_url": album_url,
+        "expires_at": expires_at,
+    }

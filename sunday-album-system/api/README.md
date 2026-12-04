@@ -38,9 +38,10 @@ All endpoints below accept a `booth_id` query parameter or `X-Booth-ID` header. 
 | `POST` | `/sessions/start?party_id=...&booth_id=...` | Start a session for a party |
 | `POST` | `/sessions/{session_id}/end?booth_id=...` | End an active session; use `active` as session_id to end the currently active session |
 | `GET` | `/sessions/active?booth_id=...` | Get the currently active session |
-| `GET` | `/album/{party_id}` | Public photo album page for a party (no authentication) |
+| `GET` | `/album/{party_id}` | Internal photo album page for a party (no authentication) |
 | `GET` | `/album/{party_id}/raw/{filename}` | Serve a single photo (JPEG) |
 | `GET` | `/album/{party_id}/download/{filename}` | Download a single photo as an attachment |
+| `POST` | `/album/{party_id}/link` | Create a public DSM File Station share link for the party folder and store it on the party record |
 
 ## Environment variables
 
@@ -50,6 +51,15 @@ All endpoints below accept a `booth_id` query parameter or `X-Booth-ID` header. 
 | `EVENT_SLUG` | yes | Current event folder name |
 | `ACTIVE_PARTY_SHARE_ROOT` | yes | Directory where per-booth `active_party.txt` files are written (e.g. `/Volumes/sunday_album/booth`) |
 | `ALBUM_PHOTO_ROOT` | yes | Directory where party photo folders are served from (e.g. `/Volumes/sunday_album/parties`) |
+| `DSM_BASE_URL` | yes* | URL to reach the Synology DSM API (e.g. `https://gringotts.tail006229.ts.net:5001`) |
+| `DSM_USER` | yes* | DSM username for creating share links |
+| `DSM_PASSWORD` | yes* | DSM password for that user |
+| `DSM_VERIFY_SSL` | no | Whether to verify DSM SSL certificate (default `true`) |
+| `DSM_ALBUM_ROOT` | no | File Station path to party folders (default `/sunday_album/parties`) |
+| `PUBLIC_ALBUM_HOST` | no | Public host to rewrite share links to (e.g. `https://download.sundayalbum.co`). If omitted, the raw DSM share URL is returned. |
+| `SHARE_LINK_EXPIRE_DAYS` | no | Expiration for DSM share links (default `30`) |
+
+*Required only if using `POST /album/{party_id}/link`.|
 
 ## Future features
 

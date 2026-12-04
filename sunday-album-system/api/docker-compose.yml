@@ -11,6 +11,13 @@ services:
       EVENT_SLUG: ${EVENT_SLUG}
       ACTIVE_PARTY_SHARE_ROOT: ${ACTIVE_PARTY_SHARE_ROOT}
       ALBUM_PHOTO_ROOT: ${ALBUM_PHOTO_ROOT}
+      DSM_BASE_URL: ${DSM_BASE_URL:-}
+      DSM_USER: ${DSM_USER:-}
+      DSM_PASSWORD: ${DSM_PASSWORD:-}
+      DSM_VERIFY_SSL: ${DSM_VERIFY_SSL:-true}
+      DSM_ALBUM_ROOT: ${DSM_ALBUM_ROOT:-/sunday_album/parties}
+      PUBLIC_ALBUM_HOST: ${PUBLIC_ALBUM_HOST:-}
+      SHARE_LINK_EXPIRE_DAYS: ${SHARE_LINK_EXPIRE_DAYS:-30}
       # BOOTH_ID is optional; UI and API callers can pass booth_id per request.
       BOOTH_ID: ${BOOTH_ID:-}
     volumes:

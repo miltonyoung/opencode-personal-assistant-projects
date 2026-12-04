@@ -34,6 +34,8 @@ class Party(Base):
     contact_phone = Column(String, nullable=True)
     is_walkup = Column(Boolean, nullable=False, default=False, index=True)
     booth_id = Column(String, ForeignKey("booth.id"), nullable=False, index=True)
+    album_url = Column(String, nullable=True)
+    album_expires_at = Column(DateTime(timezone=True), nullable=True)
     created_at = Column(DateTime(timezone=True), nullable=False, default=now_utc)
 
     __table_args__ = (

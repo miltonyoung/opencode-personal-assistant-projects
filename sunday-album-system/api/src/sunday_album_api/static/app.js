@@ -206,6 +206,12 @@
     });
   }
 
+  function getAlbumUrl(partyId) {
+    const party = findParty(partyId);
+    if (party?.album_url) return party.album_url;
+    return `${window.location.origin}/album/${encodeURIComponent(partyId)}`;
+  }
+
   function renderActiveStatus() {
     if (activeSession) {
       const party = findParty(activeSession.party_id);
@@ -354,11 +360,29 @@
     }
   }
 
+  async function refreshPartyAlbumUrl(partyId) {
+    try {
+      const result = await api('POST', `/album/${encodeURIComponent(partyId)}/link`);
+      return result?.album_url || null;
+    } catch (err) {
+      console.error('Failed to create album link:', err);
+      return null;
+    }
+  }
+
   async function startSession(partyId, btn = null) {
     setLoading(btn, true);
     try {
       const session = await api('POST', `/sessions/start?party_id=${encodeURIComponent(partyId)}`);
       activeSession = session;
+
+      // Generate the DSM share link so the QR code points at the public NAS URL.
+      const albumUrl = await refreshPartyAlbumUrl(partyId);
+      if (albumUrl) {
+        const party = findParty(partyId);
+        if (party) party.album_url = albumUrl;
+      }
+
       renderActiveStatus();
       renderPartyList(partySearch.value);
       renderWalkupList();
