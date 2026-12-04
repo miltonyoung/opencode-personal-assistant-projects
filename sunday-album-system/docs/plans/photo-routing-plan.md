@@ -519,7 +519,7 @@ For security, store credentials in the macOS Keychain and use a helper script in
 ## Next actions
 
 1. Provision CT 105 `sundayalbum-db` and CT 106 `sunday-album-app`.
-2. Run initial Alembic migration on CT 105.
+2. Run `infrastructure/init-db.sql` on CT 105, then apply migrations `002` through `005` from `db/migrations/` in order.
 3. Build the minimal web UI for the check-in service.
 4. Build and test the watcher script with sample JPEGs.
 5. Test SMB mount and `active_party.txt` write/read chain from CT 106 to booth Mac.

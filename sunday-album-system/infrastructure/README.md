@@ -2,6 +2,16 @@
 
 Provisioning scripts and reference files for the Sunday Album technical stack.
 
+> **Path placeholders:** Instructions below use `/path/to/sunday-album-system/` as a placeholder for wherever you cloned this repo. Replace it with the real path on your machine.
+
+## What this folder does
+
+- `proxmox/` — create CT 105 (database) and CT 106 (API) on Proxmox.
+- `deploy/` — deploy or update the FastAPI app on CT 106.
+- `env/` — holds generated env files with secrets. These are **not committed** to git.
+- `init-db.sql` — initial database schema, run once per fresh CT 105.
+
+
 ## Files
 
 | File | Purpose |
@@ -42,9 +52,14 @@ Provisioning scripts and reference files for the Sunday Album technical stack.
    ```bash
    pct exec 105 -- sudo -u postgres psql sunday_album -f /tmp/sundayalbum-db-infra/init-db.sql
    ```
-6. (If re-provisioning an existing CT) Apply any pending migration files from `db/migrations/`:
+6. (If re-provisioning an existing CT) Apply any pending migration files from `db/migrations/`.
+   First copy them into the temporary folder, then run them in order:
    ```bash
+   cp -r /path/to/sunday-album-system/db/migrations /tmp/sundayalbum-db-infra/
    pct exec 105 -- sudo -u postgres psql sunday_album -f /tmp/sundayalbum-db-infra/migrations/002_auto_party_id.sql
+   pct exec 105 -- sudo -u postgres psql sunday_album -f /tmp/sundayalbum-db-infra/migrations/003_walkup_flag.sql
+   pct exec 105 -- sudo -u postgres psql sunday_album -f /tmp/sundayalbum-db-infra/migrations/004_booth_table.sql
+   pct exec 105 -- sudo -u postgres psql sunday_album -f /tmp/sundayalbum-db-infra/migrations/005_album_url.sql
    ```
 7. Verify the Tailscale MagicDNS hostname resolves:
    ```bash

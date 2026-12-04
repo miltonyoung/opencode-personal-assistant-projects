@@ -68,7 +68,7 @@ mkdir -p ~/.sunday_album
 Copy from repo template:
 
 ```bash
-cp /path/to/repo/config.example.json ~/.sunday_album/config.json
+cp booth/config.example.json ~/.sunday_album/config.json
 ```
 
 Edit it:
@@ -87,7 +87,7 @@ Make sure `booth_id` matches the booth in the database/API.
 Run the mount setup script from the repo:
 
 ```bash
-cd /path/to/repo
+cd /Users/sundayalbum/sunday-album-system
 ./booth/scripts/mount-smb-share.sh
 ```
 
@@ -193,7 +193,7 @@ To prevent new captures from inheriting the previous party's keyword:
 From the repo:
 
 ```bash
-cd /path/to/repo
+cd /Users/sundayalbum/sunday-album-system
 python3 booth/watcher/setup.py py2app
 ```
 

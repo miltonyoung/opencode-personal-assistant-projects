@@ -1,20 +1,69 @@
 # Sunday Album System
 
-A tethered photo booth system that routes Capture One photos to party-specific albums on a Synology NAS and shares them with guests via QR codes.
+A tethered photo booth system for events. A photographer shoots in Capture One on a booth Mac; each photo is tagged with a party ID, exported, routed to a party-specific folder on a Synology NAS, and shared with guests via a QR code that opens a Synology File Station share link.
 
-## Quick links
+## What this repo contains
 
-| Topic | File |
-|---|---|---|
-| System overview + troubleshooting | [`docs/operations-manual.md`](docs/operations-manual.md) |
-| Step-by-step setup | [`docs/setup-guide.md`](docs/setup-guide.md) |
-| On-site support agent | [`docs/support-agent.md`](docs/support-agent.md) |
-| Ollama + OpenChamber setup | [`docs/ollama-openchamber-setup.md`](docs/ollama-openchamber-setup.md) |
-| Current state / checkpoint | [`vault/projects/sunday-album-system/checkpoint-2026-12-04.md`](vault/projects/sunday-album-system/checkpoint-2026-12-04.md) |
-| API documentation | [`api/README.md`](api/README.md) |
-| Database setup | [`db/README.md`](db/README.md) |
-| Infrastructure / deployment | [`infrastructure/README.md`](infrastructure/README.md) |
-| Booth Mac resources | [`booth/README.md`](booth/README.md) |
+This is the single source of truth for the Sunday Album system. It contains:
+
+- **Backend API** (`api/`) — FastAPI service running on Proxmox CT 106.
+- **Database migrations** (`db/migrations/`) — Numbered SQL schema changes for PostgreSQL on CT 105.
+- **Booth Mac resources** (`booth/`) — AppleScripts for Capture One, the photo watcher app source, mount/diagnose scripts, and the booth config template.
+- **Documentation** (`docs/`) — Operator manual, setup guide, support agent docs, and planning notes.
+- **Server infrastructure** (`infrastructure/`) — Proxmox provisioning scripts, API deployment scripts, and env file templates.
+- **Support agent** (`.opencode/`) — OpenCode agent + skill for on-site troubleshooting.
+
+---
+
+## How it works
+
+```
+Guest (public internet)
+    │
+    │ HTTPS DSM share link
+    ▼
+Synology NAS ────────────────────┐
+    ▲                            │
+    │ SMB write                  │  File Station share links
+Booth Mac                        │
+    │ Capture One tether → export JPEG
+    │ Watcher copies to SMB share
+    ▼
+~/sunday_album/parties/<party_id>/
+    ▲
+    │ active_party.txt
+FastAPI app on CT 106 ────────────┘
+    │
+    │ PostgreSQL
+CT 105
+
+iPad (Tailnet) → FastAPI app
+```
+
+### Photo flow during an event
+
+1. **Create a party** on the iPad UI and **start a session**.
+2. FastAPI writes `active_party.txt` for the booth so Capture One knows the current party.
+3. **Tether a shot** in Capture One; the auto-tag script tags the new variant with `party-<id>`.
+4. Press `⌘⇧E` to **export unexported variants** to a local staging folder.
+5. The **watcher app** sees the new JPEG, reads its IPTC keyword, and copies it to `~/sunday_album/parties/<party_id>/` on the NAS.
+6. The iPad shows a **QR code** pointing to a Synology File Station share link for that party folder.
+7. Guests scan the code and download full-resolution photos directly from the NAS.
+
+---
+
+## Start here
+
+| I want to... | Go to |
+|---|---|
+| Understand the system and fix problems | [`docs/operations-manual.md`](docs/operations-manual.md) |
+| Set up a new booth Mac | [`docs/setup-guide.md`](docs/setup-guide.md) |
+| Set up or fix the support AI on the booth Mac | [`docs/ollama-openchamber-setup.md`](docs/ollama-openchamber-setup.md) |
+| Use the on-site support agent | [`docs/support-agent.md`](docs/support-agent.md) |
+| Provision/rebuild the server side | [`infrastructure/README.md`](infrastructure/README.md) |
+| See the current system state and open decisions | [`vault/projects/sunday-album-system/checkpoint-2026-12-04.md`](vault/projects/sunday-album-system/checkpoint-2026-12-04.md) *(in the Jarvis project)* |
+
+---
 
 ## Repository layout
 
@@ -66,6 +115,17 @@ sunday-album-system/
         └── provision.env         # Generated; not committed
 ```
 
+---
+
+## Key principles
+
+- **Booth resources are self-contained.** The `booth/` folder has everything needed on a booth Mac. Copy it to `/Users/sundayalbum/sunday-album-system/` and follow the setup guide.
+- **Server resources are self-contained.** The `infrastructure/` folder has everything needed to provision CT 105 and CT 106 on a Proxmox host. Copy it to `/tmp/...` on the host, run the scripts, then delete it from the host to avoid leaving secrets.
+- **Read-only support agent.** The Sunday Album Support Agent can inspect, diagnose, and explain, but it asks for explicit approval before changing anything.
+- **No secrets in git.** All real env files are listed in `.gitignore`. Only the `.example` templates are committed.
+
+---
+
 ## Support agent
 
 This repo includes a dedicated **Sunday Album Support Agent** for on-site troubleshooting.
@@ -76,8 +136,10 @@ This repo includes a dedicated **Sunday Album Support Agent** for on-site troubl
 
 See [`docs/support-agent.md`](docs/support-agent.md) for details.
 
+---
+
 ## Status
 
-Functionally complete for a first event using DSM File Station share links. Synology Photos shared albums are planned as a future improvement.
+Functionally complete for a first event using DSM File Station share links. Synology Photos shared albums and public internet access via Cloudflare Tunnel are planned post-first-event improvements.
 
 See [`docs/operations-manual.md`](docs/operations-manual.md) and the checkpoint for the current state.

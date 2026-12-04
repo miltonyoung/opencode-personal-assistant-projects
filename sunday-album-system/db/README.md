@@ -25,7 +25,10 @@ A party is a paying group (e.g., a birthday party) that uses the booth.
 | `contact_name` | `TEXT` | Host contact name |
 | `contact_email` | `TEXT` | Where to send gallery link |
 | `contact_phone` | `TEXT` | Optional SMS backup |
-| `booth_id` | `TEXT NOT NULL` | Booth that created this party, e.g. `booth-1` |
+| `is_walkup` | `BOOLEAN NOT NULL DEFAULT FALSE` | Whether this is a walk-up party |
+| `booth_id` | `TEXT NOT NULL REFERENCES booth(id)` | Booth that created this party, e.g. `booth-1` |
+| `album_url` | `TEXT` | DSM File Station share link for this party |
+| `album_expires_at` | `TIMESTAMPTZ` | Expiration of the share link |
 | `created_at` | `TIMESTAMPTZ DEFAULT now()` | |
 
 ### `session`
@@ -86,11 +89,18 @@ export DATABASE_URL="postgresql://sunday_album_app:<password>@sundayalbum-db.tai
 
 ## Provisioning plan
 
-1. Run `sunday-album-system/infrastructure/proxmox/provision-sundayalbum-db.sh` as root on the Proxmox host.
+1. Run `infrastructure/proxmox/provision-sundayalbum-db.sh` as root on the Proxmox host.
 2. Authenticate Tailscale on CT 105 when prompted.
 3. Verify `sundayalbum-db.tail006229.ts.net` resolves and PostgreSQL accepts connections.
-4. Run initial Alembic migration from `sunday-album-system/api/`.
-5. Verify connection from the booth Mac over Tailscale.
+4. Run `infrastructure/init-db.sql` to create the initial schema.
+5. Apply migrations in order from `db/migrations/`:
+   ```bash
+   pct exec 105 -- sudo -u postgres psql sunday_album -f /tmp/migrations/002_auto_party_id.sql
+   pct exec 105 -- sudo -u postgres psql sunday_album -f /tmp/migrations/003_walkup_flag.sql
+   pct exec 105 -- sudo -u postgres psql sunday_album -f /tmp/migrations/004_booth_table.sql
+   pct exec 105 -- sudo -u postgres psql sunday_album -f /tmp/migrations/005_album_url.sql
+   ```
+6. Verify connection from the booth Mac over Tailscale.
 
 ## Notes
 

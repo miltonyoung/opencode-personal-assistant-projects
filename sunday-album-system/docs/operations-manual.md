@@ -3,8 +3,8 @@
 This manual is the authoritative reference for the Sunday Album photo booth system. It is intended for the Sunday Album Support agent and on-site operators.
 
 **System version:** current as of 2026-12-04  
-**Latest checkpoint:** `checkpoint-2026-12-04.md`  
-**Latest code commit:** `afd1747`
+**Latest checkpoint:** `vault/projects/sunday-album-system/checkpoint-2026-12-04.md` in the Jarvis project  
+**Latest code commit:** see `git log` in this repo for current HEAD
 
 ## Table of contents
 
@@ -413,7 +413,7 @@ ssh root@192.168.0.244 pct exec 105 -- pg_isready
 If that fails because the password is not in Keychain, re-run the setup:
 
 ```bash
-/path/to/repo/booth/scripts/mount-smb-share.sh
+booth/scripts/mount-smb-share.sh
 ```
 
 ### 10.2 Restart watcher app
