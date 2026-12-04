@@ -338,13 +338,18 @@ Process/Export Recipe must be set to include keywords:
    - Build: `python3 setup.py py2app`
    - Move `dist/Sunday Album Photo Watcher.app` to `/Applications`
    - Launch from Launchpad or `/Applications`
-   - Select staging folder (Capture One export output) and destination base
-     folder (e.g. `/Users/sundayalbum/sunday_album/events`)
+   - Select the **staging folder** where Capture One exports JPEGs
+   - The destination is fixed to `/Users/sundayalbum/sunday_album/parties`
    - Click **Start Watcher**
    - Add to Login Items if it should start automatically when the booth Mac boots
 9. Test the file watcher end-to-end: export a photo and verify it lands in
-   `<destination>/<party_id>/<filename>`.
-10. Update this plan with any script fixes and commit the final scripts.
+   `/Users/sundayalbum/sunday_album/parties/<party_id>/<filename>`.
+10. Apply database migration `migrate-005-album-url.sql` on CT 105.
+11. Configure Cloudflare Tunnel for `download.sundayalbum.co` pointing to the
+    Synology and add DSM credentials to `sunday-album-app.env`.
+12. Redeploy the API to CT 106.
+13. Test `POST /album/<party_id>/link` and verify the QR code on the iPad.
+14. Update this plan with any script fixes and commit the final scripts.
 
 ## References
 

@@ -5,10 +5,13 @@ Sunday Album photo router for the booth Mac.
 Watches a staging directory (Capture One export output) for new JPEGs, reads the
 party keyword from IPTC metadata, and copies each file into:
 
-    <destination_base>/<party_id>/<filename>
+    /Users/sundayalbum/sunday_album/parties/<party_id>/<filename>
 
 Files are copied, not moved, so the originals remain in the staging area.
 Uses wxPython for a native macOS user interface.
+
+The destination is fixed to the Synology SMB-mounted parties folder. The operator
+only selects the staging folder where Capture One exports JPEGs.
 """
 
 import json
@@ -29,6 +32,9 @@ CONFIG_DIR = Path.home() / ".sunday_album"
 CONFIG_PATH = CONFIG_DIR / "watcher-config.json"
 LOG_PATH = CONFIG_DIR / "watcher.log"
 PARTY_KEYWORD_RE = re.compile(r"^party-(.+)$")
+
+# Fixed destination on the SMB-mounted Synology share.
+DEFAULT_DESTINATION = Path.home() / "sunday_album" / "parties"
 
 
 def _destination_key(destination_base: Path) -> str:
@@ -70,12 +76,12 @@ class WatcherFrame(wx.Frame):
         super().__init__(
             None,
             title="Sunday Album Photo Watcher",
-            size=(750, 500),
+            size=(750, 520),
             style=wx.DEFAULT_FRAME_STYLE & ~(wx.RESIZE_BORDER | wx.MAXIMIZE_BOX),
         )
 
         self.staging_path = ""
-        self.destination_path = ""
+        self.destination_path = str(DEFAULT_DESTINATION)
         self.observer: Optional[Observer] = None
         self.handler: Optional[WatcherHandler] = None
 
@@ -93,7 +99,7 @@ class WatcherFrame(wx.Frame):
         header.SetFont(wx.Font(18, wx.FONTFAMILY_DEFAULT, wx.FONTSTYLE_NORMAL, wx.FONTWEIGHT_BOLD))
         sizer.Add(header, flag=wx.LEFT | wx.RIGHT | wx.TOP, border=16)
 
-        subheader = wx.StaticText(panel, label="Pick the folders, then click Start Watcher.")
+        subheader = wx.StaticText(panel, label="Pick the Capture One export folder, then click Start Watcher.")
         sizer.Add(subheader, flag=wx.LEFT | wx.RIGHT | wx.TOP, border=16)
 
         # Staging row
@@ -112,19 +118,22 @@ class WatcherFrame(wx.Frame):
         staging_hint.SetForegroundColour(wx.Colour(120, 120, 120))
         sizer.Add(staging_hint, flag=wx.LEFT | wx.RIGHT, border=16)
 
-        # Destination row
-        dest_label = wx.StaticText(panel, label="Destination base folder (photos go to <base>/<party_id>):")
+        # Destination (read-only info)
+        dest_label = wx.StaticText(panel, label="Destination (fixed):")
         sizer.Add(dest_label, flag=wx.LEFT | wx.RIGHT | wx.TOP, border=16)
 
-        dest_sizer = wx.BoxSizer(wx.HORIZONTAL)
-        self.dest_text = wx.TextCtrl(panel, style=wx.TE_READONLY)
-        dest_browse = wx.Button(panel, label="Browse…")
-        dest_browse.Bind(wx.EVT_BUTTON, self._on_choose_destination)
-        dest_sizer.Add(self.dest_text, proportion=1, flag=wx.EXPAND | wx.RIGHT, border=8)
-        dest_sizer.Add(dest_browse, flag=wx.EXPAND)
-        sizer.Add(dest_sizer, flag=wx.LEFT | wx.RIGHT | wx.TOP | wx.EXPAND, border=16)
+        dest_info = wx.TextCtrl(
+            panel,
+            value=self.destination_path,
+            style=wx.TE_READONLY | wx.TE_MULTILINE,
+        )
+        dest_info.SetMinSize((-1, 48))
+        sizer.Add(dest_info, flag=wx.LEFT | wx.RIGHT | wx.TOP | wx.EXPAND, border=16)
 
-        dest_hint = wx.StaticText(panel, label="Example: /Users/sundayalbum/sunday_album/events")
+        dest_hint = wx.StaticText(
+            panel,
+            label=f"Photos will be copied to {self.destination_path}/<party_id>/<filename>",
+        )
         dest_hint.SetForegroundColour(wx.Colour(120, 120, 120))
         sizer.Add(dest_hint, flag=wx.LEFT | wx.RIGHT, border=16)
 
@@ -166,22 +175,13 @@ class WatcherFrame(wx.Frame):
             self.staging_text.SetValue(self.staging_path)
         dlg.Destroy()
 
-    def _on_choose_destination(self, event) -> None:
-        dlg = wx.DirDialog(self, "Select destination base folder")
-        if dlg.ShowModal() == wx.ID_OK:
-            self.destination_path = dlg.GetPath()
-            self.dest_text.SetValue(self.destination_path)
-        dlg.Destroy()
-
     def _load_config(self) -> None:
         if CONFIG_PATH.exists():
             try:
                 with open(CONFIG_PATH, "r", encoding="utf-8") as f:
                     config = json.load(f)
                 self.staging_path = config.get("staging", "")
-                self.destination_path = config.get("destination", "")
                 self.staging_text.SetValue(self.staging_path)
-                self.dest_text.SetValue(self.destination_path)
             except Exception as e:
                 self._log(f"Could not load config: {e}")
 
@@ -189,7 +189,6 @@ class WatcherFrame(wx.Frame):
         CONFIG_DIR.mkdir(parents=True, exist_ok=True)
         config = {
             "staging": self.staging_path,
-            "destination": self.destination_path,
         }
         with open(CONFIG_PATH, "w", encoding="utf-8") as f:
             json.dump(config, f, indent=2)
@@ -203,8 +202,8 @@ class WatcherFrame(wx.Frame):
         wx.CallAfter(self.log_box.AppendText, line)
 
     def _on_start(self, event) -> None:
-        if not self.staging_path or not self.destination_path:
-            wx.MessageBox("Please select both staging and destination folders.", "Missing folders", wx.OK | wx.ICON_WARNING)
+        if not self.staging_path:
+            wx.MessageBox("Please select the staging folder.", "Missing folder", wx.OK | wx.ICON_WARNING)
             return
 
         staging = Path(self.staging_path)
@@ -214,8 +213,16 @@ class WatcherFrame(wx.Frame):
             wx.MessageBox(f"Folder does not exist:\n{staging}", "Invalid staging folder", wx.OK | wx.ICON_ERROR)
             return
         if not destination.exists() or not destination.is_dir():
-            wx.MessageBox(f"Folder does not exist:\n{destination}", "Invalid destination folder", wx.OK | wx.ICON_ERROR)
-            return
+            try:
+                destination.mkdir(parents=True, exist_ok=True)
+                self._log(f"Created destination folder: {destination}")
+            except Exception as e:
+                wx.MessageBox(
+                    f"Could not create destination folder:\n{destination}\n\n{e}",
+                    "Destination error",
+                    wx.OK | wx.ICON_ERROR,
+                )
+                return
 
         self._save_config()
         state = load_state(destination)
