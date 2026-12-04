@@ -24,11 +24,27 @@ This guide sets up the Sunday Album Support Agent to run locally on the booth Ma
 
 ### 1.1 Download and install
 
+Option A — command-line installer:
+
 ```bash
 curl -fsSL https://ollama.com/install.sh | sh
 ```
 
-Or download the macOS app from: https://ollama.com/download
+The installer will ask for your Mac password so it can add the `ollama` command to `/usr/local/bin`.
+If you do not have the password handy, the app is still installed to `/Applications/Ollama.app` and you can add it to your PATH manually:
+
+```bash
+mkdir -p ~/.local/bin
+cat > ~/.local/bin/ollama <<'EOF'
+#!/bin/sh
+exec "/Applications/Ollama.app/Contents/Resources/ollama" "$@"
+EOF
+chmod +x ~/.local/bin/ollama
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc
+source ~/.zshrc
+```
+
+Option B — download the macOS app from: https://ollama.com/download
 
 ### 1.2 Verify installation
 
@@ -36,7 +52,7 @@ Or download the macOS app from: https://ollama.com/download
 ollama --version
 ```
 
-You should see the Ollama version.
+You should see the Ollama version. If you see "command not found", make sure `~/.local/bin` (or `/usr/local/bin`) is on your PATH.
 
 ### 1.3 Pull a local model
 
@@ -46,7 +62,7 @@ Recommended options, from fastest to most capable:
 # Fast, fits on 16GB Macs
 ollama pull llama3.1
 
-# Stronger coding and instruction following
+# Stronger coding and instruction following (Qwen 2.5 7B, ~4.7 GB)
 ollama pull qwen2.5
 
 # Good balanced option
@@ -59,6 +75,8 @@ For best results with the support agent, try **Qwen 2.5 7B** first:
 ollama pull qwen2.5
 ```
 
+> **Note:** `qwen2.5` without a tag pulls the 7B model. It is about 4.7 GB and needs at least 8 GB of RAM (ideally 16 GB). Download time is roughly 10 minutes on a 50 Mbps connection.
+
 ### 1.4 Test Ollama
 
 ```bash
@@ -69,13 +87,21 @@ Ask a simple question like `What is 2 + 2?` to confirm it works. Type `/bye` to 
 
 ### 1.5 Keep Ollama running
 
-Ollama runs as a background service. Make sure it starts automatically:
+Ollama runs as a background service. If you installed via the macOS app and opened it once normally, it should start automatically as a Login Item.
+
+To verify the server is running:
+
+```bash
+curl http://localhost:11434
+```
+
+If you started it manually from the command line and want it to survive reboots, open the Ollama app once from the Dock or Launchpad. This registers it as a Login Item.
+
+To check Login Items:
 
 ```bash
 launchctl list | grep ollama
 ```
-
-If you installed via the macOS app, it should already be a Login Item.
 
 ---
 
@@ -83,9 +109,21 @@ If you installed via the macOS app, it should already be a Login Item.
 
 ### 2.1 Download OpenChamber
 
-Install the OpenChamber app from: https://opencode.ai
+Download the OpenChamber desktop app from: https://openchamber.dev/download
 
-(Use the macOS desktop app or follow the OpenCode docs for OpenChamber.)
+For an Apple Silicon Mac (M1/M2/M3/M4):
+
+```bash
+brew install --cask openchamber
+```
+
+Or download the DMG directly:
+
+```bash
+curl -fsSL -o ~/Downloads/OpenChamber-mac-arm64.dmg   https://downloads.openchamber.dev/desktop/stable/OpenChamber-2.8.2-mac-arm64.dmg
+```
+
+Then open the DMG and drag `OpenChamber.app` to `~/Applications` or `/Applications`.
 
 ### 2.2 Open a project pointing at the Sunday Album folder
 
@@ -93,6 +131,12 @@ Install the OpenChamber app from: https://opencode.ai
 2. Choose **Open Project** or **New Project**.
 3. Select `/Users/sundayalbum/sunday-album-system/`.
 4. OpenChamber should detect `opencode.jsonc` and load the `sunday-album-support` agent.
+
+You can also open it from the command line:
+
+```bash
+open -a OpenChamber /Users/sundayalbum/sunday-album-system/
+```
 
 ### 2.3 Verify the agent loaded
 
@@ -107,7 +151,7 @@ In OpenChamber, check that:
 
 ### 3.1 Using the local model
 
-In OpenChamber settings or `opencode.jsonc`, set:
+The `opencode.jsonc` in the Sunday Album repo already defaults to the local model:
 
 ```json
 {
@@ -119,6 +163,8 @@ In OpenChamber settings or `opencode.jsonc`, set:
   }
 }
 ```
+
+In OpenChamber, open **Settings → Models** and select the `local` profile, or choose `ollama/qwen2.5` directly.
 
 ### 3.2 Fallback to cloud model
 
