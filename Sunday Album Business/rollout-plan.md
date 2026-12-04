@@ -1,6 +1,6 @@
-# GenIdem Rollout Plan
+# Sunday Album Rollout Plan
 
-This plan moves GenIdem from a lean MVP to a fully unattended kiosk service in three stages. Each stage adds capability, automation, and scalability while keeping capital investment controlled.
+This plan moves Sunday Album from a lean MVP to a fully unattended kiosk service in three stages. Each stage adds capability, automation, and scalability while keeping capital investment controlled.
 
 ---
 

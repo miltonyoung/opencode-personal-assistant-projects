@@ -19,6 +19,9 @@ Thumbs.db
 *.key
 *.pem
 config.json
+sunday-album-system/db/.env
+sunday-album-system/infrastructure/provision.env
+sunday-album-system/infrastructure/sunday-album-app.env
 
 # Node
 node_modules/

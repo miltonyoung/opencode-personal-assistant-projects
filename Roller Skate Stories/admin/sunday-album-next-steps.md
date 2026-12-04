@@ -1,4 +1,4 @@
-# Portrait Bar — Next Steps After Successful Pitch
+# Sunday Album — Next Steps After Successful Pitch
 
 **Status:** Pitch accepted by Skateland Chandler  
 **Date:** 2026-11-06  
@@ -8,14 +8,14 @@
 
 ## What just happened
 
-The Skateland manager approved the RSS Portrait Bar partnership. They want to move forward.
+The Skateland manager approved the Sunday Album partnership (deployed by RSS at Skateland). They want to move forward.
 
 ## Immediate next step
 
-Skateland will identify dates that have several birthday parties booked. RSS will be invited to set up the Portrait Bar as a **test / content shoot**.
+Skateland will identify dates that have several birthday parties booked. RSS will be invited to set up the Sunday Album booth as a **test / content shoot**.
 
 The purpose of the test shoot is to:
-- Capture real photos and video of the Portrait Bar in action
+- Capture real photos and video of the Sunday Album booth in action
 - Create advertisement content for:
   - Skateland’s website
   - Skateland’s Instagram and social channels
@@ -25,8 +25,8 @@ The purpose of the test shoot is to:
 
 ## What needs to be ready before the test shoot
 
-1. **Portrait Bar equipment** — camera, lighting, trigger, backdrop, power
-2. **Booth check-in system** — so guests can tag themselves to a party before stepping in (see `portrait-bar-checkin-system.md`)
+1. **Sunday Album equipment** — camera, lighting, trigger, backdrop, power
+2. **Booth check-in system** — so guests can tag themselves to a party before stepping in (see `sunday-album-checkin-system.md`)
 3. **Operator** — the person running the booth that day
 4. **Content capture plan** — what photos and video need to be captured for marketing
 5. **Photo release / usage rights process** — so Skateland and RSS can use the images

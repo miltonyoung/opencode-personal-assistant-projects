@@ -1,6 +1,6 @@
-# RSS Portrait Bar Partnership Proposal
+# RSS Sunday Album Partnership Proposal
 
-**Companion slide deck:** [`skateland-portrait-bar-deck.html`](skateland-portrait-bar-deck.html)
+**Companion slide deck:** [`skateland-sunday-album-deck.html`](skateland-sunday-album-deck.html)
 
 
 ## Skateland Chandler & Roller Skate Stories
@@ -13,15 +13,15 @@
 
 ## Executive Summary
 
-Roller Skate Stories (RSS) proposes a **Portrait Bar add-on service** for Skateland Chandler's daytime events — birthday parties, organization outings, school field trips, and family sessions. The service gives event hosts professional, shareable photos of their guests, while creating a new revenue stream for Skateland and a concrete job pipeline for local skaters.
+Roller Skate Stories (RSS) proposes a **Sunday Album add-on service** for Skateland Chandler's daytime events — birthday parties, organization outings, school field trips, and family sessions. The service gives event hosts professional, shareable photos of their guests, while creating a new revenue stream for Skateland and a concrete job pipeline for local skaters.
 
 This proposal focuses on the **daytime business** because that is where Skateland already has strong bookings. The goal is to turn every daytime event into a content and revenue opportunity that can help fund future nighttime adult-skate marketing.
 
 ---
 
-## What Is the RSS Portrait Bar?
+## What Is Sunday Album?
 
-The Portrait Bar is a **premium but affordable photo activation** built from the same gear and workflow as GenIdem, a Phoenix-area portrait-booth service run by RSS-aligned operators. It is closer to a mini studio portrait setup than an iPad selfie booth.
+Sunday Album is a **premium but affordable photo activation** built from the same gear and workflow as GenIdem, a Phoenix-area portrait-booth service run by RSS-aligned operators. It is closer to a mini studio portrait setup than an iPad selfie booth.
 
 **Guest experience:**
 1. A small portrait area is set up at the event.
@@ -42,21 +42,21 @@ Skateland's daytime revenue comes from:
 
 These events all have something in common: **people want proof they were there.** Parents want photos of the birthday party. Schools want memories from the field trip. Organizations want content for newsletters and social media.
 
-Right now, those guests leave with only a memory. The Portrait Bar closes that gap — and gives Skateland a way to monetize it.
+Right now, those guests leave with only a memory. Sunday Album closes that gap — and gives Skateland a way to monetize it.
 
 ---
 
 ## Proposed Service
 
-A simple add-on for birthday party hosts: **one flat fee for unlimited Portrait Bar access during their entire party**.
+A simple add-on for birthday party hosts: **one flat fee for unlimited Sunday Album access during their entire party**.
 
 | Package | Coverage | Party Host Fee | Deliverables |
 |---------|----------|----------------|--------------|
-| **Party Portrait Bar** | Full party | **$150** | Unlimited guests photographed during the party; private online gallery; 24-72 hour delivery |
+| **Sunday Album Party Add-On** | Full party | **$150** | Unlimited guests photographed during the party; private online gallery; 24-72 hour delivery |
 
 The package includes:
-- Portrait Bar equipment setup and breakdown
-- On-site operator from RSS or the Portrait Bar team
+- Sunday Album equipment setup and breakdown
+- On-site operator from RSS or the Sunday Album team
 - Professional camera, lighting, and handheld trigger
 - Online gallery with downloadable images
 - QR code card for guests to access the gallery
@@ -70,7 +70,7 @@ The package includes:
 
 ### Included Backdrop
 
-The Portrait Bar includes a **step-and-repeat backdrop co-branded with RSS, Portrait Bar, and Skateland logos**. This turns every guest photo into marketing for all three partners.
+The Sunday Album booth includes a **step-and-repeat backdrop co-branded with RSS, Sunday Album, and Skateland logos**. This turns every guest photo into marketing for all three partners.
 
 Optional add-ons for future consideration:
 - Instant on-site printing
@@ -84,28 +84,28 @@ Optional add-ons for future consideration:
 
 This proposal involves two separate business relationships:
 
-1. **GenIdem Portrait Bar ↔ RSS** — RSS contracts the Portrait Bar service from GenIdem at a backend rate.
-2. **RSS ↔ Skateland** — RSS offers the Portrait Bar as an add-on to Skateland's birthday party bookings.
+1. **Sunday Album (GenIdem) ↔ RSS** — RSS contracts the Sunday Album service from GenIdem at a backend rate.
+2. **RSS ↔ Skateland** — RSS offers Sunday Album as an add-on to Skateland's birthday party bookings.
 
-The **party host** is the paying customer. They pay Skateland (or RSS, depending on booking flow) for the Portrait Bar as part of their party package.
+The **party host** is the paying customer. They pay Skateland (or RSS, depending on booking flow) for Sunday Album as part of their party package.
 
 ## Partnership Model
 
-Skateland promotes the Portrait Bar as an add-on to its birthday party bookings. For each party host that adds the Portrait Bar, **Skateland keeps 10% of the booking fee** as a referral/partnership commission. The remaining 90% is split between RSS and the Portrait Bar team.
+Skateland promotes Sunday Album as an add-on to its birthday party bookings. For each party host that adds Sunday Album, **Skateland keeps 10% of the booking fee** as a referral/partnership commission. The remaining 90% is split between RSS and the Sunday Album team.
 
 - **Party host fee:** $150
 - **Skateland commission:** $15 per booking (10%)
-- **Remaining $135:** Split between RSS and the Portrait Bar team
+- **Remaining $135:** Split between RSS and the Sunday Album team
 
-This keeps the pitch simple for Skateland: no upfront cost, no operational burden, and a direct financial incentive to offer the add-on. RSS and the Portrait Bar team handle equipment, operator, gallery delivery, and customer communication.
+This keeps the pitch simple for Skateland: no upfront cost, no operational burden, and a direct financial incentive to offer the add-on. RSS and the Sunday Album team handle equipment, operator, gallery delivery, and customer communication.
 
 ### Example Booking Flow
 1. Parent books a birthday party at Skateland.
-2. Skateland pitches the RSS Portrait Bar as a $150 add-on.
-3. Party host pays Skateland for the party package + Portrait Bar together.
+2. Skateland pitches the RSS Sunday Album add-on at $150.
+3. Party host pays Skateland for the party package + Sunday Album together.
 4. After the event, RSS invoices Skateland for the net amount ($135 per booking).
 5. Skateland keeps the $15 commission.
-6. RSS settles the remaining $135 with the Portrait Bar team.
+6. RSS settles the remaining $135 with the Sunday Album team.
 
 ### Payment Cadence
 Options for Skateland to remit the net amount to RSS:
@@ -137,15 +137,15 @@ The preferred cadence can be set once we understand Skateland's existing party-p
 
 ## Operator, Liability & Cancellation
 
-- **Operator:** Each event is staffed by either an RSS media team member or a trained operator from the Portrait Bar team.
-- **Liability:** RSS assumes responsibility for Portrait Bar operation and any damage caused by the Portrait Bar equipment or operator during the event.
+- **Operator:** Each event is staffed by either an RSS media team member or a trained operator from the Sunday Album team.
+- **Liability:** RSS assumes responsibility for Sunday Album operation and any damage caused by the Sunday Album equipment or operator during the event.
 - **Cancellation:** RSS will align its cancellation policy with Skateland's existing party cancellation policy.
 
 ## What the RSS Media Team Does
 
 | Role | Responsibility |
 |------|----------------|
-| **Setup / Operator** | Transports gear, sets up the Portrait Bar, stays nearby during the event, troubleshoots. |
+| **Setup / Operator** | Transports gear, sets up the Sunday Album booth, stays nearby during the event, troubleshoots. |
 | **Editor / Gallery Manager** | Culls and edits images, uploads gallery, sends link to host. |
 | **Posting / Promotion** | Creates short recap clips or photo highlights for RSS and Skateland social channels (with permission). |
 
@@ -168,15 +168,15 @@ To prove the concept before scaling:
 ## Open Questions to Resolve
 
 ### Partnership & Legal
-- Photo release / usage rights: Can RSS, Portrait Bar, and connected parties use event photos for marketing and business purposes? Should this be in a signed contract?
+- Photo release / usage rights: Can RSS, Sunday Album, and connected parties use event photos for marketing and business purposes? Should this be in a signed contract?
 
 ### Booking & Sales
 - How are birthday parties currently booked? (Phone, website, in-person, third-party platform?)
-- When in the booking flow can the Portrait Bar be pitched? (At booking, confirmation call, day-of check-in?)
+- When in the booking flow can Sunday Album be pitched? (At booking, confirmation call, day-of check-in?)
 - Who pitches it? (Front desk, party host coordinator, manager, automated email?)
-- Is there a current list of à-la-carte add-ons? Where does the Portrait Bar fit in that list?
+- Is there a current list of à-la-carte add-ons? Where does Sunday Album fit in that list?
 - Can Skateland add a checkbox to its online booking form?
-- What is the deadline for a host to add the Portrait Bar before the event?
+- What is the deadline for a host to add Sunday Album before the event?
 - What happens if a host books late? Can RSS still be mobilized?
 
 ### Pricing & Payment
@@ -186,11 +186,11 @@ To prove the concept before scaling:
 - If Skateland collects, how and when does it remit the $135 to RSS?
 - What payment methods can RSS accept? (Check, ACH, Venmo, etc.)
 - What is the invoicing cadence? (End of day, weekly, bi-weekly?)
-- Are there refunds if the host cancels the Portrait Bar add-on?
+- Are there refunds if the host cancels the Sunday Album add-on?
 
 ### Scheduling & Confirmation
 - How far in advance is each party confirmed? (1 week, 48 hours, day-of?)
-- How does RSS get notified of a booked Portrait Bar event? (Email, shared calendar, text, Slack?)
+- How does RSS get notified of a booked Sunday Album event? (Email, shared calendar, text, Slack?)
 - Who is the Skateland point of contact for day-of coordination?
 - What is the latest time RSS can confirm or decline an event?
 
@@ -208,7 +208,7 @@ To prove the concept before scaling:
 - Can RSS set up while another party is still in the room?
 - Does the operator stay for the full party, or only a window?
 - What if the party runs late? Is there an overtime rate?
-- What if the host wants the Portrait Bar in a different location than planned?
+- What if the host wants the Sunday Album booth in a different location than planned?
 - How does RSS handle guest line management if it gets busy?
 - What if a guest declines being photographed? Does RSS have a release process?
 - Are minors involved? Is parental consent handled by the host or by Skateland?
@@ -224,8 +224,8 @@ To prove the concept before scaling:
 - What if the host wants a refund because of technical issues?
 
 ### Content & Marketing
-- Can RSS and Skateland use anonymized or permissioned photos to promote the Portrait Bar?
-- Can RSS film B-roll of the Portrait Bar in action for social media?
+- Can RSS and Skateland use anonymized or permissioned photos to promote Sunday Album?
+- Can RSS film B-roll of the Sunday Album booth in action for social media?
 - Does Skateland want co-branded content, or does RSS post independently?
 - Should RSS provide Skateland with one-sheet/flyer assets to help front desk pitch it?
 - Can RSS put up a small sign or QR display at the rink to advertise the service?
@@ -244,7 +244,7 @@ To prove the concept before scaling:
 1. Review and approve this proposal.
 2. Schedule a pilot birthday party at Skateland Chandler.
 3. Confirm payment/remittance workflow between Skateland and RSS.
-4. RSS finalizes the Portrait Bar pack list and operator checklist.
+4. RSS finalizes the Sunday Album pack list and operator checklist.
 5. Run the pilot, gather feedback, and formalize the ongoing partnership.
 
 ---

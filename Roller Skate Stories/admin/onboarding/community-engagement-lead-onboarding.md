@@ -34,7 +34,7 @@
 - RSS mission: preserve culture, serve people, make stories visible.
 - RNG mission: bring people together through partner skating.
 - Explain that RSS is managing RNG operations.
-- Share recent wins: Skateland Portrait Bar partnership, RNG first event Nov 21.
+- Share recent wins: Skateland Sunday Album partnership (deployed by RSS), RNG first event Nov 21.
 
 ### 3. The role (15 min)
 

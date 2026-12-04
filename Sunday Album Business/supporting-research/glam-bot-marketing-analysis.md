@@ -1,6 +1,6 @@
 # Glam Bot: Early Marketing Analysis
 
-**Purpose:** This document analyzes how Glam Bot-style activations grew from a novelty event idea into a premium marketing tool. It is supporting research, not directly tied to GenIdem's immediate business operations.
+**Purpose:** This document analyzes how Glam Bot-style activations grew from a novelty event idea into a premium marketing tool. It is supporting research, not directly tied to Sunday Album's immediate business operations.
 
 **Scope:** Publicly observable patterns, viral mechanics, and early-stage marketing strategy. This is not a verified historical timeline of any single company.
 
@@ -35,37 +35,37 @@ Based on how similar event-tech products have scaled, Glam Bot's early growth li
 
 Glam Bot did not rely on traditional ads. The product itself produced highly shareable video, so **every guest became a micro-influencer**. The most effective marketing was the output of the booth.
 
-**For GenIdem's takeaway:** Even without robotic arms, high-quality, shareable photo content can serve the same function. Portfolio images from real events are GenIdem's best marketing asset.
+**For Sunday Album's takeaway:** Even without robotic arms, high-quality, shareable photo content can serve the same function. Portfolio images from real events are Sunday Album's best marketing asset.
 
 ### 2. Vertical-First, Platform-Native
 
 Glam Bot clips are almost always shot and edited in **vertical 9:16 format** for Instagram Reels, TikTok, and Snapchat. The framing, lighting, and music are optimized for those platforms.
 
-**For GenIdem's takeaway:** Any future video expansion should be planned for vertical, sound-on, social-first formats. Still photos should also be optimized for Stories/Reels crops.
+**For Sunday Album's takeaway:** Any future video expansion should be planned for vertical, sound-on, social-first formats. Still photos should also be optimized for Stories/Reels crops.
 
 ### 3. Event Placement as Distribution
 
 Instead of running paid ads early on, Glam Bot likely focused on **being at the right events**. One activation at a celebrity party or brand launch could generate millions of organic views.
 
-**For GenIdem's takeaway:** A single well-chosen event (wedding, corporate gala, influencer party) can produce more marketing value than a month of cold outreach.
+**For Sunday Album's takeaway:** A single well-chosen event (wedding, corporate gala, influencer party) can produce more marketing value than a month of cold outreach.
 
 ### 4. Aspirational, High-Status Positioning
 
 The name "Glam Bot" and the red-carpet-style execution create an emotional promise: guests get to feel glamorous and famous.
 
-**For GenIdem's takeaway:** Marketing copy can lean into emotion too — "studio-quality photos you'll actually want to share" — rather than just listing features.
+**For Sunday Album's takeaway:** Marketing copy can lean into emotion too — "studio-quality photos you'll actually want to share" — rather than just listing features.
 
 ### 5. B2B Demand Fueled by B2C Sharing
 
 Brands did not book Glam Bot because of a sales deck. They booked it because they saw their target audience sharing and loving the content.
 
-**For GenIdem's takeaway:** B2B clients will be easier to win once GenIdem has visible, tagged content from real events that corporate planners can see.
+**For Sunday Album's takeaway:** B2B clients will be easier to win once Sunday Album has visible, tagged content from real events that corporate planners can see.
 
 ---
 
 ## Pricing and Positioning Context
 
-| Element | Glam Bot Approach | GenIdem Contrast |
+| Element | Glam Bot Approach | Sunday Album Contrast |
 |---------|-------------------|------------------|
 | Price | Premium / luxury ($2,000–$5,000+) | Affordable / high-quality ($150/hour + fees) |
 | Format | Video-first, slow-motion | Photo-first, studio-quality |
@@ -73,7 +73,7 @@ Brands did not book Glam Bot because of a sales deck. They booked it because the
 | Audience | Luxury brands, red carpets, influencer events | Weddings, private parties, small/mid corporate |
 | Viral potential | Very high due to motion/video | Moderate — strong if content is highly shareable |
 
-**Insight:** GenIdem does not need to compete with Glam Bot. It can serve the market below the Glam Bot price point while still offering better quality than budget iPad booths.
+**Insight:** Sunday Album does not need to compete with Glam Bot. It can serve the market below the Glam Bot price point while still offering better quality than budget iPad booths.
 
 ---
 
@@ -126,11 +126,11 @@ If you or a researcher want to do a real deep dive later, use this checklist:
 
 ---
 
-## Strategic Takeaways for GenIdem
+## Strategic Takeaways for Sunday Album
 
-Even though Glam Bot is a premium video product, several lessons apply to GenIdem's photo booth launch:
+Even though Glam Bot is a premium video product, several lessons apply to Sunday Album's photo booth launch:
 
-1. **Content is the best marketing.** Real event output should drive most of GenIdem's social growth.
+1. **Content is the best marketing.** Real event output should drive most of Sunday Album's social growth.
 2. **Pick high-visibility early events.** The first few bookings should be chosen partly for their marketing value, not just revenue.
 3. **Make guests the marketers.** Make it easy and appealing for guests to share their photos.
 4. **Build vertical/social-native assets.** Photos and videos should be formatted for Instagram and TikTok.
@@ -139,11 +139,11 @@ Even though Glam Bot is a premium video product, several lessons apply to GenIde
 
 ---
 
-## Related GenIdem Documents
+## Related Sunday Album Documents
 
-- `../01-overview.md` — Business snapshot
-- `../05-marketing-launch.md` — GenIdem launch strategy
-- `../02-rollout-plan.md` — Future video / Glam Bot-style expansion
+- `../overview.md` — Business snapshot
+- `../marketing-launch.md` — Sunday Album launch strategy
+- `../rollout-plan.md` — Future video / Glam Bot-style expansion
 
 ---
 

@@ -1,6 +1,6 @@
 # Marketing & Launch Strategy
 
-This document outlines how GenIdem will attract its first clients, build a premium brand, and grow through B2B relationships.
+This document outlines how Sunday Album will attract its first clients, build a premium brand, and grow through B2B relationships.
 
 ---
 
@@ -48,10 +48,10 @@ This document outlines how GenIdem will attract its first clients, build a premi
 
 ### Phase 1: Launch Content Event
 
-GenIdem's first marketing push will be a small, real-world **launch content event** (for example, a private party or styled gathering with friends/colleagues) rather than a staged studio shoot. This gives the portfolio and launch video authentic energy and lets guests experience the booth naturally.
+Sunday Album's first marketing push will be a small, real-world **launch content event** (for example, a private party or styled gathering with friends/colleagues) rather than a staged studio shoot. This gives the portfolio and launch video authentic energy and lets guests experience the booth naturally.
 
 **Event Goals:**
-1. Capture portfolio-quality stills of real guests using the portrait bar.
+1. Capture portfolio-quality stills of real guests using Sunday Album.
 2. Capture video of people using the booth, including reactions and social moments.
 3. Record first-person POV interviews with guests about the experience.
 4. Use all captured content as B-roll for the founder launch video.
@@ -62,7 +62,7 @@ GenIdem's first marketing push will be a small, real-world **launch content even
    - Variety of poses, expressions, and group sizes.
 
 2. **First-person POV interviews**
-   - Short testimonials: "What did you think of the portrait bar?"
+   - Short testimonials: "What did you think of Sunday Album?"
    - Authentic reactions and soundbites for Reels/TikTok/website.
 
 3. **B-roll of the guest experience**
@@ -77,7 +77,7 @@ GenIdem's first marketing push will be a small, real-world **launch content even
    - Clean product photos of the setup for the media kit.
 
 6. **Side-by-side quality comparison (optional)**
-   - If available, same scene shot on an iPad/tablet booth vs. GenIdem.
+   - If available, same scene shot on an iPad/tablet booth vs. Sunday Album.
 
 **Props / Guest Direction:**
 - Backdrop options
@@ -95,13 +95,13 @@ A short launch video hosted/filmed by Milton and Idara, using launch-event B-rol
 
 **Suggested Structure:**
 1. Hook: "What if your event photos actually looked like you hired a portrait studio?"
-2. Introduce the GenIdem portrait bar and show it in action.
-3. Explain why it exists: most booths are iPads; GenIdem is professional lighting + camera + a better guest experience.
+2. Introduce Sunday Album and show it in action.
+3. Explain why it exists: most booths are iPads; Sunday Album is professional lighting + camera + a better guest experience.
 4. Show guest reactions and POV interview clips.
 5. CTA: how to book for weddings, corporate events, and brand activations.
 
 **One-Page Media Kit Should Include:**
-- GenIdem overview and differentiators
+- Sunday Album overview and differentiators
 - Sample images from the launch content event
 - Pricing tiers (or "starting at" pricing)
 - Service area (Chandler / Tempe / Phoenix)
@@ -150,7 +150,7 @@ A short launch video hosted/filmed by Milton and Idara, using launch-event B-rol
 - "brand activation photo booth Phoenix"
 
 **Actions:**
-- Create/claim Google Business Profile for GenIdem.
+- Create/claim Google Business Profile for Sunday Album.
 - Post weekly updates with portfolio images.
 - Ask happy clients for Google reviews.
 - Add location pages to the website for Chandler, Tempe, and Phoenix.
@@ -162,7 +162,7 @@ A short launch video hosted/filmed by Milton and Idara, using launch-event B-rol
 
 **Core Pitch to Venues / Corporate Clients:**
 
-> "Most photo booths are fun but forgettable. GenIdem is a visual marketing tool — every guest photo is a branded, high-quality asset that lives on social media long after the event ends."
+> "Most photo booths are fun but forgettable. Sunday Album is a visual marketing tool — every guest photo is a branded, high-quality asset that lives on social media long after the event ends."
 
 **What to Offer Venues:**
 - A commission or referral fee for booked events.
@@ -171,14 +171,14 @@ A short launch video hosted/filmed by Milton and Idara, using launch-event B-rol
 
 **What to Offer Corporate Clients:**
 - Custom branded overlays.
-- Custom or branded backdrop options (sourced through GenIdem's backdrop vendor).
+- Custom or branded backdrop options (sourced through Sunday Album's backdrop vendor).
 - Lead capture (email/phone) for post-event marketing.
 - Usage rights for their social channels.
 - Real-time gallery for event social walls.
 
 ## Outreach Strategy: Coffee Shops, Venues, and Event Planners
 
-GenIdem will build early awareness by building relationships with local businesses and event professionals. The product is designed to sell itself through the launch content; outreach focuses on **referral relationships and paid opportunities**, not free demos.
+Sunday Album will build early awareness by building relationships with local businesses and event professionals. The product is designed to sell itself through the launch content; outreach focuses on **referral relationships and paid opportunities**, not free demos.
 
 ### Target Partner Types
 
@@ -188,9 +188,9 @@ GenIdem will build early awareness by building relationships with local business
    - Cross-promote on social channels without requiring a free activation.
 
 2. **Event Venues**
-   - Introduce GenIdem as a preferred vendor for their clients.
+   - Introduce Sunday Album as a preferred vendor for their clients.
    - Leave behind a media kit and referral agreement.
-   - Position the portrait bar as an upsell their clients can book directly.
+   - Position Sunday Album as an upsell their clients can book directly.
 
 3. **Event Planners / Coordinators**
    - Provide a "planner referral fee" (e.g., 10–15% of booked event revenue).
@@ -217,14 +217,14 @@ GenIdem will build early awareness by building relationships with local business
 ### Offer Package for Partners
 
 **Referral Partnership:**
-- GenIdem is available for the partner's clients at standard rates.
+- Sunday Album is available for the partner's clients at standard rates.
 - Partner receives a 10–15% referral fee for any booked event they refer.
 - Paid within 14 days after the referred event is completed and paid in full.
 - No free activations; any live experience will be at a paid, contracted, or clearly defined co-marketing event.
 
 **Co-Marketing Content (Optional):**
 - If both parties want to produce shared content, define deliverables and costs in writing beforehand.
-- GenIdem does not provide free booth hours for exposure alone.
+- Sunday Album does not provide free booth hours for exposure alone.
 
 ---
 
@@ -274,7 +274,7 @@ Video activations, including slow-motion / Glam Bot-style experiences, are plann
 
 ## Open Marketing Questions
 
-- Do we use the GenIdem name for the website and Google Business Profile, or an existing business name?
+- Do we use the Sunday Album name for the website and Google Business Profile, or an existing business name?
 - Who is the point person for social media and client inquiries?
 - Do we want to offer a free demo to one venue to build credibility?
 - What is the ideal first client profile? (venue, corporate, wedding?)

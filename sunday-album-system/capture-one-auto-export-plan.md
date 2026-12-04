@@ -2,9 +2,84 @@
 
 ## Goal
 
-While tethering in Capture One on macOS, automatically (and manually) export
-photos that have not yet been exported, mark them with the keyword `exported`,
-and use whatever Process/Export Recipes are currently enabled.
+While tethering in Capture One on macOS, tag each new shot with the active Sunday
+Album party, then automatically (and manually) export photos that have not yet
+been exported, mark them with the keyword `exported`, and use whatever
+Process/Export Recipes are currently enabled.
+
+## Booth configuration
+
+Each booth Mac reads its identity from a local JSON file:
+
+```
+~/.sunday_album/config.json
+```
+
+Example for booth 1:
+
+```json
+{
+  "booth_id": "booth-1",
+  "active_party_share_root": "/Users/sundayalbum/sunday_album/booth"
+}
+```
+
+The AppleScript shells out to `jq` to parse the JSON and extract
+`booth_id` and `active_party_share_root`, then reads:
+
+```
+/Users/sundayalbum/sunday_album/booth/<booth_id>/active_party.txt
+```
+
+If the file is missing or empty, the fallback keyword is `party-unassigned`.
+
+A template is in `config.example.json`.
+
+## SMB share setup on the booth Mac
+
+The booth Mac must mount the Sunday Album SMB share at `/Volumes/sunday_album`
+so the AppleScript can read `active_party.txt`.
+
+### Details
+
+- NAS: `gringotts.tail006229.ts.net`
+- Share name: `sunday_album`
+- Mount point: `/Volumes/sunday_album`
+- Path per booth: `/Volumes/sunday_album/booth/<booth_id>/active_party.txt`
+
+### Automated setup
+
+Run `macos-mount-sunday-album.sh` on the booth Mac:
+
+```bash
+./macos-mount-sunday-album.sh
+```
+
+It will:
+
+1. Ask for the SMB username and password for the Synology.
+2. Store them in the macOS Keychain.
+3. Write `~/.sunday_album/mount-sunday-album.sh`.
+4. Mount `/Volumes/sunday_album` now.
+5. Add the mount helper as a Login Item so it mounts automatically after reboot.
+
+### Manual setup (if preferred)
+
+1. In Finder, choose **Go → Connect to Server** and enter:
+   ```
+   smb://gringotts.tail006229.ts.net/sunday_album
+   ```
+2. Enter credentials and choose to save them in Keychain.
+3. Open **System Settings → General → Login Items**.
+4. Click the plus and add the mounted `sunday_album` share so it reconnects at login.
+
+### Verify
+
+```bash
+ls /Volumes/sunday_album/booth/booth-1/
+```
+
+You should see `active_party.txt` when a session is active.
 
 ## Platform
 
@@ -43,35 +118,45 @@ already tagged `exported`, adds the keyword, and triggers `process` for each.
 This is bound to a keyboard shortcut via the Capture One Scripts menu and macOS
 App Shortcuts.
 
-## Files to create
+## Files
+
+Installed on each booth Mac:
 
 ```
+~/.sunday_album/config.json                # booth identity + SMB share path
 ~/Library/Scripts/Capture One Scripts/
-├── Export Unexported.scpt              # foreground hotkey script
+├── Export Unexported.scpt                 # foreground export hotkey
 └── Background Scripts/
-    └── Auto Export New Captures.scpt  # background capture handler
+    └── Auto Tag Party.scpt                # background capture handler
 ```
 
-Source files should also be kept in this repo so changes can be tracked:
+Source files tracked in this repo:
 
 ```
-opencode-personal-assistant-projects/hybrid-gaming-workstation/capture-one-scripts/
-├── Auto Export New Captures.applescript
-├── Export Unexported.applescript
-└── README.md
+sunday-album-system/
+├── sundayalbum-auto-tag-party.applescript
+├── export-unexported.applescript
+├── config.example.json
+└── macos-mount-sunday-album.sh
 ```
 
-## Draft script — Auto Export New Captures
+## Draft script — Auto Tag Party (`sundayalbum-auto-tag-party.applescript`)
 
 ```applescript
 (*
-  Auto-export new tethered captures after a 2-minute editing window.
-  Adds keyword "exported" and processes the image using currently enabled recipes.
-  If the photo was already exported manually during the delay, it is skipped.
+  Background handler: on every tethered capture, read the active party from the
+  SMB share and tag the variant with party-<id>. Falls back to party-unassigned.
 *)
 
+use AppleScript version "2.4"
+use scripting additions
+
+property configPath : (POSIX path of (path to home folder as string)) & ".sunday_album/config.json"
+property fallbackParty : "unassigned"
+
 on CO_CaptureDone(rawFilePath)
-	delay 120
+	set {boothID, partyFile} to loadBoothConfig()
+	set partyID to readActiveParty(partyFile)
 	
 	tell application "Capture One"
 		tell front document
@@ -85,27 +170,43 @@ on CO_CaptureDone(rawFilePath)
 			end repeat
 			
 			if (count of targetVariants) is 0 then
-				display notification "Could not find variant for " & rawFilePath with title "Auto Export"
+				display notification "Could not find variant for " & rawFilePath with title "Sunday Album Party Tag"
 				return
 			end if
 			
 			repeat with v in targetVariants
-				set kwNames to {}
-				repeat with kw in keywords of v
-					set end of kwNames to name of kw
-				end repeat
-				
-				if kwNames does not contain "exported" then
-					tell v to make keyword with properties {name:"exported"}
-					set batchID to process rawFilePath
-					if batchID starts with "ERROR" then
-						display notification batchID with title "Export Error"
-					end if
-				end if
+				tell v to make keyword with properties {name:"party-" & partyID}
 			end repeat
 		end tell
 	end tell
 end CO_CaptureDone
+
+on loadBoothConfig()
+	try
+		set boothID to do shell script "jq -r '.booth_id' " & quoted form of configPath
+	on error
+		set boothID to "booth-1"
+	end try
+	try
+		set shareRoot to do shell script "jq -r '.active_party_share_root' " & quoted form of configPath
+	on error
+		set shareRoot to "/Users/sundayalbum/sunday_album/booth"
+	end try
+	return {boothID, shareRoot & "/" & boothID & "/active_party.txt"}
+end loadBoothConfig
+
+on readActiveParty(partyFile)
+	try
+		set fileText to do shell script "cat " & quoted form of partyFile & " 2>/dev/null || true"
+		set cleanText to do shell script "echo " & quoted form of fileText & " | sed 's/^[[:space:]]*//;s/[[:space:]]*$//' | grep -v '^$' | head -n 1"
+		if cleanText is "" then
+			return fallbackParty
+		end if
+		return cleanText
+	on error
+		return fallbackParty
+	end try
+end readActiveParty
 ```
 
 ## Draft script — Export Unexported
@@ -158,16 +259,24 @@ end tell
 
 ## Installation steps
 
-1. Ensure Capture One shows the Scripts menu:
+1. Run `macos-mount-sunday-album.sh` to mount the Sunday Album SMB share on the
+   booth Mac so `/Volumes/sunday_album` is available at login.
+2. Create the booth config file:
+   ```bash
+   mkdir -p ~/.sunday_album
+   # Copy the example and edit booth_id for this Mac
+   cp config.example.json ~/.sunday_album/config.json
+   ```
+3. Ensure Capture One shows the Scripts menu:
    - **Capture One → Preferences → Plugins / Scripts → Show Scripts menu**
-2. Create scripts folder if it does not exist:
+4. Create scripts folder if it does not exist:
    ```bash
    mkdir -p "~/Library/Scripts/Capture One Scripts/Background Scripts"
    ```
-3. Copy `Auto Export New Captures.scpt` into `Background Scripts/`.
-4. Copy `Export Unexported.scpt` into `Capture One Scripts/`.
-5. Restart Capture One so background scripts are loaded.
-6. For the hotkey:
+5. Copy `Sunday Album Auto Tag Party.scpt` into `Background Scripts/`.
+6. Copy `Export Unexported.scpt` into `Capture One Scripts/`.
+7. Restart Capture One so background scripts are loaded.
+8. For the export hotkey:
    - **System Settings → Keyboard → Keyboard Shortcuts → App Shortcuts**
    - Add a shortcut for **Capture One** with menu title exactly `Export Unexported`.
    - If the shortcut does not appear in System Settings, add a dummy shortcut
@@ -193,14 +302,18 @@ Process/Export Recipe must be set to include keywords:
    version immediately to avoid stacking delays during rapid shooting?
 4. Where should exported files go? The current enabled recipes control this; the
    script does not set output location.
+5. Should we combine party tagging and auto-export into one background script,
+   or keep them separate (tag on capture, export via hotkey)?
 
 ## Next actions
 
 1. Finalize answers to the open questions above.
-2. Compile and install both `.scpt` files on the Mac.
-3. Test auto-export with one tethered shot and verify the keyword and output.
-4. Test manual hotkey after importing/capturing several shots.
-5. Update this plan with any script fixes and commit the final scripts.
+2. Set up SMB auto-mount on the booth Mac.
+3. Create `~/.sunday_album/config` on the booth Mac.
+4. Compile and install both `.scpt` files on the Mac.
+5. Test a tethered shot: verify `party-<id>` keyword is applied.
+6. Test manual export hotkey and verify `exported` keyword + output.
+7. Update this plan with any script fixes and commit the final scripts.
 
 ## References
 

@@ -1,12 +1,12 @@
 # Immediate Next Steps
 
-This is the action plan for the next 30, 60, and 90 days. These are the highest-priority tasks needed to move GenIdem from planning to revenue.
+This is the action plan for the next 30, 60, and 90 days. These are the highest-priority tasks needed to move Sunday Album from planning to revenue.
 
 ---
 
 ## The Big Picture
 
-The most critical path to launching GenIdem is:
+The most critical path to launching Sunday Album is:
 
 1. **Lock in the partnership.** (Legal / financial foundation)
 2. **Build the MVP and prove it works.** (Technical foundation)
@@ -27,11 +27,11 @@ Do not build the kiosk or buy new gear until Stage 1 is proven with paid events.
   - Roles and responsibilities
   - Decision-making process
   - Exit/dissolution plan
-- [ ] Confirm the LLC name "GenIdem, LLC" is available in Arizona.
+- [ ] Confirm the LLC name (Sunday Album, LLC or another chosen name; historically GenIdem, LLC) is available in Arizona.
 - [ ] Hire or consult an Arizona business attorney to draft the Operating Agreement.
-- [ ] File Articles of Organization for GenIdem, LLC with the Arizona Corporation Commission.
+- [ ] File Articles of Organization for the Sunday Album LLC with the Arizona Corporation Commission.
 - [ ] Apply for an EIN from the IRS.
-- [ ] Open a business checking account for GenIdem, LLC.
+- [ ] Open a business checking account for the Sunday Album LLC.
 - [ ] Get a referral or identify an attorney to draft the two contract templates (B2C and B2B).
 
 ### Technical / Operations
@@ -45,10 +45,10 @@ Do not build the kiosk or buy new gear until Stage 1 is proven with paid events.
 - [ ] Confirm default backdrop(s) on hand and identify a vendor for custom backdrop design/printing.
 
 ### Marketing
-- [ ] Finalize the GenIdem logo and brand colors.
+- [ ] Finalize the Sunday Album logo and brand colors.
 - [ ] Reserve social media handles and domain name if available.
 - [ ] Create a simple one-page media kit outline.
-- [ ] Plan the GenIdem launch content event (date, guest list, location, shot list).
+- [ ] Plan the Sunday Album launch content event (date, guest list, location, shot list).
 - [ ] Recruit 8–12 friends/colleagues for the launch content event.
 - [ ] Prepare first-person POV interview prompts for guests.
 - [ ] Create a launch content shot list (stills, B-roll, interviews, founder standups).
@@ -77,7 +77,7 @@ Do not build the kiosk or buy new gear until Stage 1 is proven with paid events.
 
 ### Marketing
 - [ ] Milton and Idara film the founder intro video using launch event B-roll.
-- [ ] Build a simple GenIdem website (one-page is fine to start).
+- [ ] Build a simple Sunday Album website (one-page is fine to start).
 - [ ] Create the PDF media kit.
 - [ ] Set up Google Business Profile.
 - [ ] Launch Instagram and LinkedIn presence.
@@ -89,7 +89,7 @@ Do not build the kiosk or buy new gear until Stage 1 is proven with paid events.
 - [ ] Make a list of 10–15 corporate event planners or marketing coordinators.
 - [ ] Create a referral partner pitch email and media kit follow-up template.
 - [ ] Send the first 5 media kit pitches to venues and planners.
-- [ ] Visit 3–5 coffee shops in person to introduce GenIdem and leave a media kit / referral card.
+- [ ] Visit 3–5 coffee shops in person to introduce Sunday Album and leave a media kit / referral card.
 - [ ] Attend 1–2 local networking events.
 
 ### Legal
@@ -145,7 +145,7 @@ Do not build the kiosk or buy new gear until Stage 1 is proven with paid events.
 | Partnership structure / LLC decision | Day 14 | Agreement between Milton and Idara (50/50) |
 | File Articles of Organization | Day 21 | Attorney guidance or self-file with Arizona ACC |
 | Obtain EIN | Day 28 | IRS online application |
-| Open GenIdem business bank account | Day 35 | Articles, EIN, Operating Agreement, IDs |
+| Open Sunday Album business bank account | Day 35 | Articles, EIN, Operating Agreement, IDs |
 | Insurance provider | Day 30 | Quotes and coverage confirmation |
 | Gallery platform | Day 30 | Tested workflow |
 | MVP pricing | Day 30 | Competitive research + cost analysis |
@@ -169,7 +169,7 @@ Do not build the kiosk or buy new gear until Stage 1 is proven with paid events.
 
 ## Single Most Important Action This Week
 
-**Have the partnership conversation with Idara and begin forming GenIdem, LLC.** The LLC, EIN, and bank account are the foundation for contracts, insurance, payments, and liability protection.
+**Have the partnership conversation with Idara and begin forming the Sunday Album LLC.** The LLC name (Sunday Album, LLC vs. GenIdem, LLC) should be confirmed during this conversation. The LLC, EIN, and bank account are the foundation for contracts, insurance, payments, and liability protection.
 
 If you want, we can use the next session to:
 1. Draft the questions for your partner meeting.

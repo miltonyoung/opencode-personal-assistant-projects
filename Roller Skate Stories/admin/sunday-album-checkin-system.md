@@ -1,22 +1,22 @@
 :
 
-# Portrait Bar Check-In System — Technical Brief
+# Sunday Album Check-In System — Technical Brief
 
 **Status:** Idea / needs scoping  
 **Owner:** Milton Young (engineering lead)  
-**Goal:** Let guests check into the Portrait Bar by party, log their booth session time, and automatically sort photos by party/session.
+**Goal:** Let guests check into the Sunday Album booth by party, log their booth session time, and automatically sort photos by party/session.
 
 ---
 
 ## The problem
 
-On a busy day, Skateland may have 3–4 birthday parties happening at the same time. Guests from different parties will use the Portrait Bar. Without a check-in system, the operator has to manually remember or ask which party every photo belongs to. That is slow, error-prone, and hard to scale.
+On a busy day, Skateland may have 3–4 birthday parties happening at the same time. Guests from different parties will use the Sunday Album booth. Without a check-in system, the operator has to manually remember or ask which party every photo belongs to. That is slow, error-prone, and hard to scale.
 
 ## The solution
 
 A simple check-in system at the booth:
 
-1. Guest approaches the Portrait Bar.
+1. Guest approaches the Sunday Album booth.
 2. On a tablet/kiosk, they select their party.
 3. They tap **Start Session** before stepping in.
 4. The system logs the start time.

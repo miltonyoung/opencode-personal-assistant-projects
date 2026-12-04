@@ -1,20 +1,20 @@
 # Legal & Financial Planning
 
-This document covers the partnership structure, contracts, insurance, pricing, and budgeting for GenIdem.
+This document covers the partnership structure, contracts, insurance, pricing, and budgeting for Sunday Album.
 
 ---
 
 ## Partnership Structure
 
 ### Current Understanding
-- GenIdem is a partnership between **Milton Young** (Generations Productions) and **Idara Ekpoh** (Idem Studios).
+- Sunday Album is a partnership between **Milton Young** (Generations Productions) and **Idara Ekpoh** (Idem Studios).
 - Both partners bring existing businesses, gear, and skills.
 
 ### Decisions Needed
 
 | Topic | Question | Notes |
 |-------|----------|-------|
-| **Entity Type** | Form a new Arizona LLC for GenIdem | Separate LLC limits liability; Milton and Idara as 50/50 members. |
+| **Entity Type** | Form a new Arizona LLC for Sunday Album | Separate LLC limits liability; Milton and Idara as 50/50 members. |
 | **Ownership Split** | Confirmed: 50/50 between Milton Young and Idara Ekpoh | Documented in partnership/operating agreement. |
 | **Profit / Loss Split** | Confirmed: 50/50, matching ownership | Documented in Operating Agreement. |
 | **Capital Contributions** | Cash, gear, studio space, or time? | Document the value of non-cash contributions. |
@@ -23,14 +23,14 @@ This document covers the partnership structure, contracts, insurance, pricing, a
 
 ### LLC Formation Roadmap
 
-**Entity:** New Arizona LLC for GenIdem, LLC
+**Entity:** New Arizona LLC for the Sunday Album service. The legal entity name needs owner/attorney confirmation — historically planned as GenIdem, LLC; likely to be filed as Sunday Album, LLC if the name is available.
 
 **Members:** Milton Young and Idara Ekpoh (50/50 ownership)
 
 **Steps:**
 
 1. **Reserve / Choose the LLC Name**
-   - Confirm "GenIdem, LLC" or similar is available in Arizona.
+   - Confirm "Sunday Album, LLC" (or the chosen legal name) is available in Arizona.
    - Check Arizona Corporation Commission (ACC) name availability.
    - Optional: secure matching domain and social handles before filing.
 
@@ -57,18 +57,18 @@ This document covers the partnership structure, contracts, insurance, pricing, a
    - Consider a bank with low fees, online access, and debit/credit card options.
 
 7. **Register for State/Local Licenses if Required**
-   - **Arizona Transaction Privilege Tax (TPT):** Arizona's version of sales tax. It is a tax on the privilege of doing business in the state. If GenIdem's photo booth rental and digital delivery services are subject to TPT, the LLC must collect and remit the tax based on the city/county where each event occurs. Rates vary by location (Chandler, Tempe, Phoenix, etc.).
+   - **Arizona Transaction Privilege Tax (TPT):** Arizona's version of sales tax. It is a tax on the privilege of doing business in the state. If Sunday Album's photo booth rental and digital delivery services are subject to TPT, the LLC must collect and remit the tax based on the city/county where each event occurs. Rates vary by location (Chandler, Tempe, Phoenix, etc.).
    - Apply for an Arizona TPT license through the Arizona Department of Revenue before accepting payments if required.
    - City of Chandler or other local business license if applicable.
 
 8. **Set Up Accounting**
    - Connect the bank account to QuickBooks, Wave, FreshBooks, or a spreadsheet.
-   - Begin tracking all GenIdem income and expenses separately from personal or other business accounts.
+   - Begin tracking all Sunday Album income and expenses separately from personal or other business accounts.
 
 ---
 
 ### Recommended Immediate Next Step
-Schedule a meeting with a business attorney to draft the **Operating Agreement** for GenIdem, LLC, and confirm the Articles of Organization filing process for a 50/50 member-managed LLC.
+Schedule a meeting with a business attorney to draft the **Operating Agreement** for Sunday Album, LLC (or the confirmed legal entity name), and confirm the Articles of Organization filing process for a 50/50 member-managed LLC.
 
 ---
 
@@ -93,7 +93,7 @@ Schedule a meeting with a business attorney to draft the **Operating Agreement**
 **Use for:** Corporate activations, brand events, venue partnerships
 
 **Key Clauses:**
-- Commercial usage rights (client, GenIdem, or shared).
+- Commercial usage rights (client, Sunday Album, or shared).
 - Data privacy and guest opt-in for marketing.
 - Branding and watermarking requirements.
 - Lead-capture data ownership.
@@ -123,7 +123,7 @@ Schedule a meeting with a business attorney to draft the **Operating Agreement**
 | **Commercial Auto** | If transporting gear for hire | varies |
 
 ### Notes
-- Ask your existing photography insurance provider if GenIdem can be added as an endorsement.
+- Ask your existing photography insurance provider if Sunday Album can be added as an endorsement.
 - B2B clients and venues may require a certificate of insurance (COI) naming them as additional insured.
 
 ---
@@ -201,9 +201,9 @@ Schedule a meeting with a business attorney to draft the **Operating Agreement**
 
 ## Financial Tracking
 
-### Open a GenIdem, LLC Business Bank Account
+### Open a Business Bank Account for Sunday Album
 
-**Why:** Separates GenIdem revenue and expenses from personal and other business accounts. Required once the LLC and EIN are in place.
+**Why:** Separates Sunday Album revenue and expenses from personal and other business accounts. Required once the LLC (currently planned as Sunday Album, LLC) and EIN are in place.
 
 **Documents typically required:**
 - Articles of Organization (filed with Arizona)
@@ -234,7 +234,7 @@ Schedule a meeting with a business attorney to draft the **Operating Agreement**
 ## Open Financial / Legal Questions
 
 - ~~What is the ownership split between partners?~~ Confirmed: 50/50.
-- ~~Will we form a separate LLC? If so, who are the members?~~ Confirmed: GenIdem, LLC, members Milton Young and Idara Ekpoh (50/50).
+- ~~Will we form a separate LLC? If so, who are the members?~~ Confirmed: separate LLC for Sunday Album; members Milton Young and Idara Ekpoh (50/50). **Open:** confirm whether the legal entity name will be Sunday Album, LLC or remain GenIdem, LLC.
 - ~~Do we need a separate EIN and bank account?~~ Confirmed: Yes, after LLC formation.
 - How will we split startup costs?
 - ~~What is the minimum viable price we are willing to accept for the first 3 events?~~ Confirmed: $150/hour, 2-hour minimum, plus setup fee and optional attendant fee.
@@ -243,4 +243,4 @@ Schedule a meeting with a business attorney to draft the **Operating Agreement**
 - Do either of our existing insurance policies already cover photo booth rentals?
 - Who will serve as the statutory agent for the Arizona LLC?
 - Will the LLC be member-managed or manager-managed?
-- Does GenIdem need an Arizona TPT license before taking payments?
+- Does Sunday Album need an Arizona TPT license before taking payments?

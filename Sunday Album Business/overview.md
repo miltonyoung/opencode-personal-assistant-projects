@@ -1,4 +1,4 @@
-# GenIdem
+# Sunday Album
 
 **Premium Unattended Photo Booth Rental Service**
 A partnership between **Generations Productions** and **Idem Studios**
@@ -9,7 +9,7 @@ A partnership between **Generations Productions** and **Idem Studios**
 
 | Element | Detail |
 |---------|--------|
-| **Business Name** | GenIdem |
+| **Business Name** | Sunday Album |
 | **Structure** | 50/50 partnership between Generations Productions and Idem Studios |
 | **Location** | Phoenix / Chandler / Tempe, AZ |
 | **Service Type** | Premium, unattended ("drop-off") photo booth rentals |
@@ -21,7 +21,7 @@ A partnership between **Generations Productions** and **Idem Studios**
 
 ## The Core Concept
 
-GenIdem delivers a photo booth experience that is closer to a studio portrait setup than a novelty iPad kiosk. By combining tethered capture, professional lighting, and a refined delivery workflow, the service offers:
+Sunday Album delivers a photo booth experience that is closer to a studio portrait setup than a novelty iPad kiosk. By combining tethered capture, professional lighting, and a refined delivery workflow, the service offers:
 
 - **High-end image quality** for weddings, galas, brand activations, and corporate events.
 - **Visual marketing value** for B2B clients, turning every guest photo into branded, shareable content.
@@ -42,7 +42,7 @@ GenIdem delivers a photo booth experience that is closer to a studio portrait se
 
 ## Why This Market
 
-The event photo booth market in Phoenix is crowded with low-cost iPad/tablet solutions. GenIdem's opportunity is to target clients who:
+The event photo booth market in Phoenix is crowded with low-cost iPad/tablet solutions. Sunday Album's opportunity is to target clients who:
 
 - Want superior image quality for their brand or event.
 - Need a visual marketing asset, not just entertainment.
@@ -64,19 +64,22 @@ The event photo booth market in Phoenix is crowded with low-cost iPad/tablet sol
 
 | File | Purpose |
 |------|---------|
-| `01-overview.md` | This file — the high-level business snapshot. |
-| `02-rollout-plan.md` | 3-stage service evolution from MVP to full kiosk. |
-| `03-operations-technical.md` | Gear, software, remote management, delivery workflow. |
-| `04-legal-financial.md` | Contracts, partnership agreement, pricing, budget. |
-| `05-marketing-launch.md` | Launch campaign, B2B outreach, SEO, ongoing marketing. |
-| `06-next-steps.md` | Prioritized action plan for the next 30–60–90 days. |
+| `overview.md` | This file — the high-level business snapshot. |
+| `rollout-plan.md` | 3-stage service evolution from MVP to full kiosk. |
+| `operations-summary.md` | Business-relevant operations: staffing, add-ons, liability, high-level stages. |
+| `legal-financial.md` | Contracts, partnership agreement, pricing, budget. |
+| `marketing-launch.md` | Launch campaign, B2B outreach, SEO, ongoing marketing. |
+| `next-steps.md` | Prioritized action plan for the next 30–60–90 days. |
+| `supporting-research/glam-bot-marketing-analysis.md` | Glam Bot marketing research and audit checklist. |
 
 ---
 
 ## Open Questions
 
 - ~~What is the exact ownership split between partners?~~ Confirmed: 50/50.
+- ~~Business / service name~~ Confirmed: Sunday Album (formerly GenIdem).
 - Which partner holds liability/insurance?
+- Confirm the legal entity name: Sunday Album, LLC or GenIdem, LLC?
 - Do we form a separate LLC, or operate under an existing business entity?
 - What is the target launch date?
 - What is the minimum viable price per event?

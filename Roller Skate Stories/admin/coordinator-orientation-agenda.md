@@ -34,7 +34,7 @@
 - Read or summarize the mission:
   > Roller Skate Stories is about preserving the heart of the culture: the people, the sessions, the struggles, and the joy — and giving skaters a home where their stories matter.
 - Explain the six lanes: Movement, Media, Merch, Music, Events, Positivity.
-- Share the recent win: Skateland approved the Portrait Bar partnership.
+- Share the recent win: Skateland approved the Sunday Album partnership (deployed by RSS).
 - Explain the immediate need: RSS has 20+ interested people but no system to organize them yet.
 
 ### 3. The coordinator role (10 min)

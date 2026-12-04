@@ -7,7 +7,7 @@
 
 ## Recent update
 
-- ✅ Skateland Portrait Bar pitch was successful (2026-11-06).
+- ✅ Skateland Sunday Album pitch was successful (2026-11-06).
 - Skateland manager will propose test-shoot dates with multiple birthday parties.
 - A booth check-in / photo-sorting system is needed before regular bookings begin.
 
@@ -247,7 +247,7 @@ Before any tool research or roster building, Marcus and Milton need to personall
 
 ### Task 8: Capture the Skateland test-shoot date
 
-**Title:** Confirm date(s) for the Skateland Portrait Bar test shoot  
+**Title:** Confirm date(s) for the Skateland Sunday Album test shoot  
 **ID:** RSS-2026-11-06-PARTNER-001
 
 - **Lane:** Events / Business Development
@@ -268,7 +268,7 @@ Before any tool research or roster building, Marcus and Milton need to personall
 
 ### Task 9: Prepare for the test shoot
 
-**Title:** Prepare equipment, operator, and content plan for the Portrait Bar test shoot  
+**Title:** Prepare equipment, operator, and content plan for the Sunday Album test shoot  
 **ID:** RSS-2026-11-06-PARTNER-002
 
 - **Lane:** Events / Media
@@ -291,7 +291,7 @@ Before any tool research or roster building, Marcus and Milton need to personall
 
 ### Task 10: Scope the booth check-in system
 
-**Title:** Approve the technical approach for the Portrait Bar check-in system  
+**Title:** Approve the technical approach for the Sunday Album check-in system  
 **ID:** RSS-2026-11-06-PARTNER-003
 
 - **Lane:** Engineering / Operations
@@ -301,7 +301,7 @@ Before any tool research or roster building, Marcus and Milton need to personall
 - **Estimated time:** 1–2 hours
 - **Priority:** High
 
-**Description:** Review the technical brief in `admin/portrait-bar-checkin-system.md`, choose the architecture, and break it into engineering tasks.
+**Description:** Review the technical brief in `admin/sunday-album-checkin-system.md`, choose the architecture, and break it into engineering tasks.
 
 **Definition of done:**
 - [ ] Architecture chosen (local web app recommended)
