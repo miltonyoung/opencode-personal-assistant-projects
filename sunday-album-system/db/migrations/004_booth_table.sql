@@ -1,9 +1,12 @@
--- Migration: add explicit booth table
+-- Migration 004: add explicit booth table
 -- Run on sundayalbum-db (CT 105).
 --
 -- Booths are physical equipment kits, not locations. Creating a booth is an
 -- explicit act tied to buying/deploying hardware, so this migration seeds any
 -- booth IDs already referenced by party/session rows, then adds foreign keys.
+--
+-- This migration is idempotent: running it again on an already-migrated
+-- database is safe.
 
 CREATE TABLE IF NOT EXISTS booth (
     id TEXT PRIMARY KEY,
@@ -22,10 +25,29 @@ FROM (
 ) AS existing
 ON CONFLICT (id) DO NOTHING;
 
--- Add foreign key references. If any orphaned booth_ids exist, this will fail
--- and you'll need to clean them up or create booth records first.
-ALTER TABLE party
-    ADD CONSTRAINT fk_party_booth FOREIGN KEY (booth_id) REFERENCES booth(id);
+DO $$
+BEGIN
+    -- Add foreign key from party to booth if it does not already exist.
+    IF NOT EXISTS (
+        SELECT 1
+        FROM pg_constraint
+        WHERE conname = 'fk_party_booth'
+          AND conrelid = 'party'::regclass
+    ) THEN
+        ALTER TABLE party
+            ADD CONSTRAINT fk_party_booth
+            FOREIGN KEY (booth_id) REFERENCES booth(id);
+    END IF;
 
-ALTER TABLE session
-    ADD CONSTRAINT fk_session_booth FOREIGN KEY (booth_id) REFERENCES booth(id);
+    -- Add foreign key from session to booth if it does not already exist.
+    IF NOT EXISTS (
+        SELECT 1
+        FROM pg_constraint
+        WHERE conname = 'fk_session_booth'
+          AND conrelid = 'session'::regclass
+    ) THEN
+        ALTER TABLE session
+            ADD CONSTRAINT fk_session_booth
+            FOREIGN KEY (booth_id) REFERENCES booth(id);
+    END IF;
+END $$;

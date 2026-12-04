@@ -9,7 +9,7 @@ Provisioning scripts and reference files for the Sunday Album technical stack.
 - `proxmox/` — create CT 105 (database) and CT 106 (API) on Proxmox.
 - `deploy/` — deploy or update the FastAPI app on CT 106.
 - `env/` — holds generated env files with secrets. These are **not committed** to git.
-- `init-db.sql` — initial database schema, run once per fresh CT 105.
+- `init-db.sql` — complete database schema (all migrations 001-005 already applied), run once per fresh CT 105.
 
 
 ## Files
@@ -20,7 +20,7 @@ Provisioning scripts and reference files for the Sunday Album technical stack.
 | `proxmox/provision-sunday-album-app.sh` | Proxmox CT provisioning script for `sunday-album-app` (CT 106) |
 | `deploy/deploy-sunday-album-app.sh` | Deploy the FastAPI app to CT 106 |
 | `deploy/deploy-sunday-album-app-env-example.sh` | Helper to generate `env/sunday-album-app.env` from the example template |
-| `init-db.sql` | Initial PostgreSQL schema (run once) |
+| `init-db.sql` | Complete PostgreSQL schema for fresh CT 105 (includes all migrations) |
 | `env/provision.env` | Generated database password for CT 105. **Not committed.** |
 | `env/sunday-album-app.env` | API environment variables for CT 106. **Not committed.** |
 | `env/sunday-album-app.env.example` | Example template for the API env file |
@@ -48,11 +48,12 @@ Provisioning scripts and reference files for the Sunday Album technical stack.
    ```bash
    pct exec 105 -- tailscale up
    ```
-5. Run the initial schema:
+5. Run the complete schema:
    ```bash
    pct exec 105 -- sudo -u postgres psql sunday_album -f /tmp/sundayalbum-db-infra/init-db.sql
    ```
-6. (If re-provisioning an existing CT) Apply any pending migration files from `db/migrations/`.
+   `init-db.sql` already represents the final state of migrations 001-005, so no further migration step is needed for a fresh database.
+6. (Only when upgrading an older CT) Apply any pending migration files from `db/migrations/`.
    First copy them into the temporary folder, then run them in order:
    ```bash
    cp -r /path/to/sunday-album-system/db/migrations /tmp/sundayalbum-db-infra/
@@ -61,6 +62,7 @@ Provisioning scripts and reference files for the Sunday Album technical stack.
    pct exec 105 -- sudo -u postgres psql sunday_album -f /tmp/sundayalbum-db-infra/migrations/004_booth_table.sql
    pct exec 105 -- sudo -u postgres psql sunday_album -f /tmp/sundayalbum-db-infra/migrations/005_album_url.sql
    ```
+   All migrations are idempotent; applying one that is already present will no-op safely.
 7. Verify the Tailscale MagicDNS hostname resolves:
    ```bash
    ping sundayalbum-db.tail006229.ts.net

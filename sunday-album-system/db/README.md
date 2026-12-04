@@ -23,7 +23,7 @@ A party is a paying group (e.g., a birthday party) that uses the booth.
 | `event_slug` | `TEXT NOT NULL` | Event folder name, e.g. `2026-12-15-skateland` |
 | `party_name` | `TEXT NOT NULL` | Display name, e.g. `Smith Birthday` |
 | `contact_name` | `TEXT` | Host contact name |
-| `contact_email` | `TEXT` | Where to send gallery link |
+| `contact_email` | `TEXT NOT NULL` | Where to send gallery link |
 | `contact_phone` | `TEXT` | Optional SMS backup |
 | `is_walkup` | `BOOLEAN NOT NULL DEFAULT FALSE` | Whether this is a walk-up party |
 | `booth_id` | `TEXT NOT NULL REFERENCES booth(id)` | Booth that created this party, e.g. `booth-1` |
@@ -39,7 +39,7 @@ A session is one contiguous time window when a party is actively using the booth
 |---|---|---|
 | `id` | `UUID PRIMARY KEY DEFAULT gen_random_uuid()` | |
 | `party_id` | `TEXT NOT NULL REFERENCES party(id)` | |
-| `booth_id` | `TEXT NOT NULL` | |
+| `booth_id` | `TEXT NOT NULL REFERENCES booth(id)` | |
 | `started_at` | `TIMESTAMPTZ NOT NULL DEFAULT now()` | |
 | `ended_at` | `TIMESTAMPTZ` | NULL means currently active |
 
@@ -49,7 +49,7 @@ All database schema changes are tracked as numbered SQL files in `db/migrations/
 
 | File | Description |
 |---|---|
-| `001_initial_schema.sql` | Initial tables: `booth`, `party`, `session` |
+| `001_initial_schema.sql` | Baseline tables: `party`, `session` (legacy starting point) |
 | `002_auto_party_id.sql` | Auto-generated party IDs, unique constraint |
 | `003_walkup_flag.sql` | Adds `is_walkup` to `party` |
 | `004_booth_table.sql` | Adds `booth` table reference |
@@ -63,6 +63,8 @@ From the Proxmox host:
 pct push 105 /path/to/sunday-album-system/db/migrations/005_album_url.sql /tmp/005_album_url.sql
 pct exec 105 -- sudo -u postgres psql sunday_album -f /tmp/005_album_url.sql
 ```
+
+Migrations are written to be idempotent where possible (`IF NOT EXISTS`, `IF EXISTS` checks, and `ON CONFLICT`).
 
 ### Alembic
 
@@ -89,18 +91,28 @@ export DATABASE_URL="postgresql://sunday_album_app:<password>@sundayalbum-db.tai
 
 ## Provisioning plan
 
+### Fresh database
+
 1. Run `infrastructure/proxmox/provision-sundayalbum-db.sh` as root on the Proxmox host.
 2. Authenticate Tailscale on CT 105 when prompted.
 3. Verify `sundayalbum-db.tail006229.ts.net` resolves and PostgreSQL accepts connections.
-4. Run `infrastructure/init-db.sql` to create the initial schema.
-5. Apply migrations in order from `db/migrations/`:
-   ```bash
-   pct exec 105 -- sudo -u postgres psql sunday_album -f /tmp/migrations/002_auto_party_id.sql
-   pct exec 105 -- sudo -u postgres psql sunday_album -f /tmp/migrations/003_walkup_flag.sql
-   pct exec 105 -- sudo -u postgres psql sunday_album -f /tmp/migrations/004_booth_table.sql
-   pct exec 105 -- sudo -u postgres psql sunday_album -f /tmp/migrations/005_album_url.sql
-   ```
-6. Verify connection from the booth Mac over Tailscale.
+4. Run `infrastructure/init-db.sql` to create the complete schema.
+   This file already includes the final state of migrations 001-005.
+5. Verify connection from the booth Mac over Tailscale.
+
+### Upgrading an existing database
+
+If you are starting from the older baseline schema (before the booth table, walk-up flag, or album URL columns), apply only the migrations the database is missing, in order:
+
+```bash
+pct push 105 /path/to/sunday-album-system/db/migrations/002_auto_party_id.sql /tmp/002_auto_party_id.sql
+pct exec 105 -- sudo -u postgres psql sunday_album -f /tmp/002_auto_party_id.sql
+pct exec 105 -- sudo -u postgres psql sunday_album -f /tmp/003_walkup_flag.sql
+pct exec 105 -- sudo -u postgres psql sunday_album -f /tmp/004_booth_table.sql
+pct exec 105 -- sudo -u postgres psql sunday_album -f /tmp/005_album_url.sql
+```
+
+All migrations are idempotent, so applying one that is already applied will no-op safely.
 
 ## Notes
 
