@@ -1,0 +1,49 @@
+:{
+  // OpenCode configuration for the Sunday Album system repository.
+  // This config enables the sunday-album-support agent and its ops skill.
+  //
+  // When Sunday Album becomes its own repo, this file travels with it.
+
+  "agents": {
+    // Default agent for general work in this repo
+    "default": "sunday-album-support"
+  },
+
+  "skills": {
+    // Auto-load the Sunday Album operations skill when the support agent runs
+    "sunday-album-ops": {
+      "path": ".opencode/skills/sunday-album-ops",
+      "autoLoad": true
+    }
+  },
+
+  "models": {
+    // Preferred local model via Ollama on the booth Mac.
+    // Install with: ollama pull llama3.1
+    "local": {
+      "provider": "ollama",
+      "model": "llama3.1"
+    },
+
+    // Fallback cloud model if local inference is unavailable or insufficient.
+    "cloud": {
+      "provider": "ollama",
+      "model": "kimi-k2.7-code:cloud"
+    }
+  },
+
+  "permissions": {
+    // The support agent is read-only by default. Explicit approval is required
+    // for any state-changing action.
+    "read": true,
+    "write": false,
+    "execute": false,
+    "shell": false
+  },
+
+  "notes": [
+    "The sunday-album-support agent is the subject-matter expert for Sunday Album operations and troubleshooting.",
+    "Always approve changes before the agent edits configs, restarts services, remounts shares, or modifies Capture One settings.",
+    "Keep docs/operations-manual.md and docs/setup-guide.md up to date as the system evolves."
+  ]
+}
