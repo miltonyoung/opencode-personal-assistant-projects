@@ -151,37 +151,29 @@ In OpenChamber, check that:
 
 ### 3.1 Using the local model
 
-The `opencode.jsonc` in the Sunday Album repo already defaults to the local model:
+The `opencode.jsonc` in the Sunday Album repo already defaults to the local model (`ollama/qwen2.5`). In OpenChamber, open the model selector in a new chat and choose `ollama/qwen2.5`.
 
-```json
-{
-  "models": {
-    "local": {
-      "provider": "ollama",
-      "model": "qwen2.5"
-    }
-  }
-}
+### 3.2 Cloud fallback model
+
+If the local model is not responding or you need a stronger model, use the cloud fallback:
+
+```text
+ollama/kimi-k2.7-code:cloud
 ```
 
-In OpenChamber, open **Settings → Models** and select the `local` profile, or choose `ollama/qwen2.5` directly.
+To make it available, pull it once through Ollama:
 
-### 3.2 Fallback to cloud model
-
-If the local model is too slow or inaccurate during an event, switch to the cloud fallback:
-
-```json
-{
-  "models": {
-    "cloud": {
-      "provider": "ollama",
-      "model": "kimi-k2.7-code:cloud"
-    }
-  }
-}
+```bash
+ollama pull kimi-k2.7-code:cloud
 ```
 
-Note: `kimi-k2.7-code:cloud` requires internet access and the appropriate API/provider setup.
+This only downloads a tiny manifest (the actual inference happens in the cloud). **Running it requires signing in to Ollama** with an account that has Cloud model access:
+
+```bash
+ollama login
+```
+
+If you do not want to sign in to Ollama, the built-in free model shown in OpenChamber (e.g., `Big Pickle`) is also a valid fallback for basic questions.
 
 ---
 
